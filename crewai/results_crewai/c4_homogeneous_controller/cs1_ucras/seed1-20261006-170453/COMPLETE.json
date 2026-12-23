@@ -1,0 +1,29 @@
+{
+ "validated_at": "2026-10-18T07:44:20.674175-04:00",
+ "sha256": {
+  "artifacts/T1_use_case_model.md": "21e57d348ae3c9a8cdc675e5e7dd92b71afd566e979462b08f60185fb49cf404",
+  "artifacts/T2_use_case_spec.md": "af3b98a53b266a9e9456c8c234ef35df37d8f5f4444b3c47fe42adfe185b763a",
+  "artifacts/T3_domain_model.md": "a699c7d57986309778057978bd44cc40f853b96442b73ad40c62474cfb0c968d",
+  "artifacts/T4_design_model.md": "ab5cc9937d81827790f4995152fcd6c7a79c3474dc990d19c8217600b4ae1c66",
+  "artifacts/T5_implementation.md": "c31b9daaacece9771f58ce18fb8bc77be7febb2737214de4de6e2f5b8f3555b3",
+  "artifacts/T6_tests.md": "0ced990fe5da4809f0eacb8063fda9efe4d8b91270506667b3ec3a4ae6e5e52a",
+  "build.json": "9cf8d98ff73f30499b93d555d0dcac7fb296b6e4195d865420813201f0ef0b4d",
+  "controller_ledger.json": "4c2c343c2c45168344112c159f0d99d3573d3c905ac1a99d37789dfd609a556e",
+  "evaluation.json": "7404c009ad12d6cb7ced9759caaf2b3ea04c18c3a78b6775a560c37b295ea57c",
+  "java/pom.xml": "5b803750ba523983a226cb198970a20a15f45b9f677f2e93a5ec666df0e54fa4",
+  "java/src/main/java/ucras/Advisor.java": "310960114cc2de4b5aa0928c9f1345fd18f3e54ac076744f34d35a868b30a701",
+  "java/src/main/java/ucras/Course.java": "5e2acb6970fcb20d18143d7e3afafb05a8bf62adb5f111132fec0926ddcacd05",
+  "java/src/main/java/ucras/Registrar.java": "be0287b4586a1a8a66cfcb238f7197f840d27f3bfea8288d9c1a3261b1cc35d2",
+  "java/src/main/java/ucras/Student.java": "35ec5b71f230cc2dde3c52705fc34b3e872b64462abc11931787e3b1bc4e67dd",
+  "java/src/test/java/ucras/AdvisorTest.java": "7f12c332b7a4977720ca74d8a07b042c4ffd34321fb7cb666c9d4ce905cd746e",
+  "java/src/test/java/ucras/CourseTest.java": "72da020e3b062649243c5582321fb8a36fa944415613477c073026f270073f39",
+  "java/src/test/java/ucras/RegistrarTest.java": "7bda6385a3aa4bb7d4f06bd17b7be041ecebc923af9f66a6103f6255fd1a3a9e",
+  "java/src/test/java/ucras/StudentTest.java": "7b160cf485575fd914df82bd3721bbc5922137a29d9fee0b614667bd33f846d0",
+  "manifest.json": "c2095fa023e22d4e3cc90abcdb3b15d5a89d00264a08b4148aaa516289f21f13",
+  "model_calls.jsonl": "b19da79a092b4f5226fe08f777ff72dea66af7df93bd2e932c6bd5f0821cbcec",
+  "orchestrator_report.json": "5eaa6e91fb1b25f8c4d0b61a73a6bfa454e2a6772fd81f165c20ad4d6953fa26",
+  "run.log": "a09f341e8d48c1b5ea67c7f17f80db80873a70b6d904d8fb078fb6ecd978443c",
+  "trace.json": "aad7872d0354f4d2d388aabc2218c262a3566fb0e03a9536958fb0550a111145",
+  "validation.json": "ece5ce0fff54d3939cc88858e88ed76b26ae1ed5eebb4271664b19a51092c272"
+ }
+}

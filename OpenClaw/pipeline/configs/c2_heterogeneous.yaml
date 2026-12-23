@@ -1,0 +1,63 @@
+# Configuration 2 — Heterogeneous, no controller.
+#
+# Task-specialised model assignment across the four lifecycle phases. Producer
+# and reviewer share the same model within each task, so the only difference
+# from C1 is WHICH model fills each task — role-level heterogeneity is not
+# introduced, and no controller is present.
+#
+# C3 will reuse this exact assignment and add only the controller agent, making
+# controller presence the single isolated difference between C2 and C3.
+#
+# Capacity control: every checkpoint sits in the preregistered 6.7-9B parameter
+# band centred on C1's 8B baseline, so any C1-vs-C2 difference cannot be
+# attributed to model size. Review limits, decoding settings, prompts, task
+# inputs, and the scoring rubric are identical to C1.
+name: c2_heterogeneous
+label: "C2 — Heterogeneous, no controller"
+description: >
+  Task-specialised models across the six-task lifecycle: Granite 3.3 8B for
+  requirements analysis (T1-T2), Mistral 7B for design modelling (T3-T4),
+  DeepSeek-Coder 6.7B for Java implementation (T5), and Qwen2.5-Coder 7B Instruct
+  for JUnit test generation (T6). Producer and reviewer share the model within each task.
+  No controller agent; agents communicate directly through the artifact chain.
+
+model_defaults:
+  provider: ollama
+  base_url: http://127.0.0.1:11439  # HPC tunnel endpoint (matches OLLAMA_HOST)
+  temperature: 0.0      # identical decoding to C1
+  top_p: 1.0
+  num_ctx: 8192         # pinned into the served model tag (see ollama_models.py)
+  max_tokens: 4096
+
+models:
+  # --- Requirements analysis: Granite 3.3 8B ---
+  T1: granite3.3:8b     # Use Case Modeling + requirements traceability
+  T2: granite3.3:8b     # Use Case Specification + system operations
+
+  # --- Design modelling: Mistral 7B ---
+  T3: mistral:7b        # Domain Modeling
+  T4: mistral:7b        # Design Modeling
+
+  # --- Implementation: DeepSeek-Coder 6.7B ---
+  T5: deepseek-coder:6.7b
+
+  # --- Testing: Qwen2.5 Coder 7B ---
+  T6: qwen2.5-coder:7b-instruct-q4_K_M
+
+# No controller in C2. Adding one (and nothing else) yields C3.
+controller: null
+
+# Semantic scoring model for the evaluator. Held IDENTICAL to C1 so the
+# measuring instrument is never an experimental variable. Disabled here to match
+# C1's judge-off pilot: scoring is fully deterministic (symbol evidence,
+# compilation, JUnit results), so no configuration is graded by its own model.
+# Re-enable in BOTH configs together, never in one alone.
+judge: null
+
+# Use the 6-task consolidated pipeline
+task_set: six_step
+
+review:
+  max_iterations: 5           # N — identical to C1
+  max_retries: 5              # M — identical to C1
+  upstream_char_limit: null   # full upstream artifacts, as in C1

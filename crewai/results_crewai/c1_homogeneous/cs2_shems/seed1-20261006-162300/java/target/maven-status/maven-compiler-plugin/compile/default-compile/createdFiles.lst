@@ -1,0 +1,10 @@
+shems/ControlDecision.class
+shems/EnergyFlow.class
+shems/TariffSignal.class
+shems/Preferences.class
+shems/Appliance.class
+shems/Resident.class
+shems/DailySummary.class
+shems/SHEMS.class
+shems/AuditLogEntry.class
+shems/Schedule.class

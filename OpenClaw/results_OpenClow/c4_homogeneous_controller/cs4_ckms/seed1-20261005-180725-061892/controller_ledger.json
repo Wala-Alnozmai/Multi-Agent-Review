@@ -1,0 +1,120 @@
+{
+  "controller_model": "ollama/llama3:8b",
+  "max_consistency_rounds": 2,
+  "checks": [
+    "cross_phase",
+    "schema",
+    "traceability"
+  ],
+  "interventions": [
+    {
+      "task_id": "T1",
+      "round_index": 1,
+      "passed": true,
+      "findings": [],
+      "deterministic_findings": [],
+      "semantic_findings": [],
+      "revised": false,
+      "seconds": 8.893013000488281e-05
+    },
+    {
+      "task_id": "T2",
+      "round_index": 1,
+      "passed": false,
+      "findings": [
+        "20 element(s) from T1 are absent here: FR1, FR10, FR11, FR12, FR13, FR14, FR15, FR2, FR3, FR4, FR5, FR6 \u2026"
+      ],
+      "deterministic_findings": [
+        "20 element(s) from T1 are absent here: FR1, FR10, FR11, FR12, FR13, FR14, FR15, FR2, FR3, FR4, FR5, FR6 \u2026"
+      ],
+      "semantic_findings": [],
+      "revised": true,
+      "seconds": 20.01169991493225
+    },
+    {
+      "task_id": "T2",
+      "round_index": 2,
+      "passed": false,
+      "findings": [
+        "20 element(s) from T1 are absent here: FR1, FR10, FR11, FR12, FR13, FR14, FR15, FR2, FR3, FR4, FR5, FR6 \u2026",
+        "UC1: Request Key - The system generates a key request and stores it in the vault, but UC4: Store Key Material does not mention storing the key material in the vault.",
+        "UC3: Generate Key Material - The system generates the key material using the hardware security module, but UC4: Store Key Material does not mention storing the key material in the vault.",
+        "UC5: Issue Credentials - The system issues the credentials to the developer, but UC1: Request Key does not mention issuing credentials."
+      ],
+      "deterministic_findings": [
+        "20 element(s) from T1 are absent here: FR1, FR10, FR11, FR12, FR13, FR14, FR15, FR2, FR3, FR4, FR5, FR6 \u2026"
+      ],
+      "semantic_findings": [
+        "UC1: Request Key - The system generates a key request and stores it in the vault, but UC4: Store Key Material does not mention storing the key material in the vault.",
+        "UC3: Generate Key Material - The system generates the key material using the hardware security module, but UC4: Store Key Material does not mention storing the key material in the vault.",
+        "UC5: Issue Credentials - The system issues the credentials to the developer, but UC1: Request Key does not mention issuing credentials."
+      ],
+      "revised": true,
+      "seconds": 20.854804039001465
+    },
+    {
+      "task_id": "T3",
+      "round_index": 1,
+      "passed": false,
+      "findings": [
+        "14 element(s) from T2 are absent here: UC1, UC10, UC11, UC12, UC13, UC14, UC2, UC3, UC4, UC5, UC6, UC7 \u2026"
+      ],
+      "deterministic_findings": [
+        "14 element(s) from T2 are absent here: UC1, UC10, UC11, UC12, UC13, UC14, UC2, UC3, UC4, UC5, UC6, UC7 \u2026"
+      ],
+      "semantic_findings": [],
+      "revised": true,
+      "seconds": 5.122148752212524
+    },
+    {
+      "task_id": "T3",
+      "round_index": 2,
+      "passed": false,
+      "findings": [
+        "14 element(s) from T2 are absent here: UC1, UC10, UC11, UC12, UC13, UC14, UC2, UC3, UC4, UC5, UC6, UC7 \u2026"
+      ],
+      "deterministic_findings": [
+        "14 element(s) from T2 are absent here: UC1, UC10, UC11, UC12, UC13, UC14, UC2, UC3, UC4, UC5, UC6, UC7 \u2026"
+      ],
+      "semantic_findings": [],
+      "revised": false,
+      "seconds": 5.094917297363281
+    },
+    {
+      "task_id": "T4",
+      "round_index": 1,
+      "passed": true,
+      "findings": [],
+      "deterministic_findings": [],
+      "semantic_findings": [],
+      "revised": false,
+      "seconds": 0.9520978927612305
+    },
+    {
+      "task_id": "T5",
+      "round_index": 1,
+      "passed": true,
+      "findings": [],
+      "deterministic_findings": [],
+      "semantic_findings": [],
+      "revised": false,
+      "seconds": 1.3895621299743652
+    },
+    {
+      "task_id": "T6",
+      "round_index": 1,
+      "passed": true,
+      "findings": [],
+      "deterministic_findings": [],
+      "semantic_findings": [],
+      "revised": false,
+      "seconds": 1.297806978225708
+    }
+  ],
+  "summary": {
+    "tasks_gated": 6,
+    "tasks_passed_first_check": 4,
+    "revisions_forced": 3,
+    "total_findings": 7
+  }
+}

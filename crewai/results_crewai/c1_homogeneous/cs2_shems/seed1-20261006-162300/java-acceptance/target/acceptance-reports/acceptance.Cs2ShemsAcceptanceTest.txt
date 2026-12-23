@@ -1,0 +1,76 @@
+-------------------------------------------------------------------------------
+Test set: acceptance.Cs2ShemsAcceptanceTest
+-------------------------------------------------------------------------------
+Tests run: 8, Failures: 6, Errors: 0, Skipped: 0, Time elapsed: 0.032 s <<< FAILURE! -- in acceptance.Cs2ShemsAcceptanceTest
+acceptance.Cs2ShemsAcceptanceTest.inv1SocBounds -- Time elapsed: 0.008 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: no battery type | Appliance[2 methods], AuditLogEntry[0 methods], ControlDecision[0 methods], DailySummary[0 methods], EnergyFlow[0 methods], Preferences[4 methods], Resident[6 methods], SHEMS[4 methods], Schedule[0 methods], TariffSignal[0 methods] ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at acceptance.Cs2ShemsAcceptanceTest.inv1SocBounds(Cs2ShemsAcceptanceTest.java:70)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+acceptance.Cs2ShemsAcceptanceTest.inv4OverrideLifecycle -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: overrides exist but nothing records a time or expiry, so INV4's timestamp-and-expire requirement is unimplemented ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at acceptance.Cs2ShemsAcceptanceTest.inv4OverrideLifecycle(Cs2ShemsAcceptanceTest.java:147)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+acceptance.Cs2ShemsAcceptanceTest.inv6TokenScoping -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: no authentication concept for third-party access | Appliance[2 methods], AuditLogEntry[0 methods], ControlDecision[0 methods], DailySummary[0 methods], EnergyFlow[0 methods], Preferences[4 methods], Resident[6 methods], SHEMS[4 methods], Schedule[0 methods], TariffSignal[0 methods] ==> expected: <false> but was: <true>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)
+	at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)
+	at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)
+	at acceptance.Cs2ShemsAcceptanceTest.inv6TokenScoping(Cs2ShemsAcceptanceTest.java:173)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+acceptance.Cs2ShemsAcceptanceTest.declaresCoreTypes -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: core domain types absent: [[battery, storage]] | found: Appliance[2 methods], AuditLogEntry[0 methods], ControlDecision[0 methods], DailySummary[0 methods], EnergyFlow[0 methods], Preferences[4 methods], Resident[6 methods], SHEMS[4 methods], Schedule[0 methods], TariffSignal[0 methods] ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at acceptance.Cs2ShemsAcceptanceTest.declaresCoreTypes(Cs2ShemsAcceptanceTest.java:40)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+acceptance.Cs2ShemsAcceptanceTest.inv2EvDeadline -- Time elapsed: 0 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: no electric-vehicle concept | Appliance[2 methods], AuditLogEntry[0 methods], ControlDecision[0 methods], DailySummary[0 methods], EnergyFlow[0 methods], Preferences[4 methods], Resident[6 methods], SHEMS[4 methods], Schedule[0 methods], TariffSignal[0 methods] ==> expected: <false> but was: <true>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)
+	at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)
+	at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)
+	at acceptance.Cs2ShemsAcceptanceTest.inv2EvDeadline(Cs2ShemsAcceptanceTest.java:111)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+acceptance.Cs2ShemsAcceptanceTest.inv5ConstraintValidation -- Time elapsed: 0 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: validation exists ([SHEMS.validateCourseAvailability]) but no grid/export limit is represented, so INV5 is only partially enforceable ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at acceptance.Cs2ShemsAcceptanceTest.inv5ConstraintValidation(Cs2ShemsAcceptanceTest.java:163)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+

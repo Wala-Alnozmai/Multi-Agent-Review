@@ -1,0 +1,163 @@
+# CS2 (SHEMS) — machine-readable grading anchor.
+#
+# Consumed by the evaluator (and, in Config 3, by the controller ledger). Never
+# shown to the agents; they see only the "## System Description" section of
+# system_description.md.
+key: cs2_shems
+name: Smart Home Energy Management System
+java_package: shems
+
+actors:
+  - name: Resident
+    aliases: [resident, user, homeowner]
+  - name: Utility
+    aliases: [utility, tariff provider, utility api]
+  - name: Weather Service
+    aliases: [weather service, weather, forecast provider, weather api]
+
+requirements:
+  - id: FR1
+    text: Residents can view real-time generation, consumption, and battery state of charge.
+    symbols: [[getRealTimeState, realTime, currentState, EnergyState]]
+    judge: Can a resident read real-time generation, consumption, and battery state of charge?
+  - id: FR2
+    text: Residents can set comfort and cost preferences (temperature range, daily spend cap, EV charge-before time).
+    symbols: [[setPreferences, preferences, Preference]]
+    judge: Can a resident set comfort and cost preferences in the code?
+  - id: FR3
+    text: The system forecasts near-term solar generation and household demand.
+    symbols: [[forecast, Forecast, predictDemand, ingestForecast]]
+    judge: Does the code forecast or ingest forecasts of solar generation and household demand?
+  - id: FR4
+    text: The system ingests real-time tariff signals from the utility.
+    symbols: [[ingestTariff, TariffSignal, tariff, pricePerKwh]]
+    judge: Does the code ingest utility tariff signals with prices and validity windows?
+  - id: FR5
+    text: The system optimizes appliance scheduling, shifting deferable loads to low-tariff or high-generation windows.
+    symbols: [[optimizeSchedule, Schedule, schedule, deferable]]
+    judge: Does the code produce an optimized appliance schedule that shifts deferable loads?
+  - id: FR6
+    text: The battery is charged from solar surplus or cheap grid power and discharged during high-tariff peaks.
+    symbols: [[Battery, charge, discharge, soc]]
+    judge: Does the code charge and discharge the battery based on surplus, price, or peaks?
+  - id: FR7
+    text: Residents can override an automatic schedule at any time.
+    symbols: [[overrideSchedule, override, Override]]
+    judge: Can a resident override the automatic schedule?
+  - id: FR8
+    text: Overrides are logged and expire after the current optimization window unless pinned.
+    symbols: [[pinned, expire, overrideExpiry, isExpired]]
+    judge: Do overrides expire at the end of the window unless explicitly pinned, and are they logged?
+  - id: FR9
+    text: The system applies control decisions to appliances and the battery.
+    symbols: [[applyControlDecision, ControlDecision, applyDecision]]
+    judge: Does the code apply control decisions to devices?
+  - id: FR10
+    text: The system detects anomalies (consumption spikes, inverter faults, battery degradation) and alerts residents.
+    symbols: [[detectAnomaly, AnomalyAlert, anomaly, alert]]
+    judge: Does the code detect anomalies and raise alerts to the resident?
+  - id: FR11
+    text: The system maintains an audit log of all control decisions and energy flows.
+    symbols: [[AuditLog, audit, logEntry, log]]
+    judge: Does the code maintain an audit log of control decisions and energy flows?
+  - id: FR12
+    text: The system produces daily summaries (self-sufficiency ratio, cost saved, carbon avoided).
+    symbols: [[getDailySummary, Summary, dailySummary, selfSufficiency]]
+    judge: Does the code produce a daily summary with self-sufficiency, cost saved, or carbon avoided?
+  - id: NFR1
+    text: Device control requires authenticated resident credentials.
+    symbols: [[authenticate, credentials, login, isAuthenticated]]
+    judge: Does device control require an authenticated resident?
+  - id: NFR2
+    text: Third-party integrations use scoped tokens with explicit consent; no long-term secret storage.
+    symbols: [[scopedToken, token, consent, Scope]]
+    judge: Do third-party integrations use scoped tokens with consent rather than stored long-lived secrets?
+  - id: NFR3
+    text: The system operates safely within hard physical constraints (battery SOC limits, grid export limits).
+    symbols: [[minSoc, maxSoc, gridExportLimit, constraint]]
+    judge: Does the code enforce hard physical limits such as battery SOC bounds and grid export limits?
+  - id: NFR4
+    text: The system operates autonomously and continuously without human intervention.
+    symbols: [[run, tick, scheduler, autonomous]]
+    judge: Does the code support continuous autonomous operation over successive windows?
+
+concepts:
+  - name: Household
+    aliases: [household, home]
+    attributes: [id, residentIds, preferences]
+  - name: SolarPanel
+    aliases: [solarPanel, solar, pvArray]
+    attributes: [id, ratedPowerW, currentOutputW]
+  - name: Battery
+    aliases: [battery]
+    attributes: [id, capacityKwh, socKwh, minSocKwh, maxSocKwh]
+  - name: Appliance
+    aliases: [appliance, device]
+    attributes: [id, type, deferable, constraints]
+  - name: TariffSignal
+    aliases: [tariffSignal, tariff]
+    attributes: [source, validFrom, validTo, pricePerKwh]
+  - name: Forecast
+    aliases: [forecast]
+    attributes: [source, generatedAt, solarKwh, demandKwh]
+  - name: Schedule
+    aliases: [schedule]
+    attributes: [windowStart, windowEnd, applianceActions]
+  - name: ControlDecision
+    aliases: [controlDecision, decision]
+    attributes: [id, timestamp, action, rationale, source]
+  - name: AnomalyAlert
+    aliases: [anomalyAlert, alert, anomaly]
+    attributes: [id, type, severity, timestamp, acknowledged]
+  - name: AuditLog
+    aliases: [auditLog, audit]
+    attributes: [entryId, timestamp, actor, action, detail]
+
+operations:
+  - name: getRealTimeState
+    aliases: [getRealTimeState, getState, currentState, readState]
+    returns: EnergyState
+  - name: setPreferences
+    aliases: [setPreferences, updatePreferences, savePreferences]
+    returns: boolean
+  - name: optimizeSchedule
+    aliases: [optimizeSchedule, optimize, buildSchedule]
+    returns: Schedule
+  - name: overrideSchedule
+    aliases: [overrideSchedule, override, applyOverride]
+    returns: boolean
+  - name: applyControlDecision
+    aliases: [applyControlDecision, applyDecision, execute]
+    returns: boolean
+  - name: detectAnomaly
+    aliases: [detectAnomaly, detectAnomalies, checkAnomalies]
+    returns: List<AnomalyAlert>
+  - name: ingestTariff
+    aliases: [ingestTariff, updateTariff, receiveTariff]
+    returns: boolean
+  - name: ingestForecast
+    aliases: [ingestForecast, updateForecast, receiveForecast]
+    returns: boolean
+  - name: getDailySummary
+    aliases: [getDailySummary, dailySummary, summarize]
+    returns: Summary
+
+invariants:
+  - id: INV1
+    text: Battery state of charge never drops below minSocKwh or exceeds maxSocKwh.
+    judge: Does every battery charge/discharge path clamp or reject values outside [minSocKwh, maxSocKwh]?
+  - id: INV2
+    text: The EV reaches the resident-specified minimum charge before its deadline.
+    judge: Does the scheduler guarantee the EV reaches its minimum charge before the resident deadline?
+  - id: INV3
+    text: Deferable appliances are shifted only within resident comfort and cost bounds.
+    judge: Are deferable loads shifted only inside the resident's comfort and cost limits?
+  - id: INV4
+    text: Overrides are logged, timestamped, and expire after the current window unless pinned.
+    judge: Are overrides timestamped, logged, and expired at the end of the window unless pinned?
+  - id: INV5
+    text: Control decisions respect hard physical and grid-export constraints.
+    judge: Are control decisions validated against physical and grid export constraints before being applied?
+  - id: INV6
+    text: Third-party API access uses scoped tokens with no long-term secret storage.
+    judge: Does third-party API access use scoped tokens rather than persisted long-lived secrets?

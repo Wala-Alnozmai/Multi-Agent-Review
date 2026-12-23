@@ -1,0 +1,7 @@
+{
+ "valid": true,
+ "problems": [],
+ "warnings": [
+  "T5: fallback/rejected artifact retained by original protocol"
+ ]
+}

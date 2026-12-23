@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/NousResearch/OpenClow-agent",
+  "commit": "439334127f012e1ee0685acd5dba288e459af0ec",
+  "distribution": "git archive (unmodified tracked source)",
+  "source_dir": ".OpenClow-source",
+  "docs": [
+    "https://OpenClow-agent.nousresearch.com/docs/developer-guide/programmatic-integration",
+    "https://OpenClow-agent.nousresearch.com/docs/developer-guide/agent-loop",
+    "https://OpenClow-agent.nousresearch.com/docs/guides/local-ollama-setup"
+  ]
+}

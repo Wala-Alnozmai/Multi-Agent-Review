@@ -1,0 +1,190 @@
+output: /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c3_heterogeneous_controller/cs1_ucras/seed1-20261005-173342-120512
+protocol: cf13004ee56b7b9c292114b08fa8ee73cdf2c00c22898b6959cefe91d63b0c20
+
+🎯 Orchestrator initialized: ollama/gemma2:9b-instruct-q6_K
+   Policy: max_revisions=2, enforce_contracts=True, fail_fast=False
+
+🎯 Running in ORCHESTRATOR mode
+
+================================================================================
+🎯 ORCHESTRATOR MODE: Coordinating SDLC phases
+================================================================================
+   Case Study: University Course Registration and Advising System
+   Task Sequence: T1 → T2 → T3 → T4 → T5 → T6
+   Orchestrator Model: gemma2:9b-instruct-q6_K
+   Handoff Enforcement: ON
+   Fail-Fast: OFF
+================================================================================
+
+================================================================================
+📍 Phase: T1 — Use Case Modeling
+================================================================================
+   → Delegating to Producer-Reviewer pair...
+      Task: Use Case Modeling
+      Upstream: ()
+
+=== T1 Use Case Modeling  [model: ollama/granite3.3:8b] ===
+  iter 1 try 1: valid (5243 chars, 13.8s)
+  review 1: APPROVED
+  controller: T1 consistent
+   ✓ Received artifact (5243 chars)
+      Iterations: 1
+      Approved: True
+   🔍 Validating handoff contract...
+      Upstream deps: []
+   ✓ Handoff contract satisfied
+✅ T1 accepted (passed)
+
+================================================================================
+📍 Phase: T2 — Use Case Specification
+================================================================================
+   → Delegating to Producer-Reviewer pair...
+      Task: Use Case Specification
+      Upstream: ('T1',)
+
+=== T2 Use Case Specification  [model: ollama/granite3.3:8b] ===
+  iter 1 try 1: valid (8362 chars, 22.7s)
+  review 1: APPROVED
+  controller: T2 round 1 — 1 finding(s), requesting revision
+    · 18 element(s) from T1 are absent here: FR1, FR10, FR11, FR2, FR3, FR4, FR5, FR6, FR7, FR8, FR9, NFR1 …
+  controller: T2 round 2 — 1 finding(s), requesting revision
+    · 18 element(s) from T1 are absent here: FR1, FR10, FR11, FR2, FR3, FR4, FR5, FR6, FR7, FR8, FR9, NFR1 …
+  controller: T2 revision produced no change; accepting
+   ✓ Received artifact (7943 chars)
+      Iterations: 1
+      Approved: True
+   🔍 Validating handoff contract...
+      Upstream deps: ['T1']
+   ✓ Handoff contract satisfied
+✅ T2 accepted (passed)
+
+================================================================================
+📍 Phase: T3 — Domain Modeling
+================================================================================
+   → Delegating to Producer-Reviewer pair...
+      Task: Domain Modeling
+      Upstream: ('T2',)
+
+=== T3 Domain Modeling  [model: ollama/mistral:7b] ===
+  iter 1 try 1: INVALID (705 chars, 3.4s)
+  iter 1 try 2: valid (1387 chars, 3.5s)
+  review 1: APPROVED
+  controller: T3 round 1 — 1 finding(s), requesting revision
+    · 11 element(s) from T2 are absent here: UC1, UC10, UC11, UC2, UC3, UC4, UC5, UC6, UC7, UC8, UC9
+  controller: T3 round 2 — 1 finding(s), requesting revision
+    · 11 element(s) from T2 are absent here: UC1, UC10, UC11, UC2, UC3, UC4, UC5, UC6, UC7, UC8, UC9
+   ✓ Received artifact (1544 chars)
+      Iterations: 1
+      Approved: True
+   🔍 Validating handoff contract...
+      Upstream deps: ['T1', 'T2']
+   ⚠️  Handoff contract violations (2):
+      · Missing class attributes
+      · No use case traceability (UC IDs from T1/T2 not referenced)
+⚠️  T3 failed handoff validation:
+     · Missing class attributes
+     · No use case traceability (UC IDs from T1/T2 not referenced)
+⚠️  Accepting with warnings (enforce_contracts=False)
+⚠️ T3 accepted (failed)
+
+================================================================================
+📍 Phase: T4 — Design Modeling
+================================================================================
+   → Delegating to Producer-Reviewer pair...
+      Task: Design Modeling
+      Upstream: ('T3',)
+
+=== T4 Design Modeling  [model: ollama/mistral:7b] ===
+  iter 1 try 1: valid (4637 chars, 12.7s)
+  review 1: APPROVED
+  controller: T4 round 1 — 3 finding(s), requesting revision
+    · Course.enrollments  - The new artifact does not specify the association between Course and Registration.
+    · Course.waitlists - The new artifact does not specify the association between Course and Waitlist.
+    · Registration.overrideRequest - The new artifact does not specify the association between Registration and OverrideRequest.
+  controller: T4 round 2 — 3 finding(s), requesting revision
+    · Course.enrollments  - The new artifact does not include a list of enrollments for the Course class.
+    · Course.waitlists - The new artifact does not include a list of waitlists for the Course class.
+    · Registration.overrideRequest - The new artifact does not include an overrideRequest field for the Registration class.
+   ✓ Received artifact (5655 chars)
+      Iterations: 1
+      Approved: True
+   🔍 Validating handoff contract...
+      Upstream deps: ['T3']
+   ⚠️  Handoff contract violations (3):
+      · Missing design-level visibility specifications
+      · Missing method or operation signatures
+      · System operations from T2 not reflected in design
+⚠️  T4 failed handoff validation:
+     · Missing design-level visibility specifications
+     · Missing method or operation signatures
+     · System operations from T2 not reflected in design
+⚠️  Accepting with warnings (enforce_contracts=False)
+⚠️ T4 accepted (failed)
+
+================================================================================
+📍 Phase: T5 — Java Implementation
+================================================================================
+   → Delegating to Producer-Reviewer pair...
+      Task: Java Implementation
+      Upstream: ('T4',)
+
+=== T5 Java Implementation  [model: ollama/deepseek-coder:6.7b] ===
+  iter 1 try 1: valid (3495 chars, 10.5s)
+  review 1: REJECTED
+  iter 2 try 1: valid (2798 chars, 8.3s)
+  review 2: REJECTED
+  iter 3 try 1: valid (1637 chars, 5.2s)
+  review 3: REJECTED
+  iter 4 try 1: valid (3890 chars, 10.6s)
+  review 4: REJECTED
+  iter 5 try 1: valid (1643 chars, 5.2s)
+  review 5: REJECTED
+  ⚠ no approval within N iterations; using best rejected artifact
+  controller: T5 round 1 — 2 finding(s), requesting revision
+    · Student.registerForCourse() -  Missing implementation.
+    · Student.dropFromCourse() - Missing implementation.
+  controller: T5 round 2 — 2 finding(s), requesting revision
+    · Student.registerForCourse() - Missing implementation
+    · Student.dropFromCourse() - Missing implementation
+   ✓ Received artifact (3890 chars)
+      Iterations: 5
+      Approved: False
+   🔍 Validating handoff contract...
+      Upstream deps: ['T4']
+   ✓ Handoff contract satisfied
+✅ T5 accepted (passed)
+
+================================================================================
+📍 Phase: T6 — JUnit 5 Testing
+================================================================================
+   → Delegating to Producer-Reviewer pair...
+      Task: JUnit 5 Testing
+      Upstream: ('T5',)
+
+=== T6 JUnit 5 Testing  [model: ollama/qwen2.5-coder:7b-instruct-q4_K_M] ===
+  iter 1 try 1: valid (4656 chars, 12.7s)
+  review 1: APPROVED
+  controller: T6 consistent
+   ✓ Received artifact (4656 chars)
+      Iterations: 1
+      Approved: True
+   🔍 Validating handoff contract...
+      Upstream deps: ['T5']
+   ✓ Handoff contract satisfied
+✅ T6 accepted (passed)
+
+================================================================================
+📊 ORCHESTRATION COMPLETE
+================================================================================
+   Completed phases: 6/6
+   ✅ All phases completed
+   Successful validations: 4
+   Failed validations: 2
+   Total violations: 5
+   Total time: 314.7s
+================================================================================
+   📝 Integration report written to /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c3_heterogeneous_controller/cs1_ucras/seed1-20261005-173342-120512/orchestrator_report.json
+measured compile_ok=False; generated tests_failed=0; tests_errors=0
+WARNING: T5: fallback/rejected artifact retained by original protocol
+WARNING: original fail_fast=false handoff/controller findings retained as measured outcomes
+complete: six-task execution and evaluation verified (quality outcomes are not completion gates)

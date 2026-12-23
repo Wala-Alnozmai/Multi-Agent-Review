@@ -1,0 +1,8 @@
+{
+ "valid": true,
+ "problems": [],
+ "warnings": [
+  "T5: fallback/rejected artifact retained by original protocol",
+  "original fail_fast=false handoff/controller findings retained as measured outcomes"
+ ]
+}

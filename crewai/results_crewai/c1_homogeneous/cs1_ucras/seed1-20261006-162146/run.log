@@ -1,0 +1,54 @@
+config      : c1_homogeneous (C1 — Homogeneous baseline)
+fingerprint : d0a2e298a251
+case study  : cs1_ucras — University Course Registration and Advising System
+seed        : 1
+homogeneous : True
+output      : /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c1_homogeneous/cs1_ucras/seed1-20261006-162146
+ollama      : http://127.0.0.1:11439
+model calls : /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c1_homogeneous/cs1_ucras/seed1-20261006-162146/model_calls.jsonl
+model: bare tag llama3:8b; num_ctx=8192 sent per request
+
+=== T1 Use Case Modeling  [model: ollama/llama3:8b] ===
+  iter 1 try 1: valid (4932 chars, 13.7s)
+  review 1: APPROVED
+
+=== T2 Use Case Specification  [model: ollama/llama3:8b] ===
+  iter 1 try 1: valid (8442 chars, 16.6s)
+  review 1: APPROVED
+
+=== T3 Domain Modeling  [model: ollama/llama3:8b] ===
+  iter 1 try 1: valid (619 chars, 2.5s)
+  review 1: APPROVED
+
+=== T4 Design Modeling  [model: ollama/llama3:8b] ===
+  iter 1 try 1: valid (2888 chars, 6.3s)
+  review 1: APPROVED
+
+=== T5 Java Implementation  [model: ollama/llama3:8b] ===
+  iter 1 try 1: valid (3971 chars, 7.3s)
+  review 1: APPROVED
+
+=== T6 JUnit 5 Testing  [model: ollama/llama3:8b] ===
+  iter 1 try 1: valid (3714 chars, 7.5s)
+  review 1: APPROVED
+
+generation finished in 1.1 min
+
+=== building and testing generated Java ===
+  main files : ['Advisor.java', 'Course.java', 'Registrar.java', 'Student.java']
+  test files : ['AdvisorTest.java', 'CourseTest.java', 'RegistrarTest.java', 'StudentTest.java']
+  compiles   : True (0 error lines)
+  tests      : 17 run, 0 failed, 0 errored  (model-written, not scored)
+  acceptance : 2/7 passed (fixed ground-truth suite)
+    ✗ inv2WaitlistOnFull: no waitlist concept anywhere in the system | Advisor[3 methods], Course[9 methods], Registrar[7 methods], Student[5 methods] ==> expected: <false> but was: <true>
+    ✗ inv5AutomaticPromotion: no waitlist promotion operation; INV5 requires automatic promotion in position order | Advisor[3 methods], Course[9 methods], Registrar[7 methods], Student[5 methods] ==> expected: <false> but was: <true>
+    ✗ inv4HoldBlocks: no registration-hold concept | Advisor[3 methods], Course[9 methods], Registrar[7 methods], Student[5 methods] ==> expected: <false> but was: <true>
+    ✗ declaresCoreTypes: core domain types absent: [[registration, enrollment, enrolment]] | found: Advisor[3 methods], Course[9 methods], Registrar[7 methods], Student[5 methods] ==> expected: <true> but was: <false>
+    ✗ inv3DeadlineOverride: drop exists ([Course.dropStudent, Registrar.dropStudent, Student.dropCourse]) but no deadline concept, so the post-deadline rule cannot be enforced ==> expected: <false> but was: <true>
+
+=== evaluating final output ===
+  completeness : 0.353
+  consistency  : 0.574
+  baseline V   : {'T1': 1.0, 'T2': 1.0, 'T3': 1.0, 'T4': 1.0, 'T5': 1.0, 'T6': 1.0}
+
+total wall time 1.2 min

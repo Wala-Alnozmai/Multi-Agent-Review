@@ -1,0 +1,100 @@
+-------------------------------------------------------------------------------
+Test set: acceptance.Cs2ShemsAcceptanceTest
+-------------------------------------------------------------------------------
+Tests run: 8, Failures: 8, Errors: 0, Skipped: 0, Time elapsed: 0.043 s <<< FAILURE! -- in acceptance.Cs2ShemsAcceptanceTest
+acceptance.Cs2ShemsAcceptanceTest.inv1SocBounds -- Time elapsed: 0.013 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: no battery type | Anomaly[0 methods], Appliance[0 methods], ControlDecision[0 methods], EnergyData[0 methods], EnergyFlow[0 methods], OptimizedSchedule[0 methods], Resident[0 methods], ResidentPreferences[0 methods], Schedule[0 methods], SolarGenerationForecast[0 methods], TariffSignal[0 methods] ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at acceptance.Cs2ShemsAcceptanceTest.inv1SocBounds(Cs2ShemsAcceptanceTest.java:70)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+acceptance.Cs2ShemsAcceptanceTest.inv4OverrideLifecycle -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: no override concept | Anomaly[0 methods], Appliance[0 methods], ControlDecision[0 methods], EnergyData[0 methods], EnergyFlow[0 methods], OptimizedSchedule[0 methods], Resident[0 methods], ResidentPreferences[0 methods], Schedule[0 methods], SolarGenerationForecast[0 methods], TariffSignal[0 methods] ==> expected: <false> but was: <true>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)
+	at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)
+	at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)
+	at acceptance.Cs2ShemsAcceptanceTest.inv4OverrideLifecycle(Cs2ShemsAcceptanceTest.java:141)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+acceptance.Cs2ShemsAcceptanceTest.inv6TokenScoping -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: long-lived secret fields are stored with no token/scope concept present: [Resident.password], violating INV6 ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at acceptance.Cs2ShemsAcceptanceTest.inv6TokenScoping(Cs2ShemsAcceptanceTest.java:182)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+acceptance.Cs2ShemsAcceptanceTest.inv3DeferableBounds -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: no load-shifting operation | Anomaly[0 methods], Appliance[0 methods], ControlDecision[0 methods], EnergyData[0 methods], EnergyFlow[0 methods], OptimizedSchedule[0 methods], Resident[0 methods], ResidentPreferences[0 methods], Schedule[0 methods], SolarGenerationForecast[0 methods], TariffSignal[0 methods] ==> expected: <false> but was: <true>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)
+	at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)
+	at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)
+	at acceptance.Cs2ShemsAcceptanceTest.inv3DeferableBounds(Cs2ShemsAcceptanceTest.java:125)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+acceptance.Cs2ShemsAcceptanceTest.declaresCoreTypes -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: core domain types absent: [[battery, storage]] | found: Anomaly[0 methods], Appliance[0 methods], ControlDecision[0 methods], EnergyData[0 methods], EnergyFlow[0 methods], OptimizedSchedule[0 methods], Resident[0 methods], ResidentPreferences[0 methods], Schedule[0 methods], SolarGenerationForecast[0 methods], TariffSignal[0 methods] ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at acceptance.Cs2ShemsAcceptanceTest.declaresCoreTypes(Cs2ShemsAcceptanceTest.java:40)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+acceptance.Cs2ShemsAcceptanceTest.inv2EvDeadline -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: an EV concept exists but no departure deadline is represented, so INV2 cannot be guaranteed ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at acceptance.Cs2ShemsAcceptanceTest.inv2EvDeadline(Cs2ShemsAcceptanceTest.java:116)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+acceptance.Cs2ShemsAcceptanceTest.inv5ConstraintValidation -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: no validation operation anywhere; control decisions are applied without checking physical or grid constraints | Anomaly[0 methods], Appliance[0 methods], ControlDecision[0 methods], EnergyData[0 methods], EnergyFlow[0 methods], OptimizedSchedule[0 methods], Resident[0 methods], ResidentPreferences[0 methods], Schedule[0 methods], SolarGenerationForecast[0 methods], TariffSignal[0 methods] ==> expected: <false> but was: <true>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)
+	at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)
+	at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)
+	at acceptance.Cs2ShemsAcceptanceTest.inv5ConstraintValidation(Cs2ShemsAcceptanceTest.java:157)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+acceptance.Cs2ShemsAcceptanceTest.hasBehaviourBeyondAccessors -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: the system exposes 0 non-accessor methods; a system of empty data holders cannot satisfy any behavioural requirement | Anomaly[0 methods], Appliance[0 methods], ControlDecision[0 methods], EnergyData[0 methods], EnergyFlow[0 methods], OptimizedSchedule[0 methods], Resident[0 methods], ResidentPreferences[0 methods], Schedule[0 methods], SolarGenerationForecast[0 methods], TariffSignal[0 methods] ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at acceptance.Cs2ShemsAcceptanceTest.hasBehaviourBeyondAccessors(Cs2ShemsAcceptanceTest.java:58)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+

@@ -1,0 +1,81 @@
+# Configuration 3 — Heterogeneous with controller.
+#
+# The model assignment below is BYTE-FOR-BYTE the same as c2_heterogeneous.yaml.
+# The single difference between C2 and C3 is the presence of the controller
+# agent, which is what makes the C2-vs-C3 comparison a clean test of controller
+# value rather than a confounded comparison of two different model mixes.
+#
+# Do not "improve" the model map here without making the identical change in
+# c2_heterogeneous.yaml — a test asserts the two maps stay in lockstep.
+name: c3_heterogeneous_controller
+label: "C3 — Heterogeneous with controller"
+description: >
+  Identical task-specialised model assignment to C2 (Granite 3.3 8B for requirements
+  T1-T2, Mistral 7B for design T3-T4, DeepSeek-Coder 6.7B for implementation T5,
+  Qwen2.5-Coder 7B Instruct for testing T6), plus a Gemma 2 9B controller agent that
+  maintains an artifact ledger and performs cross-phase consistency checking
+  before artifacts advance. Controller presence is the only difference from C2.
+
+model_defaults:
+  provider: ollama
+  base_url: http://127.0.0.1:11439  # HPC tunnel endpoint (matches OLLAMA_HOST)
+  temperature: 0.0      # identical decoding to C1 and C2
+  top_p: 1.0
+  num_ctx: 8192         # pinned into the served model tag (see ollama_models.py)
+  max_tokens: 4096
+
+models:
+  # --- Requirements analysis: Granite 3.3 8B ---
+  T1: granite3.3:8b     # Use Case Modeling + requirements traceability
+  T2: granite3.3:8b     # Use Case Specification + system operations
+
+  # --- Design modelling: Mistral 7B ---
+  T3: mistral:7b        # Domain Modeling
+  T4: mistral:7b        # Design Modeling
+
+  # --- Implementation: DeepSeek-Coder 6.7B ---
+  T5: deepseek-coder:6.7b
+
+  # --- Testing: Qwen2.5 Coder 7B ---
+  T6: qwen2.5-coder:7b-instruct-q4_K_M
+
+# THE independent variable for the C2-vs-C3 comparison.
+#
+# Gemma 2 9B is deliberately a different family from every producer/reviewer, so
+# the controller cannot simply agree with its own upstream output. It is the
+# largest checkpoint in the preregistered band; the controller mediates rather
+# than produces artifacts, so its capacity does not enter the producer
+# comparison against C1.
+controller:
+  model: gemma2:9b-instruct-q6_K
+  temperature: 0.0
+
+# Held identical to C1 and C2 — the measuring instrument is never a variable.
+judge: null
+
+# Use the 6-task consolidated pipeline
+task_set: six_step
+
+# Enable HADES-style orchestrator mode
+orchestrator_mode: true
+orchestrator_policy:
+  max_revision_rounds: 2
+  enforce_handoff_contracts: true
+  fail_fast: false  # Continue on handoff failures for full pipeline execution
+
+review:
+  max_iterations: 5           # N — identical to C1 and C2
+  max_retries: 5              # M — identical to C1 and C2
+  upstream_char_limit: null   # full upstream artifacts, as in C1 and C2
+
+# Controller behaviour. The controller does not rewrite artifacts: it inspects
+# each completed artifact against the ledger of everything approved upstream and
+# either passes it through or returns a consistency complaint that triggers a
+# further producer revision. Keeping it non-generative means any C3 improvement
+# is attributable to mediation, not to a ninth model quietly writing the code.
+controller_policy:
+  max_consistency_rounds: 2   # revision rounds the controller may force per task
+  checks:
+    - traceability            # do upstream elements survive into this artifact?
+    - schema                  # does the artifact keep its required structure?
+    - cross_phase             # do requirements, design, and code agree?

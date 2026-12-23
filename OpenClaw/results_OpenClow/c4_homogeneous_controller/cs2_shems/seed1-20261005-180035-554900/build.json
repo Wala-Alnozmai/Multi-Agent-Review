@@ -1,0 +1,39 @@
+{
+  "main_files": [
+    "AuditLogEntry.java",
+    "ControlDecision.java",
+    "DailySummary.java",
+    "EnergyFlow.java",
+    "EnergyStatus.java",
+    "Preferences.java",
+    "Range.java",
+    "Resident.java",
+    "SHEMS.java"
+  ],
+  "test_files": [
+    "AuditLogEntryTest.java",
+    "ControlDecisionTest.java",
+    "DailySummaryTest.java",
+    "EnergyFlowTest.java",
+    "EnergyStatusTest.java",
+    "PreferencesTest.java",
+    "RangeTest.java",
+    "ResidentTest.java",
+    "SHEMSTest.java"
+  ],
+  "compile_ok": false,
+  "compile_errors": 14,
+  "compile_log": "[ERROR] COMPILATION ERROR : \n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c4_homogeneous_controller/cs2_shems/seed1-20261005-180035-554900/java/src/main/java/shems/Preferences.java:[9,13] cannot find symbol\n  symbol:   class LocalTime\n  location: class shems.Preferences\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c4_homogeneous_controller/cs2_shems/seed1-20261005-180035-554900/java/src/main/java/shems/Preferences.java:[11,75] cannot find symbol\n  symbol:   class LocalTime\n  location: class shems.Preferences\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c4_homogeneous_controller/cs2_shems/seed1-20261005-180035-554900/java/src/main/java/shems/Preferences.java:[33,12] cannot find symbol\n  symbol:   class LocalTime\n  location: class shems.Preferences\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c4_homogeneous_controller/cs2_shems/seed1-20261005-180035-554900/java/src/main/java/shems/Preferences.java:[37,33] cannot find symbol\n  symbol:   class LocalTime\n  location: class shems.Preferences\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c4_homogeneous_controller/cs2_shems/seed1-20261005-180035-554900/java/src/main/java/shems/SHEMS.java:[9,18] cannot find symbol\n  symbol:   class TariffSignal\n  location: class shems.SHEMS\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c4_homogeneous_controller/cs2_shems/seed1-20261005-180035-554900/java/src/main/java/shems/SHEMS.java:[44,17] cannot find symbol\n  symbol:   class TariffSignal\n  location: class shems.SHEMS\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c4_homogeneous_controller/cs2_shems/seed1-20261005-180035-554900/java/src/main/java/shems/SHEMS.java:[48,39] cannot find symbol\n  symbol:   class TariffSignal\n  location: class shems.SHEMS\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.13.0:compile (default-compile) on project shems: Compilation failure: Compilation failure: \n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c4_homogeneous_controller/cs2_shems/seed1-20261005-180035-554900/java/src/main/java/shems/Preferences.java:[9,13] cannot find symbol\n[ERROR]   symbol:   class LocalTime\n[ERROR]   location: class shems.Preferences\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c4_homogeneous_controller/cs2_shems/seed1-20261005-180035-554900/java/src/main/java/shems/Preferences.java:[11,75] cannot find symbol\n[ERROR]   symbol:   class LocalTime\n[ERROR]   location: class shems.Preferences\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c4_homogeneous_controller/cs2_shems/seed1-20261005-180035-554900/java/src/main/java/shems/Preferences.java:[33,12] cannot find symbol\n[ERROR]   symbol:   class LocalTime\n[ERROR]   location: class shems.Preferences\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c4_homogeneous_controller/cs2_shems/seed1-20261005-180035-554900/java/src/main/java/shems/Preferences.java:[37,33] cannot find symbol\n[ERROR]   symbol:   class LocalTime\n[ERROR]   location: class shems.Preferences\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c4_homogeneous_controller/cs2_shems/seed1-20261005-180035-554900/java/src/main/java/shems/SHEMS.java:[9,18] cannot find symbol\n[ERROR]   symbol:   class TariffSignal\n[ERROR]   location: class shems.SHEMS\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c4_homogeneous_controller/cs2_shems/seed1-20261005-180035-554900/java/src/main/java/shems/SHEMS.java:[44,17] cannot find symbol\n[ERROR]   symbol:   class TariffSignal\n[ERROR]   location: class shems.SHEMS\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c4_homogeneous_controller/cs2_shems/seed1-20261005-180035-554900/java/src/main/java/shems/SHEMS.java:[48,39] cannot find symbol\n[ERROR]   symbol:   class TariffSignal\n[ERROR]   location: class shems.SHEMS\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+  "tests_ran": false,
+  "tests_total": 0,
+  "tests_failed": 0,
+  "tests_errors": 0,
+  "tests_skipped": 0,
+  "test_log": "",
+  "acceptance_ran": false,
+  "acceptance_total": 0,
+  "acceptance_failed": 0,
+  "acceptance_errors": 0,
+  "acceptance_log": "main sources did not compile; acceptance suite could not run",
+  "acceptance_failures": []
+}

@@ -1,0 +1,38 @@
+output: /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c2_heterogeneous/cs2_shems/seed1-20261005-172402-734720
+protocol: 8ceeaaa10c2da25b4b38f120cadc5c6726e218594d0ea9690063b9dd6e94bb3f
+
+=== T1 Use Case Modeling  [model: ollama/granite3.3:8b] ===
+  iter 1 try 1: valid (4485 chars, 12.3s)
+  review 1: APPROVED
+
+=== T2 Use Case Specification  [model: ollama/granite3.3:8b] ===
+  iter 1 try 1: valid (8230 chars, 22.1s)
+  review 1: APPROVED
+
+=== T3 Domain Modeling  [model: ollama/mistral:7b] ===
+  iter 1 try 1: valid (2622 chars, 7.8s)
+  review 1: APPROVED
+
+=== T4 Design Modeling  [model: ollama/mistral:7b] ===
+  iter 1 try 1: valid (5918 chars, 17.0s)
+  review 1: APPROVED
+
+=== T5 Java Implementation  [model: ollama/deepseek-coder:6.7b] ===
+  iter 1 try 1: valid (2201 chars, 6.7s)
+  review 1: REJECTED
+  iter 2 try 1: valid (2940 chars, 8.2s)
+  review 2: REJECTED
+  iter 3 try 1: valid (3048 chars, 8.7s)
+  review 3: REJECTED
+  iter 4 try 1: valid (2621 chars, 7.4s)
+  review 4: REJECTED
+  iter 5 try 1: valid (5833 chars, 16.4s)
+  review 5: REJECTED
+  ⚠ no approval within N iterations; using best rejected artifact
+
+=== T6 JUnit 5 Testing  [model: ollama/qwen2.5-coder:7b-instruct-q4_K_M] ===
+  iter 1 try 1: valid (8844 chars, 16.9s)
+  review 1: APPROVED
+measured compile_ok=True; generated tests_failed=0; tests_errors=0
+WARNING: T5: fallback/rejected artifact retained by original protocol
+complete: six-task execution and evaluation verified (quality outcomes are not completion gates)

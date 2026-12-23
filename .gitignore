@@ -1,0 +1,14 @@
+# OS & Python caches
+.DS_Store
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+.venv-*/
+venv/
+
+# Large vendored source & local runtime home state
+OpenClaw/.OpenClaw-source/
+OpenClaw/.OpenClaw-experiment-home/

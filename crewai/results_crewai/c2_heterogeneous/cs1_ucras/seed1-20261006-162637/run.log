@@ -1,0 +1,61 @@
+config      : c2_heterogeneous (C2 — Heterogeneous, no controller)
+fingerprint : c69579ba5d8f
+case study  : cs1_ucras — University Course Registration and Advising System
+seed        : 1
+homogeneous : False
+output      : /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs1_ucras/seed1-20261006-162637
+ollama      : http://127.0.0.1:11439
+model calls : /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs1_ucras/seed1-20261006-162637/model_calls.jsonl
+model: bare tag granite3.3:8b; num_ctx=8192 sent per request
+model: bare tag mistral:7b; num_ctx=8192 sent per request
+model: bare tag deepseek-coder:6.7b; num_ctx=8192 sent per request
+model: bare tag qwen2.5-coder:7b-instruct-q4_K_M; num_ctx=8192 sent per request
+
+=== T1 Use Case Modeling  [model: ollama/granite3.3:8b] ===
+  iter 1 try 1: valid (3734 chars, 14.5s)
+  review 1: APPROVED
+
+=== T2 Use Case Specification  [model: ollama/granite3.3:8b] ===
+  iter 1 try 1: valid (9360 chars, 25.4s)
+  review 1: APPROVED
+
+=== T3 Domain Modeling  [model: ollama/mistral:7b] ===
+  iter 1 try 1: valid (1167 chars, 8.3s)
+  review 1: APPROVED
+
+=== T4 Design Modeling  [model: ollama/mistral:7b] ===
+  iter 1 try 1: valid (7328 chars, 19.0s)
+  review 1: APPROVED
+
+=== T5 Java Implementation  [model: ollama/deepseek-coder:6.7b] ===
+  iter 1 try 1: valid (5381 chars, 18.4s)
+  review 1: REJECTED
+  iter 2 try 1: valid (9392 chars, 26.1s)
+  review 2: REJECTED
+  iter 3 try 1: valid (2915 chars, 9.9s)
+  review 3: REJECTED
+  iter 4 try 1: valid (5224 chars, 14.6s)
+  review 4: REJECTED
+  iter 5 try 1: valid (3946 chars, 11.3s)
+  review 5: REJECTED
+  ⚠ no approval within N iterations; using best rejected artifact
+
+=== T6 JUnit 5 Testing  [model: ollama/qwen2.5-coder:7b-instruct-q4_K_M] ===
+  iter 1 try 1: valid (11828 chars, 30.6s)
+  review 1: APPROVED
+
+generation finished in 3.6 min
+
+=== building and testing generated Java ===
+  main files : ['ApprovalRequest.java', 'Course.java', 'Enrollment.java', 'RegistrationHold.java', 'Student.java', 'TermCalendar.java', 'Waitlist.java']
+  test files : ['ApprovalRequestTest.java', 'CourseTest.java', 'EnrollmentTest.java', 'RegistrationHoldTest.java', 'StudentTest.java', 'TermCalendarTest.java', 'WaitlistTest.java']
+  compiles   : False (26 error lines)
+  tests      : 0 run, 0 failed, 0 errored  (model-written, not scored)
+  acceptance : did not run — main sources did not compile; acceptance suite could not run
+
+=== evaluating final output ===
+  completeness : 0.529
+  consistency  : 0.694
+  baseline V   : {'T1': 1.0, 'T2': 1.0, 'T3': 1.0, 'T4': 1.0, 'T5': 0.5, 'T6': 1.0}
+
+total wall time 3.7 min

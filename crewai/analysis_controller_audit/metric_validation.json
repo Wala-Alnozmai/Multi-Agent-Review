@@ -1,0 +1,170 @@
+[
+  {
+    "config": "C1",
+    "case": "cs1_ucras",
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c1_homogeneous/cs1_ucras/seed1-20261006-162146",
+    "stored": [
+      0.5741,
+      0.3529
+    ],
+    "recomputed": [
+      0.5741,
+      0.3529
+    ],
+    "match": true
+  },
+  {
+    "config": "C1",
+    "case": "cs2_shems",
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c1_homogeneous/cs2_shems/seed1-20261006-162300",
+    "stored": [
+      0.5741,
+      0.4375
+    ],
+    "recomputed": [
+      0.5741,
+      0.4375
+    ],
+    "match": true
+  },
+  {
+    "config": "C1",
+    "case": "cs4_ckms",
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c1_homogeneous/cs4_ckms/seed1-20261006-162526",
+    "stored": [
+      0.5787,
+      0.1176
+    ],
+    "recomputed": [
+      0.5787,
+      0.1176
+    ],
+    "match": true
+  },
+  {
+    "config": "C2",
+    "case": "cs1_ucras",
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs1_ucras/seed1-20261006-162637",
+    "stored": [
+      0.6944,
+      0.5294
+    ],
+    "recomputed": [
+      0.6944,
+      0.5294
+    ],
+    "match": true
+  },
+  {
+    "config": "C2",
+    "case": "cs2_shems",
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs2_shems/seed1-20261006-163019",
+    "stored": [
+      0.4995,
+      0.4375
+    ],
+    "recomputed": [
+      0.4995,
+      0.4375
+    ],
+    "match": true
+  },
+  {
+    "config": "C2",
+    "case": "cs4_ckms",
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs4_ckms/seed1-20261006-163618",
+    "stored": [
+      0.7315,
+      0.2941
+    ],
+    "recomputed": [
+      0.7315,
+      0.2941
+    ],
+    "match": true
+  },
+  {
+    "config": "C3",
+    "case": "cs1_ucras",
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs1_ucras/seed1-20261006-164000",
+    "stored": [
+      0.6398,
+      0.4118
+    ],
+    "recomputed": [
+      0.6398,
+      0.4118
+    ],
+    "match": true
+  },
+  {
+    "config": "C3",
+    "case": "cs2_shems",
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs2_shems/seed1-20261006-164514",
+    "stored": [
+      0.1444,
+      0.1875
+    ],
+    "recomputed": [
+      0.1444,
+      0.1875
+    ],
+    "match": true
+  },
+  {
+    "config": "C3",
+    "case": "cs4_ckms",
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs4_ckms/seed1-20261006-165559",
+    "stored": [
+      0.5579,
+      0.4118
+    ],
+    "recomputed": [
+      0.5579,
+      0.4118
+    ],
+    "match": true
+  },
+  {
+    "config": "C4",
+    "case": "cs1_ucras",
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs1_ucras/seed1-20261006-170453",
+    "stored": [
+      0.537,
+      0.2941
+    ],
+    "recomputed": [
+      0.537,
+      0.2941
+    ],
+    "match": true
+  },
+  {
+    "config": "C4",
+    "case": "cs2_shems",
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs2_shems/seed1-20261006-170657",
+    "stored": [
+      0.7185,
+      0.5
+    ],
+    "recomputed": [
+      0.7185,
+      0.5
+    ],
+    "match": true
+  },
+  {
+    "config": "C4",
+    "case": "cs4_ckms",
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs4_ckms/seed1-20261006-171349",
+    "stored": [
+      0.6898,
+      0.2941
+    ],
+    "recomputed": [
+      0.6898,
+      0.2941
+    ],
+    "match": true
+  }
+]

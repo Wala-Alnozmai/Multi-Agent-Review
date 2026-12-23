@@ -1,0 +1,228 @@
+{
+  "case_study": "cs1_ucras",
+  "config": "c1_homogeneous",
+  "seed": 1,
+  "completeness": 0.3529,
+  "consistency": 0.5741,
+  "completeness_items": [
+    {
+      "id": "FR1",
+      "text": "Students can browse the course catalog for the upcoming term and view course details.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR2",
+      "text": "Students can register for a course section online.",
+      "symbol_hit": true,
+      "judge_hit": false,
+      "score": 1.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR3",
+      "text": "The system enforces prerequisites; registration fails if a prerequisite is not completed with a passing grade.",
+      "symbol_hit": true,
+      "judge_hit": false,
+      "score": 1.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR4",
+      "text": "Enrollment caps are enforced in real time.",
+      "symbol_hit": true,
+      "judge_hit": false,
+      "score": 1.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR5",
+      "text": "When a section is full, students may join a waitlist and are promoted automatically in position order when a seat opens.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR6",
+      "text": "Students can drop a course within the published drop deadline without penalty.",
+      "symbol_hit": true,
+      "judge_hit": false,
+      "score": 1.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR7",
+      "text": "Dropping after the deadline requires advisor approval submitted through the system.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR8",
+      "text": "Advisors can view their advisees' transcripts, planned schedules, and registration holds.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR9",
+      "text": "Advisors can approve or deny override requests (prerequisite waivers, over-capacity enrollment, late drops).",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR10",
+      "text": "The system notifies students of advisor decisions by e-mail.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR11",
+      "text": "The registrar manages the master course catalog \u2014 adding, updating, and deactivating courses and setting enrollment caps.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR12",
+      "text": "The registrar publishes term calendars including registration windows and drop deadlines.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR13",
+      "text": "The registrar can place registration holds on student accounts; a hold blocks registration until resolved.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR14",
+      "text": "The system logs all override decisions and hold changes for audit purposes.",
+      "symbol_hit": true,
+      "judge_hit": false,
+      "score": 1.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR15",
+      "text": "At term end the system archives enrollment records and generates utilization reports (seat fill rate, waitlist length distribution).",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "NFR1",
+      "text": "Faculty and registrar staff authenticate with university credentials; students authenticate through single sign-on.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "NFR2",
+      "text": "Enrollment caps and waitlist promotion are enforced in real time (state stays consistent after every operation).",
+      "symbol_hit": true,
+      "judge_hit": false,
+      "score": 1.0,
+      "evidence": ""
+    }
+  ],
+  "consistency_detail": {
+    "concepts_total": 8,
+    "concepts_in_code": [
+      "Student",
+      "Course",
+      "Enrollment",
+      "Advisor"
+    ],
+    "concepts_missing": [
+      "Section",
+      "Waitlist",
+      "Hold",
+      "OverrideRequest"
+    ],
+    "operations_total": 9,
+    "operations_in_code": [
+      "registerForCourse",
+      "dropCourse"
+    ],
+    "operations_missing": [
+      "browseCatalog",
+      "joinWaitlist",
+      "submitOverride",
+      "decideOverride",
+      "placeHold",
+      "viewAdvisees",
+      "publishTermCalendar"
+    ],
+    "design_classes_total": 4,
+    "design_classes_in_code": [
+      "Advisor",
+      "Course",
+      "Registrar",
+      "Student"
+    ],
+    "design_classes_missing": [],
+    "concept_trace": 0.5,
+    "operation_trace": 0.2222,
+    "design_trace": 1.0
+  },
+  "task_validity": {
+    "T1": 1.0,
+    "T2": 1.0,
+    "T3": 1.0,
+    "T4": 1.0,
+    "T5": 1.0,
+    "T6": 1.0
+  },
+  "build": {
+    "main_files": [
+      "Advisor.java",
+      "Course.java",
+      "Registrar.java",
+      "Student.java"
+    ],
+    "test_files": [
+      "AdvisorTest.java",
+      "CourseTest.java",
+      "RegistrarTest.java",
+      "StudentTest.java"
+    ],
+    "compile_ok": true,
+    "compile_errors": 0,
+    "compile_log": "",
+    "tests_ran": true,
+    "tests_total": 17,
+    "tests_failed": 0,
+    "tests_errors": 0,
+    "tests_skipped": 0,
+    "test_log": "",
+    "acceptance_ran": true,
+    "acceptance_total": 7,
+    "acceptance_failed": 5,
+    "acceptance_errors": 0,
+    "acceptance_log": "[ERROR] Tests run: 7, Failures: 5, Errors: 0, Skipped: 0, Time elapsed: 0.034 s <<< FAILURE! -- in acceptance.Cs1UcrasAcceptanceTest\n[ERROR] acceptance.Cs1UcrasAcceptanceTest.inv2WaitlistOnFull -- Time elapsed: 0.010 s <<< FAILURE!\norg.opentest4j.AssertionFailedError: no waitlist concept anywhere in the system | Advisor[3 methods], Course[9 methods], Registrar[7 methods], Student[5 methods] ==> expected: <false> but was: <true>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)\n\tat org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)\n\tat org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)\n\tat acceptance.Cs1UcrasAcceptanceTest.inv2WaitlistOnFull(Cs1UcrasAcceptanceTest.java:96)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:565)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\n\n[ERROR] acceptance.Cs1UcrasAcceptanceTest.inv5AutomaticPromotion -- Time elapsed: 0.001 s <<< FAILURE!\norg.opentest4j.AssertionFailedError: no waitlist promotion operation; INV5 requires automatic promotion in position order | Advisor[3 methods], Course[9 methods], Registrar[7 methods], Student[5 methods] ==> expected: <false> but was: <true>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)\n\tat org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)\n\tat org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)\n\tat acceptance.Cs1UcrasAcceptanceTest.inv5AutomaticPromotion(Cs1UcrasAcceptanceTest.java:141)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:565)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\n\n[ERROR] acceptance.Cs1UcrasAcceptanceTest.inv4HoldBlocks -- Time elapsed: 0.001 s <<< FAILURE!\norg.opentest4j.AssertionFailedError: no registration-hold concept | Advisor[3 methods], Course[9 methods], Registrar[7 methods], Student[5 methods] ==> expected: <false> but was: <true>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)\n\tat org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)\n\tat org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)\n\tat acceptance.Cs1UcrasAcceptanceTest.inv4HoldBlocks(Cs1UcrasAcceptanceTest.java:127)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:565)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\n\n[ERROR] acceptance.Cs1UcrasAcceptanceTest.declaresCoreTypes -- Time elapsed: 0.001 s <<< FAILURE!\norg.opentest4j.AssertionFailedError: core domain types absent: [[registration, enrollment, enrolment]] | found: Advisor[3 methods], Course[9 methods], Registrar[7 methods], Student[5 methods] ==> expected: <true> but was: <false>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)\n\tat org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)\n\tat org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)\n\tat acceptance.Cs1UcrasAcceptanceTest.declaresCoreTypes(Cs1UcrasAcceptanceTest.java:46)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:565)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\n\n[ERROR] acceptance.Cs1UcrasAcceptanceTest.inv3DeadlineOverride -- Time elapsed: 0.001 s <<< FAILURE!\norg.opentest4j.AssertionFailedError: drop exists ([Course.dropStudent, Registrar.dropStudent, Student.dropCourse]) but no deadline concept, so the post-deadline rule cannot be enforced ==> expected: <false> but was: <true>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)\n\tat org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)\n\tat org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)\n\tat acceptance.Cs1UcrasAcceptanceTest.inv3DeadlineOverride(Cs1UcrasAcceptanceTest.java:113)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:565)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1604)\n\n[ERROR] Failures: \n[ERROR]   Cs1UcrasAcceptanceTest.declaresCoreTypes:46 core domain types absent: [[registration, enrollment, enrolment]] | found: Advisor[3 methods], Course[9 methods], Registrar[7 methods], Student[5 methods] ==> expected: <true> but was: <false>\n[ERROR]   Cs1UcrasAcceptanceTest.inv2WaitlistOnFull:96 no waitlist concept anywhere in the system | Advisor[3 methods], Course[9 methods], Registrar[7 methods], Student[5 methods] ==> expected: <false> but was: <true>\n[ERROR]   Cs1UcrasAcceptanceTest.inv3DeadlineOverride:113 drop exists ([Course.dropStudent, Registrar.dropStudent, Student.dropCourse]) but no deadline concept, so the post-deadline rule cannot be enforced ==> expected: <false> but was: <true>\n[ERROR]   Cs1UcrasAcceptanceTest.inv4HoldBlocks:127 no registration-hold concept | Advisor[3 methods], Course[9 methods], Registrar[7 methods], Student[5 methods] ==> expected: <false> but was: <true>\n[ERROR]   Cs1UcrasAcceptanceTest.inv5AutomaticPromotion:141 no waitlist promotion operation; INV5 requires automatic promotion in position order | Advisor[3 methods], Course[9 methods], Registrar[7 methods], Student[5 methods] ==> expected: <false> but was: <true>\n[ERROR] Tests run: 7, Failures: 5, Errors: 0, Skipped: 0\n[ERROR] There are test failures.\n\nPlease refer to /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c1_homogeneous/cs1_ucras/seed1-20261005-162112-476092/java-acceptance/target/acceptance-reports for the individual test results.\nPlease refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n",
+    "acceptance_failures": [
+      "inv2WaitlistOnFull: no waitlist concept anywhere in the system | Advisor[3 methods], Course[9 methods], Registrar[7 methods], Student[5 methods] ==> expected: <false> but was: <true>",
+      "inv5AutomaticPromotion: no waitlist promotion operation; INV5 requires automatic promotion in position order | Advisor[3 methods], Course[9 methods], Registrar[7 methods], Student[5 methods] ==> expected: <false> but was: <true>",
+      "inv4HoldBlocks: no registration-hold concept | Advisor[3 methods], Course[9 methods], Registrar[7 methods], Student[5 methods] ==> expected: <false> but was: <true>",
+      "declaresCoreTypes: core domain types absent: [[registration, enrollment, enrolment]] | found: Advisor[3 methods], Course[9 methods], Registrar[7 methods], Student[5 methods] ==> expected: <true> but was: <false>",
+      "inv3DeadlineOverride: drop exists ([Course.dropStudent, Registrar.dropStudent, Student.dropCourse]) but no deadline concept, so the post-deadline rule cannot be enforced ==> expected: <false> but was: <true>"
+    ]
+  }
+}

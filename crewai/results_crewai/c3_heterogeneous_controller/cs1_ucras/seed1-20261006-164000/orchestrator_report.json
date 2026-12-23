@@ -1,0 +1,72 @@
+{
+  "orchestrator_model": "ollama/gemma2:9b-instruct-q6_K",
+  "policy": {
+    "max_revision_rounds": 2,
+    "enforce_contracts": true,
+    "fail_fast": false
+  },
+  "validations": [
+    {
+      "task_id": "T1",
+      "status": "passed",
+      "violations": [],
+      "revisions_attempted": 0,
+      "revisions_successful": 0,
+      "seconds": 0.0004658699035644531
+    },
+    {
+      "task_id": "T2",
+      "status": "passed",
+      "violations": [],
+      "revisions_attempted": 0,
+      "revisions_successful": 0,
+      "seconds": 0.0003528594970703125
+    },
+    {
+      "task_id": "T3",
+      "status": "failed",
+      "violations": [
+        "Missing class attributes",
+        "No use case traceability (UC IDs from T1/T2 not referenced)"
+      ],
+      "revisions_attempted": 0,
+      "revisions_successful": 0,
+      "seconds": 0.000202178955078125
+    },
+    {
+      "task_id": "T4",
+      "status": "failed",
+      "violations": [
+        "Missing design-level visibility specifications",
+        "Missing method or operation signatures",
+        "System operations from T2 not reflected in design"
+      ],
+      "revisions_attempted": 0,
+      "revisions_successful": 0,
+      "seconds": 0.00022220611572265625
+    },
+    {
+      "task_id": "T5",
+      "status": "passed",
+      "violations": [],
+      "revisions_attempted": 0,
+      "revisions_successful": 0,
+      "seconds": 0.0006132125854492188
+    },
+    {
+      "task_id": "T6",
+      "status": "passed",
+      "violations": [],
+      "revisions_attempted": 0,
+      "revisions_successful": 0,
+      "seconds": 0.0002980232238769531
+    }
+  ],
+  "summary": {
+    "total_phases": 6,
+    "successful": 4,
+    "failed": 2,
+    "total_violations": 5,
+    "total_revisions": 0
+  }
+}

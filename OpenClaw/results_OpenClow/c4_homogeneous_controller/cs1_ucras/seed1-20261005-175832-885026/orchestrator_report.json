@@ -1,0 +1,74 @@
+{
+  "orchestrator_model": "ollama/llama3:8b",
+  "policy": {
+    "max_revision_rounds": 2,
+    "enforce_contracts": true,
+    "fail_fast": false
+  },
+  "validations": [
+    {
+      "task_id": "T1",
+      "status": "passed",
+      "violations": [],
+      "revisions_attempted": 0,
+      "revisions_successful": 0,
+      "seconds": 0.0002579689025878906
+    },
+    {
+      "task_id": "T2",
+      "status": "failed",
+      "violations": [
+        "Missing specifications for 1 use case(s) from T1: UC15"
+      ],
+      "revisions_attempted": 0,
+      "revisions_successful": 0,
+      "seconds": 0.0003228187561035156
+    },
+    {
+      "task_id": "T3",
+      "status": "failed",
+      "violations": [
+        "Missing class attributes",
+        "No use case traceability (UC IDs from T1/T2 not referenced)"
+      ],
+      "revisions_attempted": 0,
+      "revisions_successful": 0,
+      "seconds": 0.00024580955505371094
+    },
+    {
+      "task_id": "T4",
+      "status": "failed",
+      "violations": [
+        "Missing design-level visibility specifications",
+        "Missing method or operation signatures",
+        "System operations from T2 not reflected in design"
+      ],
+      "revisions_attempted": 0,
+      "revisions_successful": 0,
+      "seconds": 9.512901306152344e-05
+    },
+    {
+      "task_id": "T5",
+      "status": "passed",
+      "violations": [],
+      "revisions_attempted": 0,
+      "revisions_successful": 0,
+      "seconds": 0.00015211105346679688
+    },
+    {
+      "task_id": "T6",
+      "status": "passed",
+      "violations": [],
+      "revisions_attempted": 0,
+      "revisions_successful": 0,
+      "seconds": 6.67572021484375e-05
+    }
+  ],
+  "summary": {
+    "total_phases": 6,
+    "successful": 3,
+    "failed": 3,
+    "total_violations": 6,
+    "total_revisions": 0
+  }
+}

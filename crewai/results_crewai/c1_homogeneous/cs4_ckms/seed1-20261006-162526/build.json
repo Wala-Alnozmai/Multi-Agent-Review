@@ -1,0 +1,36 @@
+{
+  "main_files": [
+    "Auditor.java",
+    "Developer.java",
+    "Key.java",
+    "KeyRequest.java",
+    "SecurityAdministrator.java",
+    "Vault.java"
+  ],
+  "test_files": [
+    "AuditorTest.java",
+    "DeveloperTest.java",
+    "KeyRequestTest.java",
+    "KeyTest.java",
+    "SecurityAdministratorTest.java",
+    "VaultTest.java"
+  ],
+  "compile_ok": true,
+  "compile_errors": 0,
+  "compile_log": "",
+  "tests_ran": true,
+  "tests_total": 24,
+  "tests_failed": 1,
+  "tests_errors": 0,
+  "tests_skipped": 0,
+  "test_log": "[ERROR] Tests run: 6, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.007 s <<< FAILURE! -- in ckms.DeveloperTest\n[ERROR] ckms.DeveloperTest.testRegisterForCourse_Failure -- Time elapsed: 0.003 s <<< FAILURE!\norg.opentest4j.AssertionFailedError: expected: <false> but was: <true>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)\n\tat org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)\n\tat org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:31)\n\tat org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:231)\n\tat ckms.DeveloperTest.testRegisterForCourse_Failure(DeveloperTest.java:26)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n\n[ERROR] Failures: \n[ERROR]   DeveloperTest.testRegisterForCourse_Failure:26 expected: <false> but was: <true>\n[ERROR] Tests run: 24, Failures: 1, Errors: 0, Skipped: 0\n[ERROR] There are test failures.\n\nPlease refer to /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c1_homogeneous/cs4_ckms/seed1-20261006-162526/java/target/surefire-reports for the individual test results.\nPlease refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n",
+  "acceptance_ran": true,
+  "acceptance_total": 7,
+  "acceptance_failed": 2,
+  "acceptance_errors": 0,
+  "acceptance_log": "[ERROR] Tests run: 7, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.030 s <<< FAILURE! -- in acceptance.Cs4CkmsAcceptanceTest\n[ERROR] acceptance.Cs4CkmsAcceptanceTest.inv3ScopedTokenAccess -- Time elapsed: 0.008 s <<< FAILURE!\norg.opentest4j.AssertionFailedError: no scoped-token concept found; INV3 requires vault-API access via scoped tokens | Auditor[3 methods], Developer[6 methods], Key[6 methods], KeyRequest[4 methods], SecurityAdministrator[3 methods], Vault[2 methods] ==> expected: <true> but was: <false>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)\n\tat org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)\n\tat org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)\n\tat acceptance.Cs4CkmsAcceptanceTest.inv3ScopedTokenAccess(Cs4CkmsAcceptanceTest.java:106)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n\n[ERROR] acceptance.Cs4CkmsAcceptanceTest.inv4RotationInvalidatesOld -- Time elapsed: 0.001 s <<< FAILURE!\norg.opentest4j.AssertionFailedError: no rotation operation | Auditor[3 methods], Developer[6 methods], Key[6 methods], KeyRequest[4 methods], SecurityAdministrator[3 methods], Vault[2 methods] ==> expected: <false> but was: <true>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)\n\tat org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)\n\tat org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)\n\tat acceptance.Cs4CkmsAcceptanceTest.inv4RotationInvalidatesOld(Cs4CkmsAcceptanceTest.java:115)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n\n[ERROR] Failures: \n[ERROR]   Cs4CkmsAcceptanceTest.inv3ScopedTokenAccess:106 no scoped-token concept found; INV3 requires vault-API access via scoped tokens | Auditor[3 methods], Developer[6 methods], Key[6 methods], KeyRequest[4 methods], SecurityAdministrator[3 methods], Vault[2 methods] ==> expected: <true> but was: <false>\n[ERROR]   Cs4CkmsAcceptanceTest.inv4RotationInvalidatesOld:115 no rotation operation | Auditor[3 methods], Developer[6 methods], Key[6 methods], KeyRequest[4 methods], SecurityAdministrator[3 methods], Vault[2 methods] ==> expected: <false> but was: <true>\n[ERROR] Tests run: 7, Failures: 2, Errors: 0, Skipped: 0\n[ERROR] There are test failures.\n\nPlease refer to /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c1_homogeneous/cs4_ckms/seed1-20261006-162526/java-acceptance/target/acceptance-reports for the individual test results.\nPlease refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n",
+  "acceptance_failures": [
+    "inv3ScopedTokenAccess: no scoped-token concept found; INV3 requires vault-API access via scoped tokens | Auditor[3 methods], Developer[6 methods], Key[6 methods], KeyRequest[4 methods], SecurityAdministrator[3 methods], Vault[2 methods] ==> ex",
+    "inv4RotationInvalidatesOld: no rotation operation | Auditor[3 methods], Developer[6 methods], Key[6 methods], KeyRequest[4 methods], SecurityAdministrator[3 methods], Vault[2 methods] ==> expected: <false> but was: <true>"
+  ]
+}

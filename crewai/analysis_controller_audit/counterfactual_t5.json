@@ -1,0 +1,182 @@
+[
+  {
+    "config": "C3",
+    "case": "cs1_ucras",
+    "variant": "final",
+    "completeness": 0.4118,
+    "consistency": 0.6398,
+    "main_classes": 5,
+    "t5_chars": 3890,
+    "design_classes": 10
+  },
+  {
+    "config": "C3",
+    "case": "cs1_ucras",
+    "variant": "pre_T5_revision",
+    "completeness": 0.4118,
+    "consistency": 0.6398,
+    "main_classes": 5,
+    "t5_chars": 3890,
+    "design_classes": 10
+  },
+  {
+    "config": "C3",
+    "case": "cs1_ucras",
+    "variant": "pre_T4_and_T5_revision",
+    "completeness": 0.4118,
+    "consistency": 0.6398,
+    "main_classes": 5,
+    "t5_chars": 3890,
+    "design_classes": 10
+  },
+  {
+    "config": "C3",
+    "case": "cs2_shems",
+    "variant": "final",
+    "completeness": 0.1875,
+    "consistency": 0.1444,
+    "main_classes": 2,
+    "t5_chars": 2369,
+    "design_classes": 15
+  },
+  {
+    "config": "C3",
+    "case": "cs2_shems",
+    "variant": "pre_T5_revision",
+    "completeness": 0.25,
+    "consistency": 0.1778,
+    "main_classes": 4,
+    "t5_chars": 3312,
+    "design_classes": 15
+  },
+  {
+    "config": "C3",
+    "case": "cs2_shems",
+    "variant": "pre_T4_and_T5_revision",
+    "completeness": 0.25,
+    "consistency": 0.1692,
+    "main_classes": 4,
+    "t5_chars": 3312,
+    "design_classes": 13
+  },
+  {
+    "config": "C3",
+    "case": "cs4_ckms",
+    "variant": "final",
+    "completeness": 0.4118,
+    "consistency": 0.5579,
+    "main_classes": 13,
+    "t5_chars": 8573,
+    "design_classes": 16
+  },
+  {
+    "config": "C3",
+    "case": "cs4_ckms",
+    "variant": "pre_T5_revision",
+    "completeness": 0.4118,
+    "consistency": 0.6204,
+    "main_classes": 16,
+    "t5_chars": 9778,
+    "design_classes": 16
+  },
+  {
+    "config": "C3",
+    "case": "cs4_ckms",
+    "variant": "pre_T4_and_T5_revision",
+    "completeness": 0.4118,
+    "consistency": 0.6204,
+    "main_classes": 16,
+    "t5_chars": 9778,
+    "design_classes": 15
+  },
+  {
+    "config": "C4",
+    "case": "cs1_ucras",
+    "variant": "final",
+    "completeness": 0.2941,
+    "consistency": 0.537,
+    "main_classes": 4,
+    "t5_chars": 3751,
+    "design_classes": 4
+  },
+  {
+    "config": "C4",
+    "case": "cs1_ucras",
+    "variant": "pre_T5_revision",
+    "completeness": 0.2941,
+    "consistency": 0.537,
+    "main_classes": 4,
+    "t5_chars": 3751,
+    "design_classes": 4
+  },
+  {
+    "config": "C4",
+    "case": "cs1_ucras",
+    "variant": "pre_T4_and_T5_revision",
+    "completeness": 0.2941,
+    "consistency": 0.537,
+    "main_classes": 4,
+    "t5_chars": 3751,
+    "design_classes": 4
+  },
+  {
+    "config": "C4",
+    "case": "cs2_shems",
+    "variant": "final",
+    "completeness": 0.5,
+    "consistency": 0.7185,
+    "main_classes": 9,
+    "t5_chars": 7578,
+    "design_classes": 4
+  },
+  {
+    "config": "C4",
+    "case": "cs2_shems",
+    "variant": "pre_T5_revision",
+    "completeness": 0.5,
+    "consistency": 0.7185,
+    "main_classes": 9,
+    "t5_chars": 7578,
+    "design_classes": 4
+  },
+  {
+    "config": "C4",
+    "case": "cs2_shems",
+    "variant": "pre_T4_and_T5_revision",
+    "completeness": 0.5,
+    "consistency": 0.7185,
+    "main_classes": 9,
+    "t5_chars": 7578,
+    "design_classes": 4
+  },
+  {
+    "config": "C4",
+    "case": "cs4_ckms",
+    "variant": "final",
+    "completeness": 0.2941,
+    "consistency": 0.6898,
+    "main_classes": 10,
+    "t5_chars": 7199,
+    "design_classes": 10
+  },
+  {
+    "config": "C4",
+    "case": "cs4_ckms",
+    "variant": "pre_T5_revision",
+    "completeness": 0.2941,
+    "consistency": 0.6898,
+    "main_classes": 10,
+    "t5_chars": 7199,
+    "design_classes": 10
+  },
+  {
+    "config": "C4",
+    "case": "cs4_ckms",
+    "variant": "pre_T4_and_T5_revision",
+    "completeness": 0.2941,
+    "consistency": 0.6898,
+    "main_classes": 10,
+    "t5_chars": 7199,
+    "design_classes": 10
+  }
+]

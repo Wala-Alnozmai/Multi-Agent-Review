@@ -1,0 +1,173 @@
+{
+  "C2vsC3/cs1_ucras": {
+    "index": 0,
+    "task_a": "T1",
+    "actor_a": "producer",
+    "task_b": "T1",
+    "actor_b": "producer",
+    "kind": "same_request_diff_response",
+    "first_diff_char": 67,
+    "a_snip": "**Functional Requirements (FR):**\n\nFR1: Students can browse the course catalog for the upcoming term.\nFR2: Students can view detai",
+    "b_snip": "**Functional Requirements (FR):**\n\nFR1: Browse Course Catalog - Students can view the course offerings for the upcoming term.\nFR2:",
+    "a_len": 3734,
+    "b_len": 5243
+  },
+  "C2vsC3/cs2_shems": {
+    "index": 0,
+    "task_a": "T1",
+    "actor_a": "producer",
+    "task_b": "T1",
+    "actor_b": "producer",
+    "kind": "same_request_diff_response",
+    "first_diff_char": 511,
+    "a_snip": "mits.\nFR5: The system detects anomalies (unexpected consumption spikes, inverter faults, battery degradation) and alerts residents",
+    "b_snip": "mits.\nFR5: The system detects anomalies and alerts residents.\nFR6: The system maintains an audit log of all control decisions and ",
+    "a_len": 4485,
+    "b_len": 4348
+  },
+  "C2vsC3/cs4_ckms": {
+    "index": 4,
+    "task_a": "T3",
+    "actor_a": "producer",
+    "task_b": "T2",
+    "actor_b": "controller",
+    "kind": "diff_request",
+    "first_diff_char": 0,
+    "a_snip": " Domain Classes:\n- Developer\n- SecurityAdministrator\n- Key\n- Vault\n- KeyRequest\n- KeyMater",
+    "b_snip": "CONSISTENT \n\n\n",
+    "a_len": 2228,
+    "b_len": 14
+  },
+  "C1vsC4/cs1_ucras": {
+    "index": 4,
+    "task_a": "T3",
+    "actor_a": "producer",
+    "task_b": "T2",
+    "actor_b": "controller",
+    "kind": "diff_request",
+    "first_diff_char": 0,
+    "a_snip": "Domain Classes:\n  - Student: studentId, name, major\n  - Course: courseId, name, credits, p",
+    "b_snip": "CONSISTENT",
+    "a_len": 619,
+    "b_len": 10
+  },
+  "C1vsC4/cs2_shems": {
+    "index": 4,
+    "task_a": "T3",
+    "actor_a": "producer",
+    "task_b": "T2",
+    "actor_b": "controller",
+    "kind": "diff_request",
+    "first_diff_char": 0,
+    "a_snip": "Domain Classes:\n  - Resident: account, preferences\n  - SHEMS: preferences, tariffSignals, ",
+    "b_snip": "CONSISTENT",
+    "a_len": 720,
+    "b_len": 10
+  },
+  "C1vsC4/cs4_ckms": {
+    "index": 4,
+    "task_a": "T3",
+    "actor_a": "producer",
+    "task_b": "T2",
+    "actor_b": "controller",
+    "kind": "diff_request",
+    "first_diff_char": 0,
+    "a_snip": "Domain Classes:\n  - Developer: account, keyRequestId\n  - Security Administrator: account\n ",
+    "b_snip": "CONSISTENT",
+    "a_len": 774,
+    "b_len": 10
+  },
+  "crewai_vs_hermes/C1/cs1_ucras": {
+    "index": null,
+    "kind": "identical_prefix",
+    "calls_a": 12,
+    "calls_b": 12
+  },
+  "crewai_vs_hermes/C1/cs2_shems": {
+    "index": 0,
+    "task_a": "T1",
+    "actor_a": "producer",
+    "task_b": "T1",
+    "actor_b": "producer",
+    "kind": "same_request_diff_response",
+    "first_diff_char": 227,
+    "a_snip": "on, and battery state of charge through the mobile app.\nFR3: Residents can set comfort and cost preferences (e.g., target temperat",
+    "b_snip": "on, and battery state of charge through a mobile app.\nFR3: Residents can set comfort and cost preferences (e.g., target temperatur",
+    "a_len": 3478,
+    "b_len": 3697
+  },
+  "crewai_vs_hermes/C1/cs4_ckms": {
+    "index": 0,
+    "task_a": "T1",
+    "actor_a": "producer",
+    "task_b": "T1",
+    "actor_b": "producer",
+    "kind": "same_request_diff_response",
+    "first_diff_char": 166,
+    "a_snip": "urity administrators review key requests, approve or deny them based on the organization's cryptographic policy.\nFR3: The system g",
+    "b_snip": "urity administrators review key requests and approve or deny them based on the organization's cryptographic policy.\nFR3: The syste",
+    "a_len": 4885,
+    "b_len": 4904
+  },
+  "crewai_vs_hermes/C2/cs1_ucras": {
+    "index": null,
+    "kind": "identical_prefix",
+    "calls_a": 20,
+    "calls_b": 20
+  },
+  "crewai_vs_hermes/C2/cs2_shems": {
+    "index": null,
+    "kind": "identical_prefix",
+    "calls_a": 20,
+    "calls_b": 20
+  },
+  "crewai_vs_hermes/C2/cs4_ckms": {
+    "index": null,
+    "kind": "identical_prefix",
+    "calls_a": 20,
+    "calls_b": 20
+  },
+  "crewai_vs_hermes/C3/cs1_ucras": {
+    "index": 35,
+    "task_a": "T6",
+    "actor_a": "producer",
+    "task_b": "T6",
+    "actor_b": "producer",
+    "kind": "same_request_diff_response",
+    "first_diff_char": 1957,
+    "a_snip": "st);\n        assertTrue(overrideRequest.hasOverrideRequest());\n    }\n\n    @Test\n    public void testSetEnrollmentStatus_Success() ",
+    "b_snip": "st);\n        assertTrue(overrideRequest.getAdvisorDecision());\n    }\n\n    @Test\n    public void testHasOverrideRequest_Success() {",
+    "a_len": 4658,
+    "b_len": 4656
+  },
+  "crewai_vs_hermes/C3/cs2_shems": {
+    "index": null,
+    "kind": "identical_prefix",
+    "calls_a": 37,
+    "calls_b": 37
+  },
+  "crewai_vs_hermes/C3/cs4_ckms": {
+    "index": null,
+    "kind": "identical_prefix",
+    "calls_a": 40,
+    "calls_b": 40
+  },
+  "crewai_vs_hermes/C4/cs1_ucras": {
+    "index": null,
+    "kind": "identical_prefix",
+    "calls_a": 25,
+    "calls_b": 25
+  },
+  "crewai_vs_hermes/C4/cs2_shems": {
+    "index": null,
+    "kind": "identical_prefix",
+    "calls_a": 25,
+    "calls_b": 25
+  },
+  "crewai_vs_hermes/C4/cs4_ckms": {
+    "index": null,
+    "kind": "identical_prefix",
+    "calls_a": 23,
+    "calls_b": 23
+  }
+}

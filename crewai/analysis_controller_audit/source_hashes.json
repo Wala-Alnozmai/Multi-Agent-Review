@@ -1,0 +1,962 @@
+[
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c1_homogeneous/cs1_ucras/seed1-20261006-162146/evaluation.json",
+    "sha256": "e4134ff7d5759ca2b9f1c06f4163db35e6270f8614e3b77fe245fad7b9d8fea6"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c1_homogeneous/cs1_ucras/seed1-20261006-162146/trace.json",
+    "sha256": "70e78f7cbb909f2f11d716fd6094b700e9de9607a72407277a114f056b3c3ef8"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c1_homogeneous/cs1_ucras/seed1-20261006-162146/model_calls.jsonl",
+    "sha256": "fb10445b3ad4b5bf0cbd531d6c7cb946cac2560ce076b5e12098dfbb4cc28479"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c1_homogeneous/cs1_ucras/seed1-20261006-162146/artifacts/T1_use_case_model.md",
+    "sha256": "21e57d348ae3c9a8cdc675e5e7dd92b71afd566e979462b08f60185fb49cf404"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c1_homogeneous/cs1_ucras/seed1-20261006-162146/artifacts/T2_use_case_spec.md",
+    "sha256": "50a25b071ae4b12d440eb7a6c68db103f6a4b800ae18c8cc58617ea4c6b8ccb3"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c1_homogeneous/cs1_ucras/seed1-20261006-162146/artifacts/T3_domain_model.md",
+    "sha256": "02e1f43b3e11b0a8c6ae1308e5e24dcc06e48b31c66b5b53d9104f40720ec5a2"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c1_homogeneous/cs1_ucras/seed1-20261006-162146/artifacts/T4_design_model.md",
+    "sha256": "c651f0ffed5aafc257fe25d297120a332019549ac92d63c0a711884f8a7160e9"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c1_homogeneous/cs1_ucras/seed1-20261006-162146/artifacts/T5_implementation.md",
+    "sha256": "8741a91939d933d35c9eb006890028283b5d9e3f88e0b3b9aaeeb26848c8ea57"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c1_homogeneous/cs1_ucras/seed1-20261006-162146/artifacts/T6_tests.md",
+    "sha256": "a1ad68db823f131bc434b7daed1e8ed6df2561d1cd1dc69409f8978fe3a37407"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c1_homogeneous/cs2_shems/seed1-20261006-162300/evaluation.json",
+    "sha256": "b978e2533b85f4203810c52b8a668094e0619036399d3b60899a70e7e0397ad2"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c1_homogeneous/cs2_shems/seed1-20261006-162300/trace.json",
+    "sha256": "1b80f85d2b0f5c39b8bc444c0f0adc5126eedccf160de9926cebf9511ee6bfd6"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c1_homogeneous/cs2_shems/seed1-20261006-162300/model_calls.jsonl",
+    "sha256": "20fa9f71e26b0a08500f44b77056fa1e18970d86f3a4bb04904c7f394d5884d9"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c1_homogeneous/cs2_shems/seed1-20261006-162300/artifacts/T1_use_case_model.md",
+    "sha256": "43402257d1d51663388d5af5eec3f099b49f4dd4cd37b787844bdd2b33fe35c3"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c1_homogeneous/cs2_shems/seed1-20261006-162300/artifacts/T2_use_case_spec.md",
+    "sha256": "825961069f4a0c7a64d2ea5a5538f5b282bee2af19f7e4f20ff68d54b267f68d"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c1_homogeneous/cs2_shems/seed1-20261006-162300/artifacts/T3_domain_model.md",
+    "sha256": "cd95ad17dfc1e441b8c8e832b2f9e9cd887de44a7d8e5e147b58fdc89d2f7e0b"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c1_homogeneous/cs2_shems/seed1-20261006-162300/artifacts/T4_design_model.md",
+    "sha256": "721ad05b5c0ee0a7d59b090faca29e373c719355d496455164ba6aa9a33be61b"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c1_homogeneous/cs2_shems/seed1-20261006-162300/artifacts/T5_implementation.md",
+    "sha256": "341b42817593d2896c707c61a0ae67224e49548cbb1310d8978a979d854131a9"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c1_homogeneous/cs2_shems/seed1-20261006-162300/artifacts/T6_tests.md",
+    "sha256": "3c3addf0a91f0f87b7b685863473f130fcf013e239c194086acbd98014eb57e8"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c1_homogeneous/cs4_ckms/seed1-20261006-162526/evaluation.json",
+    "sha256": "0a0bf6eb9dfed7298ced63fb8f30685b58e0381cc01f8e4e588f58aeb717e585"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c1_homogeneous/cs4_ckms/seed1-20261006-162526/trace.json",
+    "sha256": "1a4fc02364cde84c591b2392bc3ee5306b35129ce876a584035349438c60a9bd"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c1_homogeneous/cs4_ckms/seed1-20261006-162526/model_calls.jsonl",
+    "sha256": "2afdea158f39e28f6e60a128f8a15d66276b5400d97b5bce1c1044fe31adbaee"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c1_homogeneous/cs4_ckms/seed1-20261006-162526/artifacts/T1_use_case_model.md",
+    "sha256": "1eb1d5969f2b820c01ff3f965976e6b4608683c0bb4d842e4d5c33013eba36c9"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c1_homogeneous/cs4_ckms/seed1-20261006-162526/artifacts/T2_use_case_spec.md",
+    "sha256": "b5c8393977de76e4753dfffe29def7c14d81a9ee517f4573eec45a111d0a6406"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c1_homogeneous/cs4_ckms/seed1-20261006-162526/artifacts/T3_domain_model.md",
+    "sha256": "be77cd28f61c01d49348bacbae42d1f46b4b02f0df4aa8e9e5482dfff98eb5c6"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c1_homogeneous/cs4_ckms/seed1-20261006-162526/artifacts/T4_design_model.md",
+    "sha256": "48d149128af0f9ef3eeec3575d6ad616145969912a7b1775b85d3bdaf8d0706c"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c1_homogeneous/cs4_ckms/seed1-20261006-162526/artifacts/T5_implementation.md",
+    "sha256": "2f94e70753db2d895b4a9301e249583a60796e366717806b7304e71894d5061d"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c1_homogeneous/cs4_ckms/seed1-20261006-162526/artifacts/T6_tests.md",
+    "sha256": "f6350d3ed8f66df7eb60ec5930f1c428598595341f2ea8d79f3a9f918a2c658e"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs1_ucras/seed1-20261006-162637/evaluation.json",
+    "sha256": "944dec8d8b9c111b5b8e224d34059174ab7f1d469bda55676d1d95bd02bc5804"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs1_ucras/seed1-20261006-162637/trace.json",
+    "sha256": "cfddca07e1d118c006bbfb7248889cb5937a7a0ac643b27d1a7b053aeea08080"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs1_ucras/seed1-20261006-162637/model_calls.jsonl",
+    "sha256": "7a282ce59f629c6b4bfb5a931983adb74f49f4f8361bd3f7b8a04536318dbb1e"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs1_ucras/seed1-20261006-162637/artifacts/T1_use_case_model.md",
+    "sha256": "143fb16b856b00182b18cdfd67584aa959fe974b7dc30650deb9962474c68194"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs1_ucras/seed1-20261006-162637/artifacts/T2_use_case_spec.md",
+    "sha256": "97dc1a34ea206395a04efd48e8a1256d513b660a7f50bc06ea6d869ec27d0019"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs1_ucras/seed1-20261006-162637/artifacts/T3_domain_model.md",
+    "sha256": "98379717a1da245f91d059ff0f680d3aa916bc88d5543eb43369ca881f1dd1c4"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs1_ucras/seed1-20261006-162637/artifacts/T4_design_model.md",
+    "sha256": "ce087965ffb60b7b1347f28d6f386b04632101af3bcaa8500990ebfb654bc32f"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs1_ucras/seed1-20261006-162637/artifacts/T5_implementation.md",
+    "sha256": "ff861a663012ed7e12cab8b223bc3bf4a69d6d05be7dacc4703190a94d133215"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs1_ucras/seed1-20261006-162637/artifacts/T6_tests.md",
+    "sha256": "777236295eb61ef60862afd47ca520d910f2cf6656f7bdd00310861a99f75752"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs2_shems/seed1-20261006-163019/evaluation.json",
+    "sha256": "c713377f2dd0b80808f6730445ede64ce15eeb6bbf6c79d7da03030c752c7180"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs2_shems/seed1-20261006-163019/trace.json",
+    "sha256": "4fd6933e7aae78a03ea32c864adcc0337109f18486c54dcf98d1a9ad13ae6021"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs2_shems/seed1-20261006-163019/model_calls.jsonl",
+    "sha256": "a10a15a5907096ab11b97efdbdb73d403c492d22aa065c6415312adb76fd8bc6"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs2_shems/seed1-20261006-163019/artifacts/T1_use_case_model.md",
+    "sha256": "60b18b174528bbabdd2342913a4d8f999f1bbfefee90555ccdc0823a392ee8d4"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs2_shems/seed1-20261006-163019/artifacts/T2_use_case_spec.md",
+    "sha256": "aceef5b97a2c98fb5bf13bcfb98e7c79af0b5464653dda3e9e1f293a6277faf2"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs2_shems/seed1-20261006-163019/artifacts/T3_domain_model.md",
+    "sha256": "1eeac8b1dace1214caf7a1c4ce2eb1932cae68188ebf5658952f2846fef8e5f6"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs2_shems/seed1-20261006-163019/artifacts/T4_design_model.md",
+    "sha256": "4b61c5dd048da01a605da66d20287fa97e9edadb142ae2893b2bdce2ca62778b"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs2_shems/seed1-20261006-163019/artifacts/T5_implementation.md",
+    "sha256": "c8ff29c88ada643a8fd48f770a6bcb2e13708e6de2eac62cff915fd527032019"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs2_shems/seed1-20261006-163019/artifacts/T6_tests.md",
+    "sha256": "00633daa07138206affab84216d4373e657fc85c5d625f465a2a0821e76b5600"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs4_ckms/seed1-20261006-163618/evaluation.json",
+    "sha256": "bff9dc88bf933637975d9d9d4561364f4d5ee2ea7df09e80000e1585cbdd7d21"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs4_ckms/seed1-20261006-163618/trace.json",
+    "sha256": "7a1bc1488af3fafa71e86ab9a5f4262119992b3699993f0f951f3d9eec736d1d"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs4_ckms/seed1-20261006-163618/model_calls.jsonl",
+    "sha256": "73a112049fd13db432e803870b00fe923097a531e46468ae1f6dca9c2fe3ecbb"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs4_ckms/seed1-20261006-163618/artifacts/T1_use_case_model.md",
+    "sha256": "ec7eaf6396ef248eec1d954d0db36f566f802e8abf8bd545e09ac7d3753bc803"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs4_ckms/seed1-20261006-163618/artifacts/T2_use_case_spec.md",
+    "sha256": "06a4c1d8baabb3cbf4d315cf654d38d8d1b476accc6a9d9f06a55e1ed65d71a2"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs4_ckms/seed1-20261006-163618/artifacts/T3_domain_model.md",
+    "sha256": "7032c25d93553b46d7f9ef356ca71583f7d89dee9e5f32a9d33c44174462e8db"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs4_ckms/seed1-20261006-163618/artifacts/T4_design_model.md",
+    "sha256": "610b97b94e23c2dc5e73e6e1070a1361ace721701f5f81d895f025cbe9056619"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs4_ckms/seed1-20261006-163618/artifacts/T5_implementation.md",
+    "sha256": "9814bb1e45cd308fbf8c84cff6c844113df362d64655040d7820ff50bb2095d7"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs4_ckms/seed1-20261006-163618/artifacts/T6_tests.md",
+    "sha256": "6c49731740b96331d2ae8b299aaf03a1b54a5262081d3ce05546212a8bd5c077"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs1_ucras/seed1-20261006-164000/evaluation.json",
+    "sha256": "06ccc771a9ba3c95cac8757743ec8c9a5c0fb0f964babda9ead8719e0c901463"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs1_ucras/seed1-20261006-164000/trace.json",
+    "sha256": "a49909ccca6d104c33f8d7659e4ece53cce8c00b8aacf26aebe542de960e7e85"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs1_ucras/seed1-20261006-164000/model_calls.jsonl",
+    "sha256": "15166b991e67e095eb0a121ee7a7526d81e26743ea9a06827f9ac2eaf003a44e"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs1_ucras/seed1-20261006-164000/artifacts/T1_use_case_model.md",
+    "sha256": "998dad4233a71729f44c86fbb67ad726853acb03bb711d26da96e88208fecc10"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs1_ucras/seed1-20261006-164000/artifacts/T2_use_case_spec.md",
+    "sha256": "d1d2d0457e764f6cafd3ce0221e34870607955e572193156742421e57eaadd52"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs1_ucras/seed1-20261006-164000/artifacts/T3_domain_model.md",
+    "sha256": "fb72fbedbe32a9e201850c243b8c78708440ac915786243ef1fa424f379c6406"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs1_ucras/seed1-20261006-164000/artifacts/T4_design_model.md",
+    "sha256": "1b9b87988cfcfa1dd06af5fdc1daf77580ae2195195e50f39c55cf17b6b0a6ee"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs1_ucras/seed1-20261006-164000/artifacts/T5_implementation.md",
+    "sha256": "5db0ca3c2c0103cc3b936ee59011aa4c053586600d99f3457db363f40e64847a"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs1_ucras/seed1-20261006-164000/artifacts/T6_tests.md",
+    "sha256": "582004e99b80dc88a945e2f9f276b005cf2aeffb89df7b70b63ca2c9f0d6e1f7"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs1_ucras/seed1-20261006-164000/controller_ledger.json",
+    "sha256": "220421f1f870c9d7433518de4030b33dad81b7b77b1961f3add23f0aa3d5324d"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs1_ucras/seed1-20261006-164000/orchestrator_report.json",
+    "sha256": "b0bcdadc43ec0ac9d316e0a59ab46c70c4a269ce717b514c3137b40dfdcb85c8"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs2_shems/seed1-20261006-164514/evaluation.json",
+    "sha256": "ab27d2747bb3c01a8b794dca6c9944d0a3b9ada84e32330e64015daa79bf7319"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs2_shems/seed1-20261006-164514/trace.json",
+    "sha256": "68c38474a805cf6568ead8ab512b651b58ce2479e31cff9047be809c51d4b155"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs2_shems/seed1-20261006-164514/model_calls.jsonl",
+    "sha256": "1cfaad917d885fc6d6b50af601a0c71e7bb65eadf43976fdeeab77eda1a56d41"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs2_shems/seed1-20261006-164514/artifacts/T1_use_case_model.md",
+    "sha256": "a8ceb6fc86e9de69b9318a11d5c7371cdb4229f33afad54748d408a96032ccd3"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs2_shems/seed1-20261006-164514/artifacts/T2_use_case_spec.md",
+    "sha256": "c130a49d5f2b6b51e53c05a2a3052579635c5ecbe2440dbc910a99bf8cbe2d48"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs2_shems/seed1-20261006-164514/artifacts/T3_domain_model.md",
+    "sha256": "cf658dd45ee2e87155d41fa40cb91fee8c1a008636a493b8482829613d1b32fb"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs2_shems/seed1-20261006-164514/artifacts/T4_design_model.md",
+    "sha256": "1d2cb0dcb66822f0a71072d7e6529a94812bb09bad699a3de6d7f1bd665b8bad"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs2_shems/seed1-20261006-164514/artifacts/T5_implementation.md",
+    "sha256": "ca8a683d71a734139c491141cea18d1c4a8747f0b0852ac7ad76b46837e107af"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs2_shems/seed1-20261006-164514/artifacts/T6_tests.md",
+    "sha256": "eaf34749e29877c6909a9a322406c7da4cd6433ae4129a1dd1ac372a435a73ee"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs2_shems/seed1-20261006-164514/controller_ledger.json",
+    "sha256": "40ba33b734be2623fe18c1ca615e70bf8df68f515d82cb52fd81086c71627540"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs2_shems/seed1-20261006-164514/orchestrator_report.json",
+    "sha256": "a3128454d76cc1b584240e5f784b7b538fb15251d9f02248b1b980c7d1faab22"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs4_ckms/seed1-20261006-165559/evaluation.json",
+    "sha256": "2e491342b010f95fcebe26efaec0b621311f97ec2ea6a0f7476558b9e8a7e7b6"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs4_ckms/seed1-20261006-165559/trace.json",
+    "sha256": "53ae0998d07af4ef22a5f81781899ece09bf1af4f8741856cfe03c55bd144a0f"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs4_ckms/seed1-20261006-165559/model_calls.jsonl",
+    "sha256": "49f58c160c28a625510249b3eebeed74af4661029db93de3c7ffb2e4a379bd60"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs4_ckms/seed1-20261006-165559/artifacts/T1_use_case_model.md",
+    "sha256": "ec7eaf6396ef248eec1d954d0db36f566f802e8abf8bd545e09ac7d3753bc803"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs4_ckms/seed1-20261006-165559/artifacts/T2_use_case_spec.md",
+    "sha256": "9fee35ea97dee121f890cb28127603128d1acc08c083c48838f1c903151ec9a4"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs4_ckms/seed1-20261006-165559/artifacts/T3_domain_model.md",
+    "sha256": "b55a34d3ece83931b34b4c8e9c7d2e0f4e5828fa6913c321bb6fa4ee9460ee58"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs4_ckms/seed1-20261006-165559/artifacts/T4_design_model.md",
+    "sha256": "71d3ae822c3bcd960fe9a25633c62bc269d06eede028f0ea043b3be0f29300ae"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs4_ckms/seed1-20261006-165559/artifacts/T5_implementation.md",
+    "sha256": "08b3bafeb84cced40e23b8e54c4662d8646da5c6f940a9ef153e3c21b5b45419"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs4_ckms/seed1-20261006-165559/artifacts/T6_tests.md",
+    "sha256": "ad60e81ee8e8929743ffa8a159476c54c309edcbcfe7916d4a8eebe3e58b62a8"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs4_ckms/seed1-20261006-165559/controller_ledger.json",
+    "sha256": "6875a1807cca46a513aabc9a035b1e44eab92621a93ea4e4c77bdb9f1738975a"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs4_ckms/seed1-20261006-165559/orchestrator_report.json",
+    "sha256": "ffa442c3b0eed57f633f629f7a954b769715e9b81219ded944ecea1e71cd7190"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs1_ucras/seed1-20261006-170453/evaluation.json",
+    "sha256": "7404c009ad12d6cb7ced9759caaf2b3ea04c18c3a78b6775a560c37b295ea57c"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs1_ucras/seed1-20261006-170453/trace.json",
+    "sha256": "aad7872d0354f4d2d388aabc2218c262a3566fb0e03a9536958fb0550a111145"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs1_ucras/seed1-20261006-170453/model_calls.jsonl",
+    "sha256": "b19da79a092b4f5226fe08f777ff72dea66af7df93bd2e932c6bd5f0821cbcec"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs1_ucras/seed1-20261006-170453/artifacts/T1_use_case_model.md",
+    "sha256": "21e57d348ae3c9a8cdc675e5e7dd92b71afd566e979462b08f60185fb49cf404"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs1_ucras/seed1-20261006-170453/artifacts/T2_use_case_spec.md",
+    "sha256": "af3b98a53b266a9e9456c8c234ef35df37d8f5f4444b3c47fe42adfe185b763a"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs1_ucras/seed1-20261006-170453/artifacts/T3_domain_model.md",
+    "sha256": "a699c7d57986309778057978bd44cc40f853b96442b73ad40c62474cfb0c968d"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs1_ucras/seed1-20261006-170453/artifacts/T4_design_model.md",
+    "sha256": "ab5cc9937d81827790f4995152fcd6c7a79c3474dc990d19c8217600b4ae1c66"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs1_ucras/seed1-20261006-170453/artifacts/T5_implementation.md",
+    "sha256": "c31b9daaacece9771f58ce18fb8bc77be7febb2737214de4de6e2f5b8f3555b3"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs1_ucras/seed1-20261006-170453/artifacts/T6_tests.md",
+    "sha256": "0ced990fe5da4809f0eacb8063fda9efe4d8b91270506667b3ec3a4ae6e5e52a"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs1_ucras/seed1-20261006-170453/controller_ledger.json",
+    "sha256": "4c2c343c2c45168344112c159f0d99d3573d3c905ac1a99d37789dfd609a556e"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs1_ucras/seed1-20261006-170453/orchestrator_report.json",
+    "sha256": "5eaa6e91fb1b25f8c4d0b61a73a6bfa454e2a6772fd81f165c20ad4d6953fa26"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs2_shems/seed1-20261006-170657/evaluation.json",
+    "sha256": "5980883fcff63477c2b3e9a47e989fd33389b02cf1bd14190ef2cbd95185a6e3"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs2_shems/seed1-20261006-170657/trace.json",
+    "sha256": "6a89c0962ed447dd5a55ccd28be6e93e65db91e3a2819083967c7749be8d4b37"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs2_shems/seed1-20261006-170657/model_calls.jsonl",
+    "sha256": "bee5b88bce1042ece88f33666f7cf69d178dff858e9e7ee09b0ead26e47e7150"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs2_shems/seed1-20261006-170657/artifacts/T1_use_case_model.md",
+    "sha256": "43402257d1d51663388d5af5eec3f099b49f4dd4cd37b787844bdd2b33fe35c3"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs2_shems/seed1-20261006-170657/artifacts/T2_use_case_spec.md",
+    "sha256": "5a7010f6c9fc9fa44b31a8c2ca5c4d61e65efd041ae0894eaa15481009645bf6"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs2_shems/seed1-20261006-170657/artifacts/T3_domain_model.md",
+    "sha256": "be39cf70e83911518cd8010ed38eee6b36a60cb67e05792bf91311261f301c10"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs2_shems/seed1-20261006-170657/artifacts/T4_design_model.md",
+    "sha256": "6cfced078aacb2eed478fbed935be3b7b9482b50caaa00f34f2dc7ca76fac8b5"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs2_shems/seed1-20261006-170657/artifacts/T5_implementation.md",
+    "sha256": "7d3c2447223e4537feb0f56ec676f2be8c39b77aa690e326f5d95ea713eba104"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs2_shems/seed1-20261006-170657/artifacts/T6_tests.md",
+    "sha256": "6e990d184bd47f40bc5bfee8424c5c78c4b18b174c1feb10277a64351334b2d2"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs2_shems/seed1-20261006-170657/controller_ledger.json",
+    "sha256": "38cf6b2606c789e936a467beeb7232822491b4569a8a9bd5b8e774390b0c2479"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs2_shems/seed1-20261006-170657/orchestrator_report.json",
+    "sha256": "c8751eb35300136c4d871cc15e434d2d3323640419b6194336dd66242cf84745"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs4_ckms/seed1-20261006-171349/evaluation.json",
+    "sha256": "33c4f2471ae2872dcc7c745c5ee49106e0e38725784e1e043a4befcc533c0204"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs4_ckms/seed1-20261006-171349/trace.json",
+    "sha256": "f7cee3d5a770b6c2def7be5fe0464d34a59c93820c0f30e7e88d2e44a5f7845f"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs4_ckms/seed1-20261006-171349/model_calls.jsonl",
+    "sha256": "d57fc536d938ee25bdbec810b20270c12051264100d9db63b812ff4acc7fc72f"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs4_ckms/seed1-20261006-171349/artifacts/T1_use_case_model.md",
+    "sha256": "1eb1d5969f2b820c01ff3f965976e6b4608683c0bb4d842e4d5c33013eba36c9"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs4_ckms/seed1-20261006-171349/artifacts/T2_use_case_spec.md",
+    "sha256": "df861216a9889a7eab19c389e8991adb6842420ee6101c0cb8a4a5143bca9610"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs4_ckms/seed1-20261006-171349/artifacts/T3_domain_model.md",
+    "sha256": "5d9bac401e2fd0ee50edb922d0c9dfaf3288e512a066726e0f923da7a1d54ab2"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs4_ckms/seed1-20261006-171349/artifacts/T4_design_model.md",
+    "sha256": "9b7a4058da8cb6efb4b871d65990a4a4a5ee9c60fd5b24d6f3103fb5230b142f"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs4_ckms/seed1-20261006-171349/artifacts/T5_implementation.md",
+    "sha256": "ed6eabe29e2998f834bc35e8c6004b64cf659c2ff557b5c068c0604cf36a2e28"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs4_ckms/seed1-20261006-171349/artifacts/T6_tests.md",
+    "sha256": "b5b1afe3e002f73398bcc3b5d22aa0ae95ef5cd0a231f19dd1e777aca7811783"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs4_ckms/seed1-20261006-171349/controller_ledger.json",
+    "sha256": "da773405dea4774e2a6b23971d53eb9c6d93fdf73dd03ecbed6b2fb312dcdfe6"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs4_ckms/seed1-20261006-171349/orchestrator_report.json",
+    "sha256": "30aa355227b738b9d5945af9d321953fe4a6a9cf9a4aaf6c4b71097f84aa97fd"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c1_homogeneous/cs1_ucras/seed1-20261005-162759-041871/evaluation.json",
+    "sha256": "24c5d708a7775835aff6b6afcbaac0607afa8acb062b0df62511582fb4171912"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c1_homogeneous/cs1_ucras/seed1-20261005-162759-041871/trace.json",
+    "sha256": "1de9faa50ba2cad7201a4864530450ae91b7398e0da6d930630dc9b63d08b4ce"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c1_homogeneous/cs1_ucras/seed1-20261005-162759-041871/model_calls.jsonl",
+    "sha256": "106b126849be35fe4ea32fda9b563e0fbbd9c5d668ac9d2ca7540beec835cd50"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c1_homogeneous/cs1_ucras/seed1-20261005-162759-041871/artifacts/T1_use_case_model.md",
+    "sha256": "21e57d348ae3c9a8cdc675e5e7dd92b71afd566e979462b08f60185fb49cf404"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c1_homogeneous/cs1_ucras/seed1-20261005-162759-041871/artifacts/T2_use_case_spec.md",
+    "sha256": "50a25b071ae4b12d440eb7a6c68db103f6a4b800ae18c8cc58617ea4c6b8ccb3"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c1_homogeneous/cs1_ucras/seed1-20261005-162759-041871/artifacts/T3_domain_model.md",
+    "sha256": "02e1f43b3e11b0a8c6ae1308e5e24dcc06e48b31c66b5b53d9104f40720ec5a2"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c1_homogeneous/cs1_ucras/seed1-20261005-162759-041871/artifacts/T4_design_model.md",
+    "sha256": "c651f0ffed5aafc257fe25d297120a332019549ac92d63c0a711884f8a7160e9"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c1_homogeneous/cs1_ucras/seed1-20261005-162759-041871/artifacts/T5_implementation.md",
+    "sha256": "8741a91939d933d35c9eb006890028283b5d9e3f88e0b3b9aaeeb26848c8ea57"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c1_homogeneous/cs1_ucras/seed1-20261005-162759-041871/artifacts/T6_tests.md",
+    "sha256": "a1ad68db823f131bc434b7daed1e8ed6df2561d1cd1dc69409f8978fe3a37407"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c1_homogeneous/cs2_shems/seed1-20261005-171601-648507/evaluation.json",
+    "sha256": "6443f6b0d997b2f49fe1d5148ab1019a539097aab8c6d23d938c15cb6495a173"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c1_homogeneous/cs2_shems/seed1-20261005-171601-648507/trace.json",
+    "sha256": "e522337ba15543065740c326d91e4550d5d7e03a5f9e087f162db6b4d902f383"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c1_homogeneous/cs2_shems/seed1-20261005-171601-648507/model_calls.jsonl",
+    "sha256": "8773b9649bc696983bb1c172f00b42af2f85c3c9f0436e48810a0bb1c5d8c0f1"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c1_homogeneous/cs2_shems/seed1-20261005-171601-648507/artifacts/T1_use_case_model.md",
+    "sha256": "4553416cf7ec61da6ed25f867271e58ce21e3aacac4b462d268937d41fb6a809"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c1_homogeneous/cs2_shems/seed1-20261005-171601-648507/artifacts/T2_use_case_spec.md",
+    "sha256": "faf069a205b17a003c124e665ab9ac3c5b4bcdd13bcc9dcc80a5fb80766d0dda"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c1_homogeneous/cs2_shems/seed1-20261005-171601-648507/artifacts/T3_domain_model.md",
+    "sha256": "30ddfeba011825c8a4761177c84ac8fbfc6868e35acbebbc1eeb9ddd67554834"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c1_homogeneous/cs2_shems/seed1-20261005-171601-648507/artifacts/T4_design_model.md",
+    "sha256": "99c85f33df5af72f8e28ce1b2a0c8dacd5f73a7c36d49eb5338dd2d076321717"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c1_homogeneous/cs2_shems/seed1-20261005-171601-648507/artifacts/T5_implementation.md",
+    "sha256": "33a36aa1c420d53a25d132e18661fdb5da85e32feb54f333a44e098735c02c19"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c1_homogeneous/cs2_shems/seed1-20261005-171601-648507/artifacts/T6_tests.md",
+    "sha256": "a30726145d45a9c984631d04d9fd6b5ded5f2fb0b97ff3300b2741e4c70e6553"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c1_homogeneous/cs4_ckms/seed1-20261005-171908-559520/evaluation.json",
+    "sha256": "2f38296f6f7d77e174c502dea1b168f807e298c7f81959172302645b9316121c"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c1_homogeneous/cs4_ckms/seed1-20261005-171908-559520/trace.json",
+    "sha256": "b623e8a1e4489620b1ba3ddff009748674d0790f0eb5386a73ff002fa39c270e"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c1_homogeneous/cs4_ckms/seed1-20261005-171908-559520/model_calls.jsonl",
+    "sha256": "f7c07b3c8d5e1020027d965596e0a94b792ddf2f7a5361a76c645ebc54e646e4"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c1_homogeneous/cs4_ckms/seed1-20261005-171908-559520/artifacts/T1_use_case_model.md",
+    "sha256": "c806f2964649cebd5be7b562a7a32e22b6446a049aec5e549d1892114fe92c5e"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c1_homogeneous/cs4_ckms/seed1-20261005-171908-559520/artifacts/T2_use_case_spec.md",
+    "sha256": "fcc6e75d2859e2eb144e8217fba906db84a02e5f30566738c45fe537d39a0766"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c1_homogeneous/cs4_ckms/seed1-20261005-171908-559520/artifacts/T3_domain_model.md",
+    "sha256": "eaa56c30b77b88844ce61e1a20423cad32d9dcf52dbc3578a8d5d4bd9ce4b5c8"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c1_homogeneous/cs4_ckms/seed1-20261005-171908-559520/artifacts/T4_design_model.md",
+    "sha256": "72280d1c171e49e8786b3037b52a2b5e654cd9b177e180c421d1c2bd0d1262fa"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c1_homogeneous/cs4_ckms/seed1-20261005-171908-559520/artifacts/T5_implementation.md",
+    "sha256": "aa0ceb8d3ad7e47edcc273cbd5cd20268ec908eeb7be9cdb14382aca56e243e4"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c1_homogeneous/cs4_ckms/seed1-20261005-171908-559520/artifacts/T6_tests.md",
+    "sha256": "ecad944dc2b334576e53cf775e3f0e785237e40fdc17fa20fabc0d05d814f9a5"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c2_heterogeneous/cs1_ucras/seed1-20261005-172018-658038/evaluation.json",
+    "sha256": "587666bbb27b22939756fef0339a65cda35825126eddb5f4e90cd762172d3590"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c2_heterogeneous/cs1_ucras/seed1-20261005-172018-658038/trace.json",
+    "sha256": "db744d545a05de33d9e422ff57bda86b05764c6da86833630c8dbf187c469b81"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c2_heterogeneous/cs1_ucras/seed1-20261005-172018-658038/model_calls.jsonl",
+    "sha256": "0870b12a171d9b3c105f57e9d84b987d31df6493cc0e152d01c352e87705105f"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c2_heterogeneous/cs1_ucras/seed1-20261005-172018-658038/artifacts/T1_use_case_model.md",
+    "sha256": "143fb16b856b00182b18cdfd67584aa959fe974b7dc30650deb9962474c68194"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c2_heterogeneous/cs1_ucras/seed1-20261005-172018-658038/artifacts/T2_use_case_spec.md",
+    "sha256": "97dc1a34ea206395a04efd48e8a1256d513b660a7f50bc06ea6d869ec27d0019"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c2_heterogeneous/cs1_ucras/seed1-20261005-172018-658038/artifacts/T3_domain_model.md",
+    "sha256": "98379717a1da245f91d059ff0f680d3aa916bc88d5543eb43369ca881f1dd1c4"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c2_heterogeneous/cs1_ucras/seed1-20261005-172018-658038/artifacts/T4_design_model.md",
+    "sha256": "ce087965ffb60b7b1347f28d6f386b04632101af3bcaa8500990ebfb654bc32f"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c2_heterogeneous/cs1_ucras/seed1-20261005-172018-658038/artifacts/T5_implementation.md",
+    "sha256": "ff861a663012ed7e12cab8b223bc3bf4a69d6d05be7dacc4703190a94d133215"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c2_heterogeneous/cs1_ucras/seed1-20261005-172018-658038/artifacts/T6_tests.md",
+    "sha256": "777236295eb61ef60862afd47ca520d910f2cf6656f7bdd00310861a99f75752"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c2_heterogeneous/cs2_shems/seed1-20261005-172402-734720/evaluation.json",
+    "sha256": "0c645ca74c7f9ce653c1cc356bd31e4737dc9715e8f0302c82f5741873023be0"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c2_heterogeneous/cs2_shems/seed1-20261005-172402-734720/trace.json",
+    "sha256": "4b63e20d9f4585e2dcc22ed5428796e204d4143282474a0fc45beab9eef15c28"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c2_heterogeneous/cs2_shems/seed1-20261005-172402-734720/model_calls.jsonl",
+    "sha256": "8df86d7ed21df2585040bccb5d8715d6e86a284a07ac5e294cb34812344581c0"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c2_heterogeneous/cs2_shems/seed1-20261005-172402-734720/artifacts/T1_use_case_model.md",
+    "sha256": "60b18b174528bbabdd2342913a4d8f999f1bbfefee90555ccdc0823a392ee8d4"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c2_heterogeneous/cs2_shems/seed1-20261005-172402-734720/artifacts/T2_use_case_spec.md",
+    "sha256": "aceef5b97a2c98fb5bf13bcfb98e7c79af0b5464653dda3e9e1f293a6277faf2"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c2_heterogeneous/cs2_shems/seed1-20261005-172402-734720/artifacts/T3_domain_model.md",
+    "sha256": "1eeac8b1dace1214caf7a1c4ce2eb1932cae68188ebf5658952f2846fef8e5f6"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c2_heterogeneous/cs2_shems/seed1-20261005-172402-734720/artifacts/T4_design_model.md",
+    "sha256": "4b61c5dd048da01a605da66d20287fa97e9edadb142ae2893b2bdce2ca62778b"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c2_heterogeneous/cs2_shems/seed1-20261005-172402-734720/artifacts/T5_implementation.md",
+    "sha256": "c8ff29c88ada643a8fd48f770a6bcb2e13708e6de2eac62cff915fd527032019"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c2_heterogeneous/cs2_shems/seed1-20261005-172402-734720/artifacts/T6_tests.md",
+    "sha256": "00633daa07138206affab84216d4373e657fc85c5d625f465a2a0821e76b5600"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c2_heterogeneous/cs4_ckms/seed1-20261005-173000-698735/evaluation.json",
+    "sha256": "576d5d29677096fac18ab9c4ef3bd9032b418b943cc032f44e0af5e361e3062b"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c2_heterogeneous/cs4_ckms/seed1-20261005-173000-698735/trace.json",
+    "sha256": "8e14de53865ee4e67b0e3ed51ba1b664e18337f2317a19e0796d4a967e9ae6e6"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c2_heterogeneous/cs4_ckms/seed1-20261005-173000-698735/model_calls.jsonl",
+    "sha256": "0b72bd6d01281742f430639c2b0297419ce4a2bed01eed6b75d23f9e56fe896b"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c2_heterogeneous/cs4_ckms/seed1-20261005-173000-698735/artifacts/T1_use_case_model.md",
+    "sha256": "ec7eaf6396ef248eec1d954d0db36f566f802e8abf8bd545e09ac7d3753bc803"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c2_heterogeneous/cs4_ckms/seed1-20261005-173000-698735/artifacts/T2_use_case_spec.md",
+    "sha256": "06a4c1d8baabb3cbf4d315cf654d38d8d1b476accc6a9d9f06a55e1ed65d71a2"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c2_heterogeneous/cs4_ckms/seed1-20261005-173000-698735/artifacts/T3_domain_model.md",
+    "sha256": "7032c25d93553b46d7f9ef356ca71583f7d89dee9e5f32a9d33c44174462e8db"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c2_heterogeneous/cs4_ckms/seed1-20261005-173000-698735/artifacts/T4_design_model.md",
+    "sha256": "610b97b94e23c2dc5e73e6e1070a1361ace721701f5f81d895f025cbe9056619"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c2_heterogeneous/cs4_ckms/seed1-20261005-173000-698735/artifacts/T5_implementation.md",
+    "sha256": "9814bb1e45cd308fbf8c84cff6c844113df362d64655040d7820ff50bb2095d7"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c2_heterogeneous/cs4_ckms/seed1-20261005-173000-698735/artifacts/T6_tests.md",
+    "sha256": "6c49731740b96331d2ae8b299aaf03a1b54a5262081d3ce05546212a8bd5c077"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c3_heterogeneous_controller/cs1_ucras/seed1-20261005-173342-120512/evaluation.json",
+    "sha256": "9f1aa832fbad606e6690edda75631d1edc8f3652a6f0ff6a038321c97f08d6ce"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c3_heterogeneous_controller/cs1_ucras/seed1-20261005-173342-120512/trace.json",
+    "sha256": "4f0bad4e73c81b76df7238dad733d33ad44fed2fc9a64fda6c240aa7c614c5a0"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c3_heterogeneous_controller/cs1_ucras/seed1-20261005-173342-120512/model_calls.jsonl",
+    "sha256": "ef3d0234ff37fcaacf7fa1f2bce00b559b07f978a0bf9b25a9f04f9615a2f71e"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c3_heterogeneous_controller/cs1_ucras/seed1-20261005-173342-120512/artifacts/T1_use_case_model.md",
+    "sha256": "998dad4233a71729f44c86fbb67ad726853acb03bb711d26da96e88208fecc10"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c3_heterogeneous_controller/cs1_ucras/seed1-20261005-173342-120512/artifacts/T2_use_case_spec.md",
+    "sha256": "d1d2d0457e764f6cafd3ce0221e34870607955e572193156742421e57eaadd52"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c3_heterogeneous_controller/cs1_ucras/seed1-20261005-173342-120512/artifacts/T3_domain_model.md",
+    "sha256": "fb72fbedbe32a9e201850c243b8c78708440ac915786243ef1fa424f379c6406"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c3_heterogeneous_controller/cs1_ucras/seed1-20261005-173342-120512/artifacts/T4_design_model.md",
+    "sha256": "1b9b87988cfcfa1dd06af5fdc1daf77580ae2195195e50f39c55cf17b6b0a6ee"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c3_heterogeneous_controller/cs1_ucras/seed1-20261005-173342-120512/artifacts/T5_implementation.md",
+    "sha256": "5db0ca3c2c0103cc3b936ee59011aa4c053586600d99f3457db363f40e64847a"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c3_heterogeneous_controller/cs1_ucras/seed1-20261005-173342-120512/artifacts/T6_tests.md",
+    "sha256": "d80da53f0e21419d9c07344e32330c4f018a3c94dd693d18d47649f26c7fb76b"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c3_heterogeneous_controller/cs1_ucras/seed1-20261005-173342-120512/controller_ledger.json",
+    "sha256": "0271608fdbccd443edca669e8a1fdcef9696063d670247b152c752bea8d11364"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c3_heterogeneous_controller/cs1_ucras/seed1-20261005-173342-120512/orchestrator_report.json",
+    "sha256": "484ae08da6a25e7dd4f23b04734d6919696309cfb7fdf7dea537843ba446550c"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c3_heterogeneous_controller/cs2_shems/seed1-20261005-173858-614150/evaluation.json",
+    "sha256": "e142dd31bebe93032b3322632ef174ce9d68758ad65620a3185c5b8f127a78a1"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c3_heterogeneous_controller/cs2_shems/seed1-20261005-173858-614150/trace.json",
+    "sha256": "feb39eeb30b88cd466b06812d2e37115048f8aa7e59132eb51a02d43cf298e50"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c3_heterogeneous_controller/cs2_shems/seed1-20261005-173858-614150/model_calls.jsonl",
+    "sha256": "46fb7193959c816b426d2968a194c716a8c85c3b8049357917d8d9a404abb7e4"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c3_heterogeneous_controller/cs2_shems/seed1-20261005-173858-614150/artifacts/T1_use_case_model.md",
+    "sha256": "a8ceb6fc86e9de69b9318a11d5c7371cdb4229f33afad54748d408a96032ccd3"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c3_heterogeneous_controller/cs2_shems/seed1-20261005-173858-614150/artifacts/T2_use_case_spec.md",
+    "sha256": "c130a49d5f2b6b51e53c05a2a3052579635c5ecbe2440dbc910a99bf8cbe2d48"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c3_heterogeneous_controller/cs2_shems/seed1-20261005-173858-614150/artifacts/T3_domain_model.md",
+    "sha256": "cf658dd45ee2e87155d41fa40cb91fee8c1a008636a493b8482829613d1b32fb"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c3_heterogeneous_controller/cs2_shems/seed1-20261005-173858-614150/artifacts/T4_design_model.md",
+    "sha256": "1d2cb0dcb66822f0a71072d7e6529a94812bb09bad699a3de6d7f1bd665b8bad"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c3_heterogeneous_controller/cs2_shems/seed1-20261005-173858-614150/artifacts/T5_implementation.md",
+    "sha256": "ca8a683d71a734139c491141cea18d1c4a8747f0b0852ac7ad76b46837e107af"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c3_heterogeneous_controller/cs2_shems/seed1-20261005-173858-614150/artifacts/T6_tests.md",
+    "sha256": "eaf34749e29877c6909a9a322406c7da4cd6433ae4129a1dd1ac372a435a73ee"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c3_heterogeneous_controller/cs2_shems/seed1-20261005-173858-614150/controller_ledger.json",
+    "sha256": "f4b3f2e87e0eec5230cb3944823d6a794671d9813eab3bb3db840ae6cb845540"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c3_heterogeneous_controller/cs2_shems/seed1-20261005-173858-614150/orchestrator_report.json",
+    "sha256": "27c444caa604909ced8ed7c288bd8e18e5cbdd8d5d6139fbc76a793e8d933fa1"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c3_heterogeneous_controller/cs4_ckms/seed1-20261005-174941-531630/evaluation.json",
+    "sha256": "e15ab383f5f1eea9b28aec6c7cde3031b7b13f015a1458c395612d805115ccdf"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c3_heterogeneous_controller/cs4_ckms/seed1-20261005-174941-531630/trace.json",
+    "sha256": "1e86a440114ed8b9c7dcff49c8a3ade34351b94a1ec6130db052bc526d25f828"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c3_heterogeneous_controller/cs4_ckms/seed1-20261005-174941-531630/model_calls.jsonl",
+    "sha256": "3238df3dbb3b18a747e93b17d42cb6a078405e30664b60943ee4c41e7f7c04d0"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c3_heterogeneous_controller/cs4_ckms/seed1-20261005-174941-531630/artifacts/T1_use_case_model.md",
+    "sha256": "ec7eaf6396ef248eec1d954d0db36f566f802e8abf8bd545e09ac7d3753bc803"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c3_heterogeneous_controller/cs4_ckms/seed1-20261005-174941-531630/artifacts/T2_use_case_spec.md",
+    "sha256": "9fee35ea97dee121f890cb28127603128d1acc08c083c48838f1c903151ec9a4"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c3_heterogeneous_controller/cs4_ckms/seed1-20261005-174941-531630/artifacts/T3_domain_model.md",
+    "sha256": "b55a34d3ece83931b34b4c8e9c7d2e0f4e5828fa6913c321bb6fa4ee9460ee58"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c3_heterogeneous_controller/cs4_ckms/seed1-20261005-174941-531630/artifacts/T4_design_model.md",
+    "sha256": "71d3ae822c3bcd960fe9a25633c62bc269d06eede028f0ea043b3be0f29300ae"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c3_heterogeneous_controller/cs4_ckms/seed1-20261005-174941-531630/artifacts/T5_implementation.md",
+    "sha256": "08b3bafeb84cced40e23b8e54c4662d8646da5c6f940a9ef153e3c21b5b45419"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c3_heterogeneous_controller/cs4_ckms/seed1-20261005-174941-531630/artifacts/T6_tests.md",
+    "sha256": "ad60e81ee8e8929743ffa8a159476c54c309edcbcfe7916d4a8eebe3e58b62a8"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c3_heterogeneous_controller/cs4_ckms/seed1-20261005-174941-531630/controller_ledger.json",
+    "sha256": "281b7175757ac94f02fe9f21e3de4247fd5f17d1a209e997b4afcda574d84eb1"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c3_heterogeneous_controller/cs4_ckms/seed1-20261005-174941-531630/orchestrator_report.json",
+    "sha256": "6aac519507aef96f2c6c9518ddb718e3f60c04b7bb9100e15d57e32b353e0628"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c4_homogeneous_controller/cs1_ucras/seed1-20261005-175832-885026/evaluation.json",
+    "sha256": "e2e380beda12e6cf40b97b71c78b75fa0c4c7ee571a65fca1b58f256774a7975"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c4_homogeneous_controller/cs1_ucras/seed1-20261005-175832-885026/trace.json",
+    "sha256": "96eb9b3fce4a6b08df0061778e669e8e00a64a7e108ff931a291f32e6625e224"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c4_homogeneous_controller/cs1_ucras/seed1-20261005-175832-885026/model_calls.jsonl",
+    "sha256": "7a15d023ceaf7f99ef95bc02d635d53baa7b3c9c53d130c3b132fa90d968a3ff"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c4_homogeneous_controller/cs1_ucras/seed1-20261005-175832-885026/artifacts/T1_use_case_model.md",
+    "sha256": "21e57d348ae3c9a8cdc675e5e7dd92b71afd566e979462b08f60185fb49cf404"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c4_homogeneous_controller/cs1_ucras/seed1-20261005-175832-885026/artifacts/T2_use_case_spec.md",
+    "sha256": "af3b98a53b266a9e9456c8c234ef35df37d8f5f4444b3c47fe42adfe185b763a"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c4_homogeneous_controller/cs1_ucras/seed1-20261005-175832-885026/artifacts/T3_domain_model.md",
+    "sha256": "a699c7d57986309778057978bd44cc40f853b96442b73ad40c62474cfb0c968d"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c4_homogeneous_controller/cs1_ucras/seed1-20261005-175832-885026/artifacts/T4_design_model.md",
+    "sha256": "ab5cc9937d81827790f4995152fcd6c7a79c3474dc990d19c8217600b4ae1c66"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c4_homogeneous_controller/cs1_ucras/seed1-20261005-175832-885026/artifacts/T5_implementation.md",
+    "sha256": "c31b9daaacece9771f58ce18fb8bc77be7febb2737214de4de6e2f5b8f3555b3"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c4_homogeneous_controller/cs1_ucras/seed1-20261005-175832-885026/artifacts/T6_tests.md",
+    "sha256": "0ced990fe5da4809f0eacb8063fda9efe4d8b91270506667b3ec3a4ae6e5e52a"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c4_homogeneous_controller/cs1_ucras/seed1-20261005-175832-885026/controller_ledger.json",
+    "sha256": "f7cdb6c9b61e401402cbdd157950c89f54d00c121dbc766b6cfa4667633a74bc"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c4_homogeneous_controller/cs1_ucras/seed1-20261005-175832-885026/orchestrator_report.json",
+    "sha256": "eb6be6a81437f4ef9c5cf9e44e8071ea47be19dcc03ba905dbe2d9825990ab7d"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c4_homogeneous_controller/cs2_shems/seed1-20261005-180035-554900/evaluation.json",
+    "sha256": "c6345bd115d4c9ea5962b2821fe1b87edf858b3acaf92bcbfe8092d7c4166d82"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c4_homogeneous_controller/cs2_shems/seed1-20261005-180035-554900/trace.json",
+    "sha256": "df13bdbf3a493fd8280befd816f02c288c7f2b55531376b5d28f836750594fc8"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c4_homogeneous_controller/cs2_shems/seed1-20261005-180035-554900/model_calls.jsonl",
+    "sha256": "bd4940a08991ec2b717788cf486a7ab398a1211c1eb7f3134c54c10b2a26fd17"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c4_homogeneous_controller/cs2_shems/seed1-20261005-180035-554900/artifacts/T1_use_case_model.md",
+    "sha256": "43402257d1d51663388d5af5eec3f099b49f4dd4cd37b787844bdd2b33fe35c3"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c4_homogeneous_controller/cs2_shems/seed1-20261005-180035-554900/artifacts/T2_use_case_spec.md",
+    "sha256": "5a7010f6c9fc9fa44b31a8c2ca5c4d61e65efd041ae0894eaa15481009645bf6"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c4_homogeneous_controller/cs2_shems/seed1-20261005-180035-554900/artifacts/T3_domain_model.md",
+    "sha256": "be39cf70e83911518cd8010ed38eee6b36a60cb67e05792bf91311261f301c10"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c4_homogeneous_controller/cs2_shems/seed1-20261005-180035-554900/artifacts/T4_design_model.md",
+    "sha256": "6cfced078aacb2eed478fbed935be3b7b9482b50caaa00f34f2dc7ca76fac8b5"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c4_homogeneous_controller/cs2_shems/seed1-20261005-180035-554900/artifacts/T5_implementation.md",
+    "sha256": "7d3c2447223e4537feb0f56ec676f2be8c39b77aa690e326f5d95ea713eba104"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c4_homogeneous_controller/cs2_shems/seed1-20261005-180035-554900/artifacts/T6_tests.md",
+    "sha256": "6e990d184bd47f40bc5bfee8424c5c78c4b18b174c1feb10277a64351334b2d2"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c4_homogeneous_controller/cs2_shems/seed1-20261005-180035-554900/controller_ledger.json",
+    "sha256": "e5368063a5eca5d07851b406c5d7ca3a8ea27b915275e45c6478e5d04df4ba09"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c4_homogeneous_controller/cs2_shems/seed1-20261005-180035-554900/orchestrator_report.json",
+    "sha256": "25ff99de3df2f9a1a3c556cd12c69b103f6a6d91b4787b5ba829af6f155b84d4"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c4_homogeneous_controller/cs4_ckms/seed1-20261005-180725-061892/evaluation.json",
+    "sha256": "4863147f193e911ce850f4714f001ca0409a4b37c8315a3e1fcc8027544d89ca"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c4_homogeneous_controller/cs4_ckms/seed1-20261005-180725-061892/trace.json",
+    "sha256": "89cd5da5a6c4676f225a4fe99ae9a68bc3c9ad5ecffaf5905d5a5a5b4eaa464e"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c4_homogeneous_controller/cs4_ckms/seed1-20261005-180725-061892/model_calls.jsonl",
+    "sha256": "cc6b4d19173b0eb55ab215311470ec9bb6338c4d492a165faf000940f7644986"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c4_homogeneous_controller/cs4_ckms/seed1-20261005-180725-061892/artifacts/T1_use_case_model.md",
+    "sha256": "1eb1d5969f2b820c01ff3f965976e6b4608683c0bb4d842e4d5c33013eba36c9"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c4_homogeneous_controller/cs4_ckms/seed1-20261005-180725-061892/artifacts/T2_use_case_spec.md",
+    "sha256": "df861216a9889a7eab19c389e8991adb6842420ee6101c0cb8a4a5143bca9610"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c4_homogeneous_controller/cs4_ckms/seed1-20261005-180725-061892/artifacts/T3_domain_model.md",
+    "sha256": "5d9bac401e2fd0ee50edb922d0c9dfaf3288e512a066726e0f923da7a1d54ab2"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c4_homogeneous_controller/cs4_ckms/seed1-20261005-180725-061892/artifacts/T4_design_model.md",
+    "sha256": "9b7a4058da8cb6efb4b871d65990a4a4a5ee9c60fd5b24d6f3103fb5230b142f"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c4_homogeneous_controller/cs4_ckms/seed1-20261005-180725-061892/artifacts/T5_implementation.md",
+    "sha256": "ed6eabe29e2998f834bc35e8c6004b64cf659c2ff557b5c068c0604cf36a2e28"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c4_homogeneous_controller/cs4_ckms/seed1-20261005-180725-061892/artifacts/T6_tests.md",
+    "sha256": "b5b1afe3e002f73398bcc3b5d22aa0ae95ef5cd0a231f19dd1e777aca7811783"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c4_homogeneous_controller/cs4_ckms/seed1-20261005-180725-061892/controller_ledger.json",
+    "sha256": "5ecb5505237f5ad47270a25e8349ce7d4fd8a2e941fc07c1f6d45acb378c2c1c"
+  },
+  {
+    "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c4_homogeneous_controller/cs4_ckms/seed1-20261005-180725-061892/orchestrator_report.json",
+    "sha256": "f15108d4ddadaca21faafb2a751e7a12e5a02f9c95e3b79812a253183ca08aef"
+  }
+]

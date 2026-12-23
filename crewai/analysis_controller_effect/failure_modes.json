@@ -1,0 +1,541 @@
+{
+  "modes": [
+    "M1 bad decomposition/delegation",
+    "M2 information loss (truncated view <=8000 chars and/or measured shrink/coverage loss)",
+    "M3 controller overrides reviewed output (revision never re-reviewed)",
+    "M4 conflicting/redundant instructions (unsatisfiable ID demand; same finding repeated)",
+    "M5 role confusion",
+    "M6 controller model weaker than workers",
+    "M7 terminology/interface mismatch T4->T5 (design classes missing in code)",
+    "M8 context overflow / timeout / token cutoff (controller-induced call)",
+    "M9 controller ends task early",
+    "M10 error propagation from earlier task",
+    "N1 off-domain template contamination introduced by controller-forced revision",
+    "N2 run-to-run nondeterminism before any controller action",
+    "N3 controller finding unsupported by upstream artifact"
+  ],
+  "events": [
+    {
+      "config": "C3",
+      "case": "cs1_ucras",
+      "task": "T2",
+      "resolved": false,
+      "foreign_pre": 22,
+      "foreign_post": 21,
+      "modes": [
+        "M2 information loss (truncated view <=8000 chars and/or measured shrink/coverage loss)",
+        "M3 controller overrides reviewed output (revision never re-reviewed)",
+        "M4 conflicting/redundant instructions (unsatisfiable ID demand; same finding repeated)"
+      ]
+    },
+    {
+      "config": "C3",
+      "case": "cs1_ucras",
+      "task": "T3",
+      "resolved": false,
+      "foreign_pre": 22,
+      "foreign_post": 22,
+      "modes": [
+        "M3 controller overrides reviewed output (revision never re-reviewed)",
+        "M4 conflicting/redundant instructions (unsatisfiable ID demand; same finding repeated)"
+      ]
+    },
+    {
+      "config": "C3",
+      "case": "cs1_ucras",
+      "task": "T4",
+      "resolved": false,
+      "foreign_pre": 67,
+      "foreign_post": 88,
+      "modes": [
+        "M3 controller overrides reviewed output (revision never re-reviewed)"
+      ]
+    },
+    {
+      "config": "C3",
+      "case": "cs1_ucras",
+      "task": "T5",
+      "resolved": false,
+      "foreign_pre": 33,
+      "foreign_post": 33,
+      "modes": []
+    },
+    {
+      "config": "C3",
+      "case": "cs2_shems",
+      "task": "T2",
+      "resolved": false,
+      "foreign_pre": 1,
+      "foreign_post": 1,
+      "modes": [
+        "M3 controller overrides reviewed output (revision never re-reviewed)",
+        "M4 conflicting/redundant instructions (unsatisfiable ID demand; same finding repeated)"
+      ]
+    },
+    {
+      "config": "C3",
+      "case": "cs2_shems",
+      "task": "T3",
+      "resolved": false,
+      "foreign_pre": 0,
+      "foreign_post": 28,
+      "modes": [
+        "M3 controller overrides reviewed output (revision never re-reviewed)",
+        "M4 conflicting/redundant instructions (unsatisfiable ID demand; same finding repeated)",
+        "N1 off-domain template contamination introduced by controller-forced revision"
+      ]
+    },
+    {
+      "config": "C3",
+      "case": "cs2_shems",
+      "task": "T4",
+      "resolved": false,
+      "foreign_pre": 14,
+      "foreign_post": 42,
+      "modes": [
+        "M3 controller overrides reviewed output (revision never re-reviewed)",
+        "M4 conflicting/redundant instructions (unsatisfiable ID demand; same finding repeated)",
+        "N1 off-domain template contamination introduced by controller-forced revision"
+      ]
+    },
+    {
+      "config": "C3",
+      "case": "cs2_shems",
+      "task": "T5",
+      "resolved": false,
+      "foreign_pre": 2,
+      "foreign_post": 2,
+      "modes": [
+        "M2 information loss (truncated view <=8000 chars and/or measured shrink/coverage loss)",
+        "M3 controller overrides reviewed output (revision never re-reviewed)"
+      ]
+    },
+    {
+      "config": "C3",
+      "case": "cs4_ckms",
+      "task": "T2",
+      "resolved": false,
+      "foreign_pre": 0,
+      "foreign_post": 0,
+      "modes": [
+        "M2 information loss (truncated view <=8000 chars and/or measured shrink/coverage loss)",
+        "M3 controller overrides reviewed output (revision never re-reviewed)",
+        "M4 conflicting/redundant instructions (unsatisfiable ID demand; same finding repeated)"
+      ]
+    },
+    {
+      "config": "C3",
+      "case": "cs4_ckms",
+      "task": "T3",
+      "resolved": false,
+      "foreign_pre": 0,
+      "foreign_post": 18,
+      "modes": [
+        "M3 controller overrides reviewed output (revision never re-reviewed)",
+        "M4 conflicting/redundant instructions (unsatisfiable ID demand; same finding repeated)",
+        "N1 off-domain template contamination introduced by controller-forced revision",
+        "N3 controller finding unsupported by upstream artifact"
+      ]
+    },
+    {
+      "config": "C3",
+      "case": "cs4_ckms",
+      "task": "T4",
+      "resolved": false,
+      "foreign_pre": 48,
+      "foreign_post": 50,
+      "modes": [
+        "M2 information loss (truncated view <=8000 chars and/or measured shrink/coverage loss)",
+        "M3 controller overrides reviewed output (revision never re-reviewed)",
+        "M4 conflicting/redundant instructions (unsatisfiable ID demand; same finding repeated)",
+        "N1 off-domain template contamination introduced by controller-forced revision"
+      ]
+    },
+    {
+      "config": "C3",
+      "case": "cs4_ckms",
+      "task": "T5",
+      "resolved": false,
+      "foreign_pre": 16,
+      "foreign_post": 0,
+      "modes": [
+        "M2 information loss (truncated view <=8000 chars and/or measured shrink/coverage loss)",
+        "M3 controller overrides reviewed output (revision never re-reviewed)",
+        "M4 conflicting/redundant instructions (unsatisfiable ID demand; same finding repeated)"
+      ]
+    },
+    {
+      "config": "C3",
+      "case": "cs4_ckms",
+      "task": "T6",
+      "resolved": false,
+      "foreign_pre": 0,
+      "foreign_post": 0,
+      "modes": [
+        "M2 information loss (truncated view <=8000 chars and/or measured shrink/coverage loss)",
+        "M3 controller overrides reviewed output (revision never re-reviewed)",
+        "M4 conflicting/redundant instructions (unsatisfiable ID demand; same finding repeated)"
+      ]
+    },
+    {
+      "config": "C4",
+      "case": "cs1_ucras",
+      "task": "T2",
+      "resolved": false,
+      "foreign_pre": 29,
+      "foreign_post": 29,
+      "modes": [
+        "M2 information loss (truncated view <=8000 chars and/or measured shrink/coverage loss)",
+        "M3 controller overrides reviewed output (revision never re-reviewed)",
+        "M4 conflicting/redundant instructions (unsatisfiable ID demand; same finding repeated)"
+      ]
+    },
+    {
+      "config": "C4",
+      "case": "cs1_ucras",
+      "task": "T3",
+      "resolved": false,
+      "foreign_pre": 12,
+      "foreign_post": 15,
+      "modes": [
+        "M3 controller overrides reviewed output (revision never re-reviewed)",
+        "M4 conflicting/redundant instructions (unsatisfiable ID demand; same finding repeated)"
+      ]
+    },
+    {
+      "config": "C4",
+      "case": "cs1_ucras",
+      "task": "T6",
+      "resolved": true,
+      "foreign_pre": 31,
+      "foreign_post": 31,
+      "modes": [
+        "M3 controller overrides reviewed output (revision never re-reviewed)"
+      ]
+    },
+    {
+      "config": "C4",
+      "case": "cs2_shems",
+      "task": "T2",
+      "resolved": false,
+      "foreign_pre": 0,
+      "foreign_post": 0,
+      "modes": [
+        "M3 controller overrides reviewed output (revision never re-reviewed)",
+        "M4 conflicting/redundant instructions (unsatisfiable ID demand; same finding repeated)"
+      ]
+    },
+    {
+      "config": "C4",
+      "case": "cs2_shems",
+      "task": "T3",
+      "resolved": false,
+      "foreign_pre": 0,
+      "foreign_post": 0,
+      "modes": [
+        "M3 controller overrides reviewed output (revision never re-reviewed)",
+        "M4 conflicting/redundant instructions (unsatisfiable ID demand; same finding repeated)"
+      ]
+    },
+    {
+      "config": "C4",
+      "case": "cs2_shems",
+      "task": "T6",
+      "resolved": true,
+      "foreign_pre": 4,
+      "foreign_post": 4,
+      "modes": [
+        "M2 information loss (truncated view <=8000 chars and/or measured shrink/coverage loss)",
+        "M3 controller overrides reviewed output (revision never re-reviewed)"
+      ]
+    },
+    {
+      "config": "C4",
+      "case": "cs4_ckms",
+      "task": "T2",
+      "resolved": false,
+      "foreign_pre": 0,
+      "foreign_post": 0,
+      "modes": [
+        "M2 information loss (truncated view <=8000 chars and/or measured shrink/coverage loss)",
+        "M3 controller overrides reviewed output (revision never re-reviewed)",
+        "M4 conflicting/redundant instructions (unsatisfiable ID demand; same finding repeated)"
+      ]
+    },
+    {
+      "config": "C4",
+      "case": "cs4_ckms",
+      "task": "T3",
+      "resolved": false,
+      "foreign_pre": 0,
+      "foreign_post": 0,
+      "modes": [
+        "M3 controller overrides reviewed output (revision never re-reviewed)",
+        "M4 conflicting/redundant instructions (unsatisfiable ID demand; same finding repeated)"
+      ]
+    }
+  ],
+  "worst10": [
+    {
+      "pair": "C3-C2",
+      "case": "cs2_shems",
+      "task": "T5",
+      "gt_without": 0.406,
+      "gt_with": 0.05,
+      "delta_gt": -35.6,
+      "chars_without": 5833,
+      "chars_with": 2369,
+      "controller_changed": true,
+      "noise_from_T1": true,
+      "modes": [
+        "M10 error propagation from earlier task",
+        "M2 information loss (truncated view <=8000 chars and/or measured shrink/coverage loss)",
+        "M3 controller overrides reviewed output (revision never re-reviewed)",
+        "M7 terminology/interface mismatch T4->T5 (design classes missing in code)",
+        "N2 run-to-run nondeterminism before any controller action"
+      ]
+    },
+    {
+      "pair": "C3-C2",
+      "case": "cs2_shems",
+      "task": "T6",
+      "gt_without": 0.406,
+      "gt_with": 0.05,
+      "delta_gt": -35.6,
+      "chars_without": 8844,
+      "chars_with": 6929,
+      "controller_changed": false,
+      "noise_from_T1": true,
+      "modes": [
+        "M10 error propagation from earlier task",
+        "N2 run-to-run nondeterminism before any controller action"
+      ]
+    },
+    {
+      "pair": "C3-C2",
+      "case": "cs4_ckms",
+      "task": "T4",
+      "gt_without": 0.66,
+      "gt_with": 0.431,
+      "delta_gt": -22.9,
+      "chars_without": 8538,
+      "chars_with": 9736,
+      "controller_changed": true,
+      "noise_from_T1": false,
+      "modes": [
+        "M10 error propagation from earlier task",
+        "M2 information loss (truncated view <=8000 chars and/or measured shrink/coverage loss)",
+        "M3 controller overrides reviewed output (revision never re-reviewed)",
+        "M4 conflicting/redundant instructions (unsatisfiable ID demand; same finding repeated)",
+        "M7 terminology/interface mismatch T4->T5 (design classes missing in code)",
+        "N1 off-domain template contamination introduced by controller-forced revision"
+      ]
+    },
+    {
+      "pair": "C3-C2",
+      "case": "cs4_ckms",
+      "task": "T5",
+      "gt_without": 0.597,
+      "gt_with": 0.431,
+      "delta_gt": -16.7,
+      "chars_without": 8802,
+      "chars_with": 8573,
+      "controller_changed": true,
+      "noise_from_T1": false,
+      "modes": [
+        "M10 error propagation from earlier task",
+        "M2 information loss (truncated view <=8000 chars and/or measured shrink/coverage loss)",
+        "M3 controller overrides reviewed output (revision never re-reviewed)",
+        "M4 conflicting/redundant instructions (unsatisfiable ID demand; same finding repeated)",
+        "M7 terminology/interface mismatch T4->T5 (design classes missing in code)"
+      ]
+    },
+    {
+      "pair": "C4-C1",
+      "case": "cs1_ucras",
+      "task": "T4",
+      "gt_without": 0.361,
+      "gt_with": 0.243,
+      "delta_gt": -11.8,
+      "chars_without": 2888,
+      "chars_with": 1964,
+      "controller_changed": false,
+      "noise_from_T1": false,
+      "modes": [
+        "M10 error propagation from earlier task"
+      ]
+    },
+    {
+      "pair": "C4-C1",
+      "case": "cs1_ucras",
+      "task": "T6",
+      "gt_without": 0.361,
+      "gt_with": 0.243,
+      "delta_gt": -11.8,
+      "chars_without": 3714,
+      "chars_with": 4841,
+      "controller_changed": true,
+      "noise_from_T1": false,
+      "modes": [
+        "M10 error propagation from earlier task",
+        "M3 controller overrides reviewed output (revision never re-reviewed)"
+      ]
+    },
+    {
+      "pair": "C3-C2",
+      "case": "cs4_ckms",
+      "task": "T6",
+      "gt_without": 0.597,
+      "gt_with": 0.486,
+      "delta_gt": -11.1,
+      "chars_without": 15397,
+      "chars_with": 13693,
+      "controller_changed": true,
+      "noise_from_T1": false,
+      "modes": [
+        "M10 error propagation from earlier task",
+        "M2 information loss (truncated view <=8000 chars and/or measured shrink/coverage loss)",
+        "M3 controller overrides reviewed output (revision never re-reviewed)",
+        "M4 conflicting/redundant instructions (unsatisfiable ID demand; same finding repeated)"
+      ]
+    },
+    {
+      "pair": "C3-C2",
+      "case": "cs2_shems",
+      "task": "T4",
+      "gt_without": 0.561,
+      "gt_with": 0.467,
+      "delta_gt": -9.4,
+      "chars_without": 5918,
+      "chars_with": 6381,
+      "controller_changed": true,
+      "noise_from_T1": true,
+      "modes": [
+        "M10 error propagation from earlier task",
+        "M3 controller overrides reviewed output (revision never re-reviewed)",
+        "M4 conflicting/redundant instructions (unsatisfiable ID demand; same finding repeated)",
+        "M7 terminology/interface mismatch T4->T5 (design classes missing in code)",
+        "N1 off-domain template contamination introduced by controller-forced revision",
+        "N2 run-to-run nondeterminism before any controller action"
+      ]
+    },
+    {
+      "pair": "C3-C2",
+      "case": "cs4_ckms",
+      "task": "T3",
+      "gt_without": 0.493,
+      "gt_with": 0.431,
+      "delta_gt": -6.2,
+      "chars_without": 2227,
+      "chars_with": 3174,
+      "controller_changed": true,
+      "noise_from_T1": false,
+      "modes": [
+        "M10 error propagation from earlier task",
+        "M3 controller overrides reviewed output (revision never re-reviewed)",
+        "M4 conflicting/redundant instructions (unsatisfiable ID demand; same finding repeated)",
+        "N1 off-domain template contamination introduced by controller-forced revision",
+        "N3 controller finding unsupported by upstream artifact"
+      ]
+    },
+    {
+      "pair": "C4-C1",
+      "case": "cs1_ucras",
+      "task": "T5",
+      "gt_without": 0.361,
+      "gt_with": 0.306,
+      "delta_gt": -5.6,
+      "chars_without": 3971,
+      "chars_with": 3751,
+      "controller_changed": false,
+      "noise_from_T1": false,
+      "modes": [
+        "M10 error propagation from earlier task"
+      ]
+    }
+  ],
+  "counts_events": {
+    "C3": {
+      "M1 bad decomposition/delegation": 0,
+      "M2 information loss (truncated view <=8000 chars and/or measured shrink/coverage loss)": 6,
+      "M3 controller overrides reviewed output (revision never re-reviewed)": 12,
+      "M4 conflicting/redundant instructions (unsatisfiable ID demand; same finding repeated)": 10,
+      "M5 role confusion": 0,
+      "M6 controller model weaker than workers": 0,
+      "M7 terminology/interface mismatch T4->T5 (design classes missing in code)": 0,
+      "M8 context overflow / timeout / token cutoff (controller-induced call)": 0,
+      "M9 controller ends task early": 0,
+      "M10 error propagation from earlier task": 0,
+      "N1 off-domain template contamination introduced by controller-forced revision": 4,
+      "N2 run-to-run nondeterminism before any controller action": 0,
+      "N3 controller finding unsupported by upstream artifact": 1
+    },
+    "C4": {
+      "M1 bad decomposition/delegation": 0,
+      "M2 information loss (truncated view <=8000 chars and/or measured shrink/coverage loss)": 3,
+      "M3 controller overrides reviewed output (revision never re-reviewed)": 8,
+      "M4 conflicting/redundant instructions (unsatisfiable ID demand; same finding repeated)": 6,
+      "M5 role confusion": 0,
+      "M6 controller model weaker than workers": 0,
+      "M7 terminology/interface mismatch T4->T5 (design classes missing in code)": 0,
+      "M8 context overflow / timeout / token cutoff (controller-induced call)": 0,
+      "M9 controller ends task early": 0,
+      "M10 error propagation from earlier task": 0,
+      "N1 off-domain template contamination introduced by controller-forced revision": 0,
+      "N2 run-to-run nondeterminism before any controller action": 0,
+      "N3 controller finding unsupported by upstream artifact": 0
+    }
+  },
+  "counts_worst10": {
+    "C3-C2": {
+      "M1 bad decomposition/delegation": 0,
+      "M2 information loss (truncated view <=8000 chars and/or measured shrink/coverage loss)": 4,
+      "M3 controller overrides reviewed output (revision never re-reviewed)": 6,
+      "M4 conflicting/redundant instructions (unsatisfiable ID demand; same finding repeated)": 5,
+      "M5 role confusion": 0,
+      "M6 controller model weaker than workers": 0,
+      "M7 terminology/interface mismatch T4->T5 (design classes missing in code)": 4,
+      "M8 context overflow / timeout / token cutoff (controller-induced call)": 0,
+      "M9 controller ends task early": 0,
+      "M10 error propagation from earlier task": 7,
+      "N1 off-domain template contamination introduced by controller-forced revision": 3,
+      "N2 run-to-run nondeterminism before any controller action": 3,
+      "N3 controller finding unsupported by upstream artifact": 1
+    },
+    "C4-C1": {
+      "M1 bad decomposition/delegation": 0,
+      "M2 information loss (truncated view <=8000 chars and/or measured shrink/coverage loss)": 0,
+      "M3 controller overrides reviewed output (revision never re-reviewed)": 1,
+      "M4 conflicting/redundant instructions (unsatisfiable ID demand; same finding repeated)": 0,
+      "M5 role confusion": 0,
+      "M6 controller model weaker than workers": 0,
+      "M7 terminology/interface mismatch T4->T5 (design classes missing in code)": 0,
+      "M8 context overflow / timeout / token cutoff (controller-induced call)": 0,
+      "M9 controller ends task early": 0,
+      "M10 error propagation from earlier task": 3,
+      "N1 off-domain template contamination introduced by controller-forced revision": 0,
+      "N2 run-to-run nondeterminism before any controller action": 0,
+      "N3 controller finding unsupported by upstream artifact": 0
+    }
+  },
+  "n_events": {
+    "C3": 13,
+    "C4": 8
+  },
+  "resolved": {
+    "C3": 0,
+    "C4": 2
+  },
+  "resolved_tasks": [
+    [
+      "C4",
+      "cs1_ucras",
+      "T6"
+    ],
+    [
+      "C4",
+      "cs2_shems",
+      "T6"
+    ]
+  ]
+}

@@ -1,0 +1,69 @@
+config      : c2_heterogeneous (C2 — Heterogeneous, no controller)
+fingerprint : c69579ba5d8f
+case study  : cs2_shems — Smart Home Energy Management System
+seed        : 1
+homogeneous : False
+output      : /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs2_shems/seed1-20261006-163019
+ollama      : http://127.0.0.1:11439
+model calls : /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs2_shems/seed1-20261006-163019/model_calls.jsonl
+model: bare tag granite3.3:8b; num_ctx=8192 sent per request
+model: bare tag mistral:7b; num_ctx=8192 sent per request
+model: bare tag deepseek-coder:6.7b; num_ctx=8192 sent per request
+model: bare tag qwen2.5-coder:7b-instruct-q4_K_M; num_ctx=8192 sent per request
+
+=== T1 Use Case Modeling  [model: ollama/granite3.3:8b] ===
+  iter 1 try 1: valid (4485 chars, 12.2s)
+  review 1: APPROVED
+
+=== T2 Use Case Specification  [model: ollama/granite3.3:8b] ===
+  iter 1 try 1: valid (8230 chars, 22.1s)
+  review 1: APPROVED
+
+=== T3 Domain Modeling  [model: ollama/mistral:7b] ===
+  iter 1 try 1: valid (2622 chars, 7.8s)
+  review 1: APPROVED
+
+=== T4 Design Modeling  [model: ollama/mistral:7b] ===
+  iter 1 try 1: valid (5918 chars, 17.0s)
+  review 1: APPROVED
+
+=== T5 Java Implementation  [model: ollama/deepseek-coder:6.7b] ===
+  iter 1 try 1: valid (2201 chars, 6.4s)
+  review 1: REJECTED
+  iter 2 try 1: valid (2940 chars, 8.3s)
+  review 2: REJECTED
+  iter 3 try 1: valid (3048 chars, 8.7s)
+  review 3: REJECTED
+  iter 4 try 1: valid (2621 chars, 7.4s)
+  review 4: REJECTED
+  iter 5 try 1: valid (5833 chars, 16.4s)
+  review 5: REJECTED
+  ⚠ no approval within N iterations; using best rejected artifact
+
+=== T6 JUnit 5 Testing  [model: ollama/qwen2.5-coder:7b-instruct-q4_K_M] ===
+  iter 1 try 1: valid (8844 chars, 16.8s)
+  review 1: APPROVED
+
+generation finished in 2.7 min
+
+=== building and testing generated Java ===
+  main files : ['Anomaly.java', 'Appliance.java', 'ControlDecision.java', 'EnergyData.java', 'EnergyFlow.java', 'OptimizedSchedule.java', 'Resident.java', 'ResidentPreferences.java', 'Schedule.java', 'SolarGenerationForecast.java', 'TariffSignal.java']
+  test files : ['AnomalyTest.java', 'ApplianceTest.java', 'ControlDecisionTest.java', 'EnergyDataTest.java', 'EnergyFlowTest.java', 'OptimizedScheduleTest.java', 'ResidentPreferencesTest.java', 'ResidentTest.java', 'ScheduleTest.java', 'SolarGenerationForecastTest.java', 'TariffSignalTest.java']
+  compiles   : True (0 error lines)
+  tests      : 0 run, 0 failed, 0 errored  (model-written, not scored)
+  acceptance : 0/8 passed (fixed ground-truth suite)
+    ✗ inv1SocBounds: no battery type | Anomaly[0 methods], Appliance[0 methods], ControlDecision[0 methods], EnergyData[0 methods], EnergyFlow[0 methods], OptimizedSchedule[0 methods], Resident[0 methods], ResidentPreferences[0 methods], Sch
+    ✗ inv4OverrideLifecycle: no override concept | Anomaly[0 methods], Appliance[0 methods], ControlDecision[0 methods], EnergyData[0 methods], EnergyFlow[0 methods], OptimizedSchedule[0 methods], Resident[0 methods], ResidentPreferences[0 methods],
+    ✗ inv6TokenScoping: long-lived secret fields are stored with no token/scope concept present: [Resident.password], violating INV6 ==> expected: <true> but was: <false>
+    ✗ inv3DeferableBounds: no load-shifting operation | Anomaly[0 methods], Appliance[0 methods], ControlDecision[0 methods], EnergyData[0 methods], EnergyFlow[0 methods], OptimizedSchedule[0 methods], Resident[0 methods], ResidentPreferences[0 me
+    ✗ declaresCoreTypes: core domain types absent: [[battery, storage]] | found: Anomaly[0 methods], Appliance[0 methods], ControlDecision[0 methods], EnergyData[0 methods], EnergyFlow[0 methods], OptimizedSchedule[0 methods], Resident[0 methods
+    ✗ inv2EvDeadline: an EV concept exists but no departure deadline is represented, so INV2 cannot be guaranteed ==> expected: <true> but was: <false>
+    ✗ inv5ConstraintValidation: no validation operation anywhere; control decisions are applied without checking physical or grid constraints | Anomaly[0 methods], Appliance[0 methods], ControlDecision[0 methods], EnergyData[0 methods], EnergyFlow[0 me
+    ✗ hasBehaviourBeyondAccessors: the system exposes 0 non-accessor methods; a system of empty data holders cannot satisfy any behavioural requirement | Anomaly[0 methods], Appliance[0 methods], ControlDecision[0 methods], EnergyData[0 methods], EnergyFl
+
+=== evaluating final output ===
+  completeness : 0.438
+  consistency  : 0.499
+  baseline V   : {'T1': 1.0, 'T2': 1.0, 'T3': 1.0, 'T4': 1.0, 'T5': 0.5, 'T6': 1.0}
+
+total wall time 2.8 min

@@ -1,0 +1,16 @@
+c1_homogeneous cs1_ucras seed=1
+c1_homogeneous cs2_shems seed=1
+c1_homogeneous cs3_pllrs seed=1
+c1_homogeneous cs4_ckms seed=1
+c2_heterogeneous cs1_ucras seed=1
+c2_heterogeneous cs2_shems seed=1
+c2_heterogeneous cs3_pllrs seed=1
+c2_heterogeneous cs4_ckms seed=1
+c3_heterogeneous_controller cs1_ucras seed=1
+c3_heterogeneous_controller cs2_shems seed=1
+c3_heterogeneous_controller cs3_pllrs seed=1
+c3_heterogeneous_controller cs4_ckms seed=1
+c4_homogeneous_controller cs1_ucras seed=1
+c4_homogeneous_controller cs2_shems seed=1
+c4_homogeneous_controller cs3_pllrs seed=1
+c4_homogeneous_controller cs4_ckms seed=1

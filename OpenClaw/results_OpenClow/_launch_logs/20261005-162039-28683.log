@@ -1,0 +1,32 @@
+{
+  "endpoint": "http://127.0.0.1:11439",
+  "required_models": [
+    "deepseek-coder:6.7b",
+    "gemma2:9b-instruct-q6_K",
+    "granite3.3:8b",
+    "llama3:8b",
+    "mistral:7b",
+    "qwen2.5-coder:7b-instruct-q4_K_M"
+  ],
+  "available_models": [
+    "codegemma:7b-instruct",
+    "deepseek-coder:6.7b",
+    "deepseek-coder:6.7b-ctx8k",
+    "gemma2:9b-instruct-q6_K",
+    "gemma2:9b-instruct-q6_K-ctx8k",
+    "granite-code:8b-instruct",
+    "granite3.3:8b",
+    "llama3.2:3b",
+    "llama3:8b",
+    "llama3:8b-ctx8k",
+    "mistral:7b",
+    "mistral:7b-ctx8k",
+    "qwen2.5-coder:7b-instruct",
+    "qwen2.5-coder:7b-instruct-ctx8k",
+    "qwen2.5-coder:7b-instruct-q4_K_M",
+    "qwen2.5:7b",
+    "qwen2.5:7b-ctx8k",
+    "starcoder2:7b",
+    "starcoder2:7b-ctx8k"
+  ]
+}

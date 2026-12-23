@@ -1,0 +1,31 @@
+{
+  "main_files": [
+    "Preference.java",
+    "Resident.java"
+  ],
+  "test_files": [
+    "AnomalyTest.java",
+    "CourseTest.java",
+    "PreferenceTest.java",
+    "RealTimeDataTest.java",
+    "RegistrationTest.java",
+    "ResidentServiceTest.java",
+    "ResidentTest.java",
+    "SystemTest.java"
+  ],
+  "compile_ok": false,
+  "compile_errors": 12,
+  "compile_log": "[ERROR] COMPILATION ERROR : \n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c3_heterogeneous_controller/cs2_shems/seed1-20261005-173858-614150/java/src/main/java/shems/Resident.java:[11,18] cannot find symbol\n  symbol:   class Registration\n  location: class shems.Resident\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c3_heterogeneous_controller/cs2_shems/seed1-20261005-173858-614150/java/src/main/java/shems/Resident.java:[12,13] cannot find symbol\n  symbol:   class RealTimeData\n  location: class shems.Resident\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c3_heterogeneous_controller/cs2_shems/seed1-20261005-173858-614150/java/src/main/java/shems/Resident.java:[13,18] cannot find symbol\n  symbol:   class Anomaly\n  location: class shems.Resident\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c3_heterogeneous_controller/cs2_shems/seed1-20261005-173858-614150/java/src/main/java/shems/Resident.java:[42,17] cannot find symbol\n  symbol:   class Registration\n  location: class shems.Resident\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c3_heterogeneous_controller/cs2_shems/seed1-20261005-173858-614150/java/src/main/java/shems/Resident.java:[46,12] cannot find symbol\n  symbol:   class RealTimeData\n  location: class shems.Resident\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c3_heterogeneous_controller/cs2_shems/seed1-20261005-173858-614150/java/src/main/java/shems/Resident.java:[50,17] cannot find symbol\n  symbol:   class Anomaly\n  location: class shems.Resident\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.13.0:compile (default-compile) on project shems: Compilation failure: Compilation failure: \n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c3_heterogeneous_controller/cs2_shems/seed1-20261005-173858-614150/java/src/main/java/shems/Resident.java:[11,18] cannot find symbol\n[ERROR]   symbol:   class Registration\n[ERROR]   location: class shems.Resident\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c3_heterogeneous_controller/cs2_shems/seed1-20261005-173858-614150/java/src/main/java/shems/Resident.java:[12,13] cannot find symbol\n[ERROR]   symbol:   class RealTimeData\n[ERROR]   location: class shems.Resident\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c3_heterogeneous_controller/cs2_shems/seed1-20261005-173858-614150/java/src/main/java/shems/Resident.java:[13,18] cannot find symbol\n[ERROR]   symbol:   class Anomaly\n[ERROR]   location: class shems.Resident\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c3_heterogeneous_controller/cs2_shems/seed1-20261005-173858-614150/java/src/main/java/shems/Resident.java:[42,17] cannot find symbol\n[ERROR]   symbol:   class Registration\n[ERROR]   location: class shems.Resident\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c3_heterogeneous_controller/cs2_shems/seed1-20261005-173858-614150/java/src/main/java/shems/Resident.java:[46,12] cannot find symbol\n[ERROR]   symbol:   class RealTimeData\n[ERROR]   location: class shems.Resident\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c3_heterogeneous_controller/cs2_shems/seed1-20261005-173858-614150/java/src/main/java/shems/Resident.java:[50,17] cannot find symbol\n[ERROR]   symbol:   class Anomaly\n[ERROR]   location: class shems.Resident\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+  "tests_ran": false,
+  "tests_total": 0,
+  "tests_failed": 0,
+  "tests_errors": 0,
+  "tests_skipped": 0,
+  "test_log": "",
+  "acceptance_ran": false,
+  "acceptance_total": 0,
+  "acceptance_failed": 0,
+  "acceptance_errors": 0,
+  "acceptance_log": "main sources did not compile; acceptance suite could not run",
+  "acceptance_failures": []
+}

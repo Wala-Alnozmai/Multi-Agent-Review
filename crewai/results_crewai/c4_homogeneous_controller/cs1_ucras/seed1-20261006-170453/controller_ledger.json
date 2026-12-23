@@ -1,0 +1,127 @@
+{
+  "controller_model": "ollama/llama3:8b",
+  "max_consistency_rounds": 2,
+  "checks": [
+    "cross_phase",
+    "schema",
+    "traceability"
+  ],
+  "interventions": [
+    {
+      "task_id": "T1",
+      "round_index": 1,
+      "passed": true,
+      "findings": [],
+      "deterministic_findings": [],
+      "semantic_findings": [],
+      "revised": false,
+      "seconds": 0.00013113021850585938
+    },
+    {
+      "task_id": "T2",
+      "round_index": 1,
+      "passed": false,
+      "findings": [
+        "24 element(s) from T1 are absent here: FR1, FR10, FR11, FR12, FR13, FR14, FR15, FR16, FR17, FR18, FR2, FR3 \u2026"
+      ],
+      "deterministic_findings": [
+        "24 element(s) from T1 are absent here: FR1, FR10, FR11, FR12, FR13, FR14, FR15, FR16, FR17, FR18, FR2, FR3 \u2026"
+      ],
+      "semantic_findings": [],
+      "revised": true,
+      "seconds": 19.280314922332764
+    },
+    {
+      "task_id": "T2",
+      "round_index": 2,
+      "passed": false,
+      "findings": [
+        "24 element(s) from T1 are absent here: FR1, FR10, FR11, FR12, FR13, FR14, FR15, FR16, FR17, FR18, FR2, FR3 \u2026"
+      ],
+      "deterministic_findings": [
+        "24 element(s) from T1 are absent here: FR1, FR10, FR11, FR12, FR13, FR14, FR15, FR16, FR17, FR18, FR2, FR3 \u2026"
+      ],
+      "semantic_findings": [],
+      "revised": true,
+      "seconds": 18.29019331932068
+    },
+    {
+      "task_id": "T3",
+      "round_index": 1,
+      "passed": false,
+      "findings": [
+        "14 element(s) from T2 are absent here: UC1, UC10, UC11, UC12, UC13, UC14, UC2, UC3, UC4, UC5, UC6, UC7 \u2026"
+      ],
+      "deterministic_findings": [
+        "14 element(s) from T2 are absent here: UC1, UC10, UC11, UC12, UC13, UC14, UC2, UC3, UC4, UC5, UC6, UC7 \u2026"
+      ],
+      "semantic_findings": [],
+      "revised": true,
+      "seconds": 2.9875729084014893
+    },
+    {
+      "task_id": "T3",
+      "round_index": 2,
+      "passed": false,
+      "findings": [
+        "14 element(s) from T2 are absent here: UC1, UC10, UC11, UC12, UC13, UC14, UC2, UC3, UC4, UC5, UC6, UC7 \u2026"
+      ],
+      "deterministic_findings": [
+        "14 element(s) from T2 are absent here: UC1, UC10, UC11, UC12, UC13, UC14, UC2, UC3, UC4, UC5, UC6, UC7 \u2026"
+      ],
+      "semantic_findings": [],
+      "revised": false,
+      "seconds": 2.7872660160064697
+    },
+    {
+      "task_id": "T4",
+      "round_index": 1,
+      "passed": true,
+      "findings": [],
+      "deterministic_findings": [],
+      "semantic_findings": [],
+      "revised": false,
+      "seconds": 0.7068166732788086
+    },
+    {
+      "task_id": "T5",
+      "round_index": 1,
+      "passed": true,
+      "findings": [],
+      "deterministic_findings": [],
+      "semantic_findings": [],
+      "revised": false,
+      "seconds": 1.0228800773620605
+    },
+    {
+      "task_id": "T6",
+      "round_index": 1,
+      "passed": false,
+      "findings": [
+        "Code is not emitted inside fenced java code blocks."
+      ],
+      "deterministic_findings": [
+        "Code is not emitted inside fenced java code blocks."
+      ],
+      "semantic_findings": [],
+      "revised": true,
+      "seconds": 10.767167806625366
+    },
+    {
+      "task_id": "T6",
+      "round_index": 2,
+      "passed": true,
+      "findings": [],
+      "deterministic_findings": [],
+      "semantic_findings": [],
+      "revised": false,
+      "seconds": 1.1458497047424316
+    }
+  ],
+  "summary": {
+    "tasks_gated": 6,
+    "tasks_passed_first_check": 3,
+    "revisions_forced": 4,
+    "total_findings": 5
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "orchestrator_model": "ollama/gemma2:9b-instruct-q6_K",
+  "policy": {
+    "max_revision_rounds": 2,
+    "enforce_contracts": true,
+    "fail_fast": false
+  },
+  "validations": [
+    {
+      "task_id": "T1",
+      "status": "passed",
+      "violations": [],
+      "revisions_attempted": 0,
+      "revisions_successful": 0,
+      "seconds": 0.0010628700256347656
+    },
+    {
+      "task_id": "T2",
+      "status": "passed",
+      "violations": [],
+      "revisions_attempted": 0,
+      "revisions_successful": 0,
+      "seconds": 0.0005140304565429688
+    },
+    {
+      "task_id": "T3",
+      "status": "failed",
+      "violations": [
+        "Missing class attributes",
+        "No use case traceability (UC IDs from T1/T2 not referenced)"
+      ],
+      "revisions_attempted": 0,
+      "revisions_successful": 0,
+      "seconds": 0.00022912025451660156
+    },
+    {
+      "task_id": "T4",
+      "status": "failed",
+      "violations": [
+        "Missing design-level visibility specifications",
+        "Missing method or operation signatures",
+        "System operations from T2 not reflected in design"
+      ],
+      "revisions_attempted": 0,
+      "revisions_successful": 0,
+      "seconds": 0.00036025047302246094
+    },
+    {
+      "task_id": "T5",
+      "status": "passed",
+      "violations": [],
+      "revisions_attempted": 0,
+      "revisions_successful": 0,
+      "seconds": 0.000949859619140625
+    },
+    {
+      "task_id": "T6",
+      "status": "failed",
+      "violations": [
+        "No fenced Java code blocks found"
+      ],
+      "revisions_attempted": 0,
+      "revisions_successful": 0,
+      "seconds": 0.00023126602172851562
+    }
+  ],
+  "summary": {
+    "total_phases": 6,
+    "successful": 3,
+    "failed": 3,
+    "total_violations": 6,
+    "total_revisions": 0
+  }
+}

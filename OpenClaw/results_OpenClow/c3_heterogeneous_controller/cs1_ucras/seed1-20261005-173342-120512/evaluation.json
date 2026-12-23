@@ -1,0 +1,231 @@
+{
+  "case_study": "cs1_ucras",
+  "config": "c3_heterogeneous_controller",
+  "seed": 1,
+  "completeness": 0.4118,
+  "consistency": 0.6398,
+  "completeness_items": [
+    {
+      "id": "FR1",
+      "text": "Students can browse the course catalog for the upcoming term and view course details.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR2",
+      "text": "Students can register for a course section online.",
+      "symbol_hit": true,
+      "judge_hit": false,
+      "score": 1.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR3",
+      "text": "The system enforces prerequisites; registration fails if a prerequisite is not completed with a passing grade.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR4",
+      "text": "Enrollment caps are enforced in real time.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR5",
+      "text": "When a section is full, students may join a waitlist and are promoted automatically in position order when a seat opens.",
+      "symbol_hit": true,
+      "judge_hit": false,
+      "score": 1.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR6",
+      "text": "Students can drop a course within the published drop deadline without penalty.",
+      "symbol_hit": true,
+      "judge_hit": false,
+      "score": 1.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR7",
+      "text": "Dropping after the deadline requires advisor approval submitted through the system.",
+      "symbol_hit": true,
+      "judge_hit": false,
+      "score": 1.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR8",
+      "text": "Advisors can view their advisees' transcripts, planned schedules, and registration holds.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR9",
+      "text": "Advisors can approve or deny override requests (prerequisite waivers, over-capacity enrollment, late drops).",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR10",
+      "text": "The system notifies students of advisor decisions by e-mail.",
+      "symbol_hit": true,
+      "judge_hit": false,
+      "score": 1.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR11",
+      "text": "The registrar manages the master course catalog \u2014 adding, updating, and deactivating courses and setting enrollment caps.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR12",
+      "text": "The registrar publishes term calendars including registration windows and drop deadlines.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR13",
+      "text": "The registrar can place registration holds on student accounts; a hold blocks registration until resolved.",
+      "symbol_hit": true,
+      "judge_hit": false,
+      "score": 1.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR14",
+      "text": "The system logs all override decisions and hold changes for audit purposes.",
+      "symbol_hit": true,
+      "judge_hit": false,
+      "score": 1.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR15",
+      "text": "At term end the system archives enrollment records and generates utilization reports (seat fill rate, waitlist length distribution).",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "NFR1",
+      "text": "Faculty and registrar staff authenticate with university credentials; students authenticate through single sign-on.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "NFR2",
+      "text": "Enrollment caps and waitlist promotion are enforced in real time (state stays consistent after every operation).",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    }
+  ],
+  "consistency_detail": {
+    "concepts_total": 8,
+    "concepts_in_code": [
+      "Student",
+      "Course",
+      "Enrollment",
+      "Waitlist",
+      "Advisor",
+      "Hold",
+      "OverrideRequest"
+    ],
+    "concepts_missing": [
+      "Section"
+    ],
+    "operations_total": 9,
+    "operations_in_code": [
+      "registerForCourse",
+      "joinWaitlist",
+      "dropCourse",
+      "submitOverride"
+    ],
+    "operations_missing": [
+      "browseCatalog",
+      "decideOverride",
+      "placeHold",
+      "viewAdvisees",
+      "publishTermCalendar"
+    ],
+    "design_classes_total": 10,
+    "design_classes_in_code": [
+      "Course",
+      "Hold",
+      "OverrideRequest",
+      "Registration",
+      "Student",
+      "Waitlist"
+    ],
+    "design_classes_missing": [
+      "AuditDetails",
+      "Report",
+      "Term",
+      "TermCalendar"
+    ],
+    "concept_trace": 0.875,
+    "operation_trace": 0.4444,
+    "design_trace": 0.6
+  },
+  "task_validity": {
+    "T1": 1.0,
+    "T2": 1.0,
+    "T3": 1.0,
+    "T4": 1.0,
+    "T5": 0.5,
+    "T6": 1.0
+  },
+  "build": {
+    "main_files": [
+      "Hold.java",
+      "OverrideRequest.java",
+      "Registration.java",
+      "Student.java",
+      "Waitlist.java"
+    ],
+    "test_files": [
+      "HoldTest.java",
+      "OverrideRequestTest.java",
+      "RegistrationTest.java",
+      "StudentTest.java",
+      "WaitlistTest.java"
+    ],
+    "compile_ok": false,
+    "compile_errors": 16,
+    "compile_log": "[ERROR] COMPILATION ERROR : \n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c3_heterogeneous_controller/cs1_ucras/seed1-20261005-173342-120512/java/src/main/java/ucras/Waitlist.java:[8,13] cannot find symbol\n  symbol:   class Course\n  location: class ucras.Waitlist\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c3_heterogeneous_controller/cs1_ucras/seed1-20261005-173342-120512/java/src/main/java/ucras/Waitlist.java:[11,38] cannot find symbol\n  symbol:   class Course\n  location: class ucras.Waitlist\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c3_heterogeneous_controller/cs1_ucras/seed1-20261005-173342-120512/java/src/main/java/ucras/Waitlist.java:[21,12] cannot find symbol\n  symbol:   class Course\n  location: class ucras.Waitlist\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c3_heterogeneous_controller/cs1_ucras/seed1-20261005-173342-120512/java/src/main/java/ucras/Registration.java:[8,13] cannot find symbol\n  symbol:   class Course\n  location: class ucras.Registration\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c3_heterogeneous_controller/cs1_ucras/seed1-20261005-173342-120512/java/src/main/java/ucras/Registration.java:[12,42] cannot find symbol\n  symbol:   class Course\n  location: class ucras.Registration\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c3_heterogeneous_controller/cs1_ucras/seed1-20261005-173342-120512/java/src/main/java/ucras/Registration.java:[22,12] cannot find symbol\n  symbol:   class Course\n  location: class ucras.Registration\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c3_heterogeneous_controller/cs1_ucras/seed1-20261005-173342-120512/java/src/main/java/ucras/OverrideRequest.java:[8,13] cannot find symbol\n  symbol:   class Course\n  location: class ucras.OverrideRequest\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c3_heterogeneous_controller/cs1_ucras/seed1-20261005-173342-120512/java/src/main/java/ucras/OverrideRequest.java:[11,45] cannot find symbol\n  symbol:   class Course\n  location: class ucras.OverrideRequest\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.13.0:compile (default-compile) on project ucras: Compilation failure: Compilation failure: \n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c3_heterogeneous_controller/cs1_ucras/seed1-20261005-173342-120512/java/src/main/java/ucras/Waitlist.java:[8,13] cannot find symbol\n[ERROR]   symbol:   class Course\n[ERROR]   location: class ucras.Waitlist\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c3_heterogeneous_controller/cs1_ucras/seed1-20261005-173342-120512/java/src/main/java/ucras/Waitlist.java:[11,38] cannot find symbol\n[ERROR]   symbol:   class Course\n[ERROR]   location: class ucras.Waitlist\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c3_heterogeneous_controller/cs1_ucras/seed1-20261005-173342-120512/java/src/main/java/ucras/Waitlist.java:[21,12] cannot find symbol\n[ERROR]   symbol:   class Course\n[ERROR]   location: class ucras.Waitlist\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c3_heterogeneous_controller/cs1_ucras/seed1-20261005-173342-120512/java/src/main/java/ucras/Registration.java:[8,13] cannot find symbol\n[ERROR]   symbol:   class Course\n[ERROR]   location: class ucras.Registration\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c3_heterogeneous_controller/cs1_ucras/seed1-20261005-173342-120512/java/src/main/java/ucras/Registration.java:[12,42] cannot find symbol\n[ERROR]   symbol:   class Course\n[ERROR]   location: class ucras.Registration\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c3_heterogeneous_controller/cs1_ucras/seed1-20261005-173342-120512/java/src/main/java/ucras/Registration.java:[22,12] cannot find symbol\n[ERROR]   symbol:   class Course\n[ERROR]   location: class ucras.Registration\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c3_heterogeneous_controller/cs1_ucras/seed1-20261005-173342-120512/java/src/main/java/ucras/OverrideRequest.java:[8,13] cannot find symbol\n[ERROR]   symbol:   class Course\n[ERROR]   location: class ucras.OverrideRequest\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c3_heterogeneous_controller/cs1_ucras/seed1-20261005-173342-120512/java/src/main/java/ucras/OverrideRequest.java:[11,45] cannot find symbol\n[ERROR]   symbol:   class Course\n[ERROR]   location: class ucras.OverrideRequest\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+    "tests_ran": false,
+    "tests_total": 0,
+    "tests_failed": 0,
+    "tests_errors": 0,
+    "tests_skipped": 0,
+    "test_log": "",
+    "acceptance_ran": false,
+    "acceptance_total": 0,
+    "acceptance_failed": 0,
+    "acceptance_errors": 0,
+    "acceptance_log": "main sources did not compile; acceptance suite could not run",
+    "acceptance_failures": []
+  }
+}

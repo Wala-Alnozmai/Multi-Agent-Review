@@ -1,0 +1,35 @@
+{
+  "main_files": [
+    "Auditor.java",
+    "Developer.java",
+    "HardwareSecurityModule.java",
+    "Key.java",
+    "KeyRequest.java",
+    "SecurityAdministrator.java",
+    "Vault.java"
+  ],
+  "test_files": [
+    "AuditorTest.java",
+    "DeveloperTest.java",
+    "HardwareSecurityModuleTest.java",
+    "KeyRequestTest.java",
+    "KeyTest.java",
+    "SecurityAdministratorTest.java",
+    "VaultTest.java"
+  ],
+  "compile_ok": false,
+  "compile_errors": 6,
+  "compile_log": "[ERROR] COMPILATION ERROR : \n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c1_homogeneous/cs4_ckms/seed1-20261005-171908-559520/java/src/main/java/ckms/Key.java:[20,29] cannot find symbol\n  symbol:   class ArrayList\n  location: class ckms.Key\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c1_homogeneous/cs4_ckms/seed1-20261005-171908-559520/java/src/main/java/ckms/Key.java:[21,36] cannot find symbol\n  symbol:   class ArrayList\n  location: class ckms.Key\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c1_homogeneous/cs4_ckms/seed1-20261005-171908-559520/java/src/main/java/ckms/KeyRequest.java:[17,36] cannot find symbol\n  symbol:   class ArrayList\n  location: class ckms.KeyRequest\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.13.0:compile (default-compile) on project ckms: Compilation failure: Compilation failure: \n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c1_homogeneous/cs4_ckms/seed1-20261005-171908-559520/java/src/main/java/ckms/Key.java:[20,29] cannot find symbol\n[ERROR]   symbol:   class ArrayList\n[ERROR]   location: class ckms.Key\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c1_homogeneous/cs4_ckms/seed1-20261005-171908-559520/java/src/main/java/ckms/Key.java:[21,36] cannot find symbol\n[ERROR]   symbol:   class ArrayList\n[ERROR]   location: class ckms.Key\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c1_homogeneous/cs4_ckms/seed1-20261005-171908-559520/java/src/main/java/ckms/KeyRequest.java:[17,36] cannot find symbol\n[ERROR]   symbol:   class ArrayList\n[ERROR]   location: class ckms.KeyRequest\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+  "tests_ran": false,
+  "tests_total": 0,
+  "tests_failed": 0,
+  "tests_errors": 0,
+  "tests_skipped": 0,
+  "test_log": "",
+  "acceptance_ran": false,
+  "acceptance_total": 0,
+  "acceptance_failed": 0,
+  "acceptance_errors": 0,
+  "acceptance_log": "main sources did not compile; acceptance suite could not run",
+  "acceptance_failures": []
+}

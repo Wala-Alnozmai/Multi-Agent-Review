@@ -1,0 +1,9 @@
+shems/EnergyFlowTest.class
+shems/AuditLogEntryTest.class
+shems/ResidentTest.class
+shems/ScheduleTest.class
+shems/ControlDecisionTest.class
+shems/ApplianceTest.class
+shems/TariffSignalTest.class
+shems/DailySummaryTest.class
+shems/PreferencesTest.class

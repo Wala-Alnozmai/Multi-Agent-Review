@@ -1,0 +1,31 @@
+{
+  "main_files": [
+    "Hold.java",
+    "OverrideRequest.java",
+    "Registration.java",
+    "Student.java",
+    "Waitlist.java"
+  ],
+  "test_files": [
+    "HoldTest.java",
+    "OverrideRequestTest.java",
+    "RegistrationTest.java",
+    "StudentTest.java",
+    "WaitlistTest.java"
+  ],
+  "compile_ok": false,
+  "compile_errors": 16,
+  "compile_log": "[ERROR] COMPILATION ERROR : \n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs1_ucras/seed1-20261006-164000/java/src/main/java/ucras/Waitlist.java:[8,13] cannot find symbol\n  symbol:   class Course\n  location: class ucras.Waitlist\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs1_ucras/seed1-20261006-164000/java/src/main/java/ucras/Waitlist.java:[11,38] cannot find symbol\n  symbol:   class Course\n  location: class ucras.Waitlist\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs1_ucras/seed1-20261006-164000/java/src/main/java/ucras/Waitlist.java:[21,12] cannot find symbol\n  symbol:   class Course\n  location: class ucras.Waitlist\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs1_ucras/seed1-20261006-164000/java/src/main/java/ucras/Registration.java:[8,13] cannot find symbol\n  symbol:   class Course\n  location: class ucras.Registration\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs1_ucras/seed1-20261006-164000/java/src/main/java/ucras/Registration.java:[12,42] cannot find symbol\n  symbol:   class Course\n  location: class ucras.Registration\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs1_ucras/seed1-20261006-164000/java/src/main/java/ucras/Registration.java:[22,12] cannot find symbol\n  symbol:   class Course\n  location: class ucras.Registration\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs1_ucras/seed1-20261006-164000/java/src/main/java/ucras/OverrideRequest.java:[8,13] cannot find symbol\n  symbol:   class Course\n  location: class ucras.OverrideRequest\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs1_ucras/seed1-20261006-164000/java/src/main/java/ucras/OverrideRequest.java:[11,45] cannot find symbol\n  symbol:   class Course\n  location: class ucras.OverrideRequest\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.13.0:compile (default-compile) on project ucras: Compilation failure: Compilation failure: \n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs1_ucras/seed1-20261006-164000/java/src/main/java/ucras/Waitlist.java:[8,13] cannot find symbol\n[ERROR]   symbol:   class Course\n[ERROR]   location: class ucras.Waitlist\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs1_ucras/seed1-20261006-164000/java/src/main/java/ucras/Waitlist.java:[11,38] cannot find symbol\n[ERROR]   symbol:   class Course\n[ERROR]   location: class ucras.Waitlist\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs1_ucras/seed1-20261006-164000/java/src/main/java/ucras/Waitlist.java:[21,12] cannot find symbol\n[ERROR]   symbol:   class Course\n[ERROR]   location: class ucras.Waitlist\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs1_ucras/seed1-20261006-164000/java/src/main/java/ucras/Registration.java:[8,13] cannot find symbol\n[ERROR]   symbol:   class Course\n[ERROR]   location: class ucras.Registration\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs1_ucras/seed1-20261006-164000/java/src/main/java/ucras/Registration.java:[12,42] cannot find symbol\n[ERROR]   symbol:   class Course\n[ERROR]   location: class ucras.Registration\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs1_ucras/seed1-20261006-164000/java/src/main/java/ucras/Registration.java:[22,12] cannot find symbol\n[ERROR]   symbol:   class Course\n[ERROR]   location: class ucras.Registration\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs1_ucras/seed1-20261006-164000/java/src/main/java/ucras/OverrideRequest.java:[8,13] cannot find symbol\n[ERROR]   symbol:   class Course\n[ERROR]   location: class ucras.OverrideRequest\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs1_ucras/seed1-20261006-164000/java/src/main/java/ucras/OverrideRequest.java:[11,45] cannot find symbol\n[ERROR]   symbol:   class Course\n[ERROR]   location: class ucras.OverrideRequest\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+  "tests_ran": false,
+  "tests_total": 0,
+  "tests_failed": 0,
+  "tests_errors": 0,
+  "tests_skipped": 0,
+  "test_log": "",
+  "acceptance_ran": false,
+  "acceptance_total": 0,
+  "acceptance_failed": 0,
+  "acceptance_errors": 0,
+  "acceptance_log": "main sources did not compile; acceptance suite could not run",
+  "acceptance_failures": []
+}

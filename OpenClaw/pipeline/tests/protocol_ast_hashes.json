@@ -1,0 +1,44 @@
+{
+  "methods": {
+    "pipeline": {
+      "_upstream_block": "b5c31b9baa97bb590d26ec3bada446ce83d6956982602ee4564487b6b8260310",
+      "_producer_prompt": "a1a47230d359a7cb72f4ee3216c8e3e723e013c2875f3f697e4a0111a410940b",
+      "run_task": "e3aeec12645af8dcb80ca6eb211aba162b123b512e2e5df0e9137fb192d89587",
+      "revise_artifact": "494c8c29f348201d04be67a30b1bc20dddece728f329fdd278b2777705126e1e",
+      "run": "9a810207ffcda540f1aba0fb1165fb4dc8d30ee353ffedd46cba305b42725378",
+      "run_single_task": "b157f91506dc2a9213e6aac71556d91e3619764f91ac1d3a806418f3b08fa342"
+    },
+    "controller": {
+      "_traceability_findings": "46b483bb37a19a020f329b6a44281813e2f2dd6d4994f861d91111efd653c393",
+      "_is_code_task": "70d6a25eeab1a0aceaf78762ba7e08a0eb51764408d84745bf12c8a303d45977",
+      "_is_impl_task": "b4f48e05af2126e4881b345ac5b26df3230fc2966846a551deaf4bbe76893c63",
+      "_schema_findings": "85e1a66d19a3b00bd4b5717ab4860d31024a81b5688e2204a607178d193399c4",
+      "on_artifact": "493090be56e354240dd66c933eebb7b54de54ad2ce93efa2fc092295b3fafabc",
+      "adopt_ledger": "9cee4be7f55e2fc58280056ce85cef5ea2ddd48db25469a497412babc52f870c",
+      "write_ledger": "e91f358181993fda178ad4ff7d80d75188d9178f61aac9f3ee4def1564835e54"
+    },
+    "orchestrator": {
+      "orchestrate": "b19ec8218c6ed4904fe064f3f1ddfeb3a07f7f5de90ab996af880d86ff0aa58c",
+      "_delegate_phase": "6e5ab4a56e31054d62cf74126f72e76c5dd03a641ddacb8ecee17e40e94d967a",
+      "_validate_handoff": "ad09ac03263c2b6c0bab6ffec149ece52d47bb0a314949f741fd57dbb183e0e9",
+      "_generate_integration_report": "c54ae31d2e150cc01aef7cd159a605f78cbf8a47f6c597e1c80398479d558d94",
+      "write_report": "4ba044354801f2ea50eb608918b6a7b8e15a3b84f0a86ba106503b7f1fde423f"
+    },
+    "evaluate": {
+      "_parse_verdict": "89d392601c6f4bc226d3e3c4e47e7de1d2eeb4f05d5601c1fa3fb05b84a18be4",
+      "_symbol_present": "d35865d515c1bec74ef31e76c721598bb9c2854513129e08244bd776b8adfac7",
+      "_name_present": "94b59b379beae14331e767fafec9bcd0d35e27345b43ccb8cc09a943376c13c3",
+      "_final_code": "e7d29265190fa6f3399271a439c354d669ba769e9cff7557aac08985c7cbc406",
+      "evaluate_completeness": "e2cb5b0c2a44e9fd119f6ceeb4b449868e3aa0e23d501da82a03dcbc83c1f84b",
+      "evaluate_consistency": "abe3b6af77de5cb69b101a627984d8ee41a3fe890c747a3eff0a1a23bfd56794",
+      "baseline_task_validity": "d962202a320a41b25a396a2f37f164fa6bd2bd6bd0f5552d7cd6d34373c2084d"
+    }
+  },
+  "modules": {
+    "tasks": "322b7f9c5121f399170cb17373bbb8f602cbba8dcf570b7d96f82354a6f7f3db",
+    "validators": "92637c646fa743bfecdd9a9c90845ca396dff219c7461659c247e4bb56f341a5",
+    "verdicts": "378a87a595f1872303b84ed2055f3fafabf59f62cbb5fd11184d1a5036d7b889",
+    "handoff_contracts": "eb7bb423484bf330c70daa7a3bccc630b703fb83c0525694b31e6c9e63b83141",
+    "report": "134ef96aca8e6cd6164e18452c5670c206692f017f5a2ad407750b180fb89cd5"
+  }
+}

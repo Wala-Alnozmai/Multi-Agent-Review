@@ -1,0 +1,64 @@
+-------------------------------------------------------------------------------
+Test set: acceptance.Cs1UcrasAcceptanceTest
+-------------------------------------------------------------------------------
+Tests run: 7, Failures: 5, Errors: 0, Skipped: 0, Time elapsed: 0.033 s <<< FAILURE! -- in acceptance.Cs1UcrasAcceptanceTest
+acceptance.Cs1UcrasAcceptanceTest.inv2WaitlistOnFull -- Time elapsed: 0.009 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: no waitlist concept anywhere in the system | Advisor[3 methods], Course[9 methods], Registrar[7 methods], Student[5 methods] ==> expected: <false> but was: <true>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)
+	at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)
+	at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)
+	at acceptance.Cs1UcrasAcceptanceTest.inv2WaitlistOnFull(Cs1UcrasAcceptanceTest.java:96)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+acceptance.Cs1UcrasAcceptanceTest.inv5AutomaticPromotion -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: no waitlist promotion operation; INV5 requires automatic promotion in position order | Advisor[3 methods], Course[9 methods], Registrar[7 methods], Student[5 methods] ==> expected: <false> but was: <true>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)
+	at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)
+	at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)
+	at acceptance.Cs1UcrasAcceptanceTest.inv5AutomaticPromotion(Cs1UcrasAcceptanceTest.java:141)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+acceptance.Cs1UcrasAcceptanceTest.inv4HoldBlocks -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: no registration-hold concept | Advisor[3 methods], Course[9 methods], Registrar[7 methods], Student[5 methods] ==> expected: <false> but was: <true>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)
+	at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)
+	at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)
+	at acceptance.Cs1UcrasAcceptanceTest.inv4HoldBlocks(Cs1UcrasAcceptanceTest.java:127)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+acceptance.Cs1UcrasAcceptanceTest.declaresCoreTypes -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: core domain types absent: [[registration, enrollment, enrolment]] | found: Advisor[3 methods], Course[9 methods], Registrar[7 methods], Student[5 methods] ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at acceptance.Cs1UcrasAcceptanceTest.declaresCoreTypes(Cs1UcrasAcceptanceTest.java:46)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+acceptance.Cs1UcrasAcceptanceTest.inv3DeadlineOverride -- Time elapsed: 0 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: drop exists ([Course.dropStudent, Registrar.dropStudent, Student.dropCourse]) but no deadline concept, so the post-deadline rule cannot be enforced ==> expected: <false> but was: <true>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)
+	at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)
+	at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)
+	at acceptance.Cs1UcrasAcceptanceTest.inv3DeadlineOverride(Cs1UcrasAcceptanceTest.java:113)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+

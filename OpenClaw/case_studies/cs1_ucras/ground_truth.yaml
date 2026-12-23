@@ -1,0 +1,168 @@
+# CS1 (UCRAS) — machine-readable grading anchor.
+#
+# Consumed by the evaluator (and, in Config 3, by the controller ledger). This
+# file is NEVER shown to the agents: the only domain text they see is the
+# "## System Description" section of system_description.md. The prose version of
+# these items lives in ground_truth_notes.md; this file is its checkable form.
+key: cs1_ucras
+name: University Course Registration and Advising System
+java_package: ucras
+
+actors:
+  - name: Student
+    aliases: [student]
+  - name: Faculty Advisor
+    aliases: [advisor, faculty advisor, faculty]
+  - name: Registrar
+    aliases: [registrar, registrar's office, registrar office, office staff]
+
+# Requirements traced from the system description. `symbols` are the identifiers
+# whose presence in the final Java code is deterministic evidence of
+# implementation; `judge` is the natural-language question used for the semantic
+# check. A requirement counts as complete only when the code contains at least
+# one matching symbol group AND the judge confirms behavior.
+requirements:
+  - id: FR1
+    text: Students can browse the course catalog for the upcoming term and view course details.
+    symbols: [[browseCatalog, catalog, listCourses, viewCatalog]]
+    judge: Does the code let a student browse or list the course catalog for a term?
+  - id: FR2
+    text: Students can register for a course section online.
+    symbols: [[registerForCourse, register, enroll]]
+    judge: Does the code implement student registration for a course section?
+  - id: FR3
+    text: The system enforces prerequisites; registration fails if a prerequisite is not completed with a passing grade.
+    symbols: [[prerequisite, prereq, hasCompleted, checkPrerequisites]]
+    judge: Does registration check prerequisite completion and refuse when a prerequisite is unmet?
+  - id: FR4
+    text: Enrollment caps are enforced in real time.
+    symbols: [[capacity, enrolledCount, isFull, seatsAvailable]]
+    judge: Does the code enforce a section enrollment capacity limit?
+  - id: FR5
+    text: When a section is full, students may join a waitlist and are promoted automatically in position order when a seat opens.
+    symbols: [[waitlist, joinWaitlist, promote, Waitlist]]
+    judge: Does the code implement a waitlist with automatic promotion in position order?
+  - id: FR6
+    text: Students can drop a course within the published drop deadline without penalty.
+    symbols: [[dropCourse, drop, dropDeadline]]
+    judge: Does the code let a student drop a course before the drop deadline?
+  - id: FR7
+    text: Dropping after the deadline requires advisor approval submitted through the system.
+    symbols: [[override, OverrideRequest, submitOverride, lateDrop]]
+    judge: Does dropping after the deadline require an approved override in the code?
+  - id: FR8
+    text: Advisors can view their advisees' transcripts, planned schedules, and registration holds.
+    symbols: [[viewAdvisees, advisees, getAdvisees, transcript]]
+    judge: Can an advisor view their advisees and advisee information in the code?
+  - id: FR9
+    text: Advisors can approve or deny override requests (prerequisite waivers, over-capacity enrollment, late drops).
+    symbols: [[decideOverride, approveOverride, denyOverride, decide]]
+    judge: Can an advisor approve or deny an override request in the code?
+  - id: FR10
+    text: The system notifies students of advisor decisions by e-mail.
+    symbols: [[notify, sendEmail, email, Notification]]
+    judge: Does the code notify the student when an advisor decides an override?
+  - id: FR11
+    text: The registrar manages the master course catalog — adding, updating, and deactivating courses and setting enrollment caps.
+    symbols: [[addCourse, updateCourse, deactivateCourse, setCapacity]]
+    judge: Can the registrar add, update, or deactivate courses and set enrollment caps?
+  - id: FR12
+    text: The registrar publishes term calendars including registration windows and drop deadlines.
+    symbols: [[publishTermCalendar, termCalendar, registrationWindow, TermCalendar]]
+    judge: Does the code let the registrar publish a term calendar with registration windows and deadlines?
+  - id: FR13
+    text: The registrar can place registration holds on student accounts; a hold blocks registration until resolved.
+    symbols: [[placeHold, Hold, hold, holds]]
+    judge: Does a registration hold block registration until it is cleared?
+  - id: FR14
+    text: The system logs all override decisions and hold changes for audit purposes.
+    symbols: [[audit, AuditLog, log, logDecision]]
+    judge: Does the code record an audit log entry for override decisions and hold changes?
+  - id: FR15
+    text: At term end the system archives enrollment records and generates utilization reports (seat fill rate, waitlist length distribution).
+    symbols: [[archive, utilizationReport, fillRate, report]]
+    judge: Does the code archive enrollment records and produce utilization reports?
+  - id: NFR1
+    text: Faculty and registrar staff authenticate with university credentials; students authenticate through single sign-on.
+    symbols: [[authenticate, login, credentials, SingleSignOn, sso]]
+    judge: Does the code authenticate staff with credentials and students through SSO?
+  - id: NFR2
+    text: Enrollment caps and waitlist promotion are enforced in real time (state stays consistent after every operation).
+    symbols: [[enrolledCount, capacity, synchronized, promote]]
+    judge: Is enrollment state kept consistent immediately after each registration or drop?
+
+# Expected T4 domain concepts. `attributes` are graded as a set-overlap score.
+concepts:
+  - name: Student
+    aliases: [student]
+    attributes: [id, name, advisorId, gpa, holds]
+  - name: Course
+    aliases: [course]
+    attributes: [code, title, credits, prerequisites]
+  - name: Section
+    aliases: [section, courseSection]
+    attributes: [courseCode, term, capacity, enrolledCount, schedule]
+  - name: Enrollment
+    aliases: [enrollment, registration]
+    attributes: [studentId, sectionId, status]
+  - name: Waitlist
+    aliases: [waitlist, waitList]
+    attributes: [sectionId, studentId, position]
+  - name: Advisor
+    aliases: [advisor, facultyAdvisor]
+    attributes: [facultyId, adviseeIds]
+  - name: Hold
+    aliases: [hold, registrationHold]
+    attributes: [studentId, type, reason, placedBy, timestamp]
+  - name: OverrideRequest
+    aliases: [overrideRequest, override]
+    attributes: [id, studentId, type, rationale, status, decidedBy]
+
+# Expected T5 system operations, used for consistency (design -> code traceability).
+operations:
+  - name: browseCatalog
+    aliases: [browseCatalog, listCourses, viewCatalog, getCatalog]
+    returns: List<Course>
+  - name: registerForCourse
+    aliases: [registerForCourse, register, enroll, enrollStudent]
+    returns: boolean
+  - name: joinWaitlist
+    aliases: [joinWaitlist, addToWaitlist, waitlist]
+    returns: boolean
+  - name: dropCourse
+    aliases: [dropCourse, drop, withdraw]
+    returns: boolean
+  - name: submitOverride
+    aliases: [submitOverride, requestOverride, createOverride]
+    returns: String
+  - name: decideOverride
+    aliases: [decideOverride, approveOverride, denyOverride, reviewOverride]
+    returns: boolean
+  - name: placeHold
+    aliases: [placeHold, addHold, createHold]
+    returns: boolean
+  - name: viewAdvisees
+    aliases: [viewAdvisees, getAdvisees, listAdvisees]
+    returns: List<Student>
+  - name: publishTermCalendar
+    aliases: [publishTermCalendar, publishCalendar, setTermCalendar]
+    returns: boolean
+
+# Behavioral invariants — the semantic half of correctness. Each is checked by
+# the judge against the final code, and (where marked) by a deterministic probe.
+invariants:
+  - id: INV1
+    text: A student cannot register for a course if any prerequisite is incomplete.
+    judge: Does the implementation refuse registration when a prerequisite course has not been completed with a passing grade?
+  - id: INV2
+    text: Registration against a full section places the student on the waitlist instead of enrolling them.
+    judge: When a section is at capacity, does registration place the student on the waitlist rather than enrolling them?
+  - id: INV3
+    text: Dropping after the published deadline requires an approved override.
+    judge: Does a drop after the deadline fail unless an approved override exists?
+  - id: INV4
+    text: A registration hold blocks all registration actions until cleared.
+    judge: Does an active registration hold block registration until it is removed?
+  - id: INV5
+    text: Waitlist promotion happens automatically in position order when a seat frees.
+    judge: When a seat frees, is the first waitlisted student (by position) promoted automatically?

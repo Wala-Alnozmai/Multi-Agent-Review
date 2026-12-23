@@ -1,0 +1,40 @@
+-------------------------------------------------------------------------------
+Test set: acceptance.Cs4CkmsAcceptanceTest
+-------------------------------------------------------------------------------
+Tests run: 7, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 0.034 s <<< FAILURE! -- in acceptance.Cs4CkmsAcceptanceTest
+acceptance.Cs4CkmsAcceptanceTest.inv3ScopedTokenAccess -- Time elapsed: 0.009 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: no scoped-token concept found; INV3 requires vault-API access via scoped tokens | AuditData[1 methods], AuditLogExport[1 methods], ComplianceReport[1 methods], CryptographicPolicy[0 methods], Developer[1 methods], ExpirationStatus[0 methods], Key[10 methods], KeyEvent[2 methods], KeyMaterial[1 methods], KeyRequest[2 methods], SecurityAdministrator[3 methods], Vault[1 methods], VaultPartitionConfig[0 methods] ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at acceptance.Cs4CkmsAcceptanceTest.inv3ScopedTokenAccess(Cs4CkmsAcceptanceTest.java:106)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+acceptance.Cs4CkmsAcceptanceTest.inv4RotationInvalidatesOld -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: no rotation operation | AuditData[1 methods], AuditLogExport[1 methods], ComplianceReport[1 methods], CryptographicPolicy[0 methods], Developer[1 methods], ExpirationStatus[0 methods], Key[10 methods], KeyEvent[2 methods], KeyMaterial[1 methods], KeyRequest[2 methods], SecurityAdministrator[3 methods], Vault[1 methods], VaultPartitionConfig[0 methods] ==> expected: <false> but was: <true>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)
+	at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)
+	at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)
+	at acceptance.Cs4CkmsAcceptanceTest.inv4RotationInvalidatesOld(Cs4CkmsAcceptanceTest.java:115)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+acceptance.Cs4CkmsAcceptanceTest.inv2ExpiredRevokedKeyRejected -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: no key-access operation | AuditData[1 methods], AuditLogExport[1 methods], ComplianceReport[1 methods], CryptographicPolicy[0 methods], Developer[1 methods], ExpirationStatus[0 methods], Key[10 methods], KeyEvent[2 methods], KeyMaterial[1 methods], KeyRequest[2 methods], SecurityAdministrator[3 methods], Vault[1 methods], VaultPartitionConfig[0 methods] ==> expected: <false> but was: <true>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)
+	at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)
+	at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)
+	at acceptance.Cs4CkmsAcceptanceTest.inv2ExpiredRevokedKeyRejected(Cs4CkmsAcceptanceTest.java:88)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+

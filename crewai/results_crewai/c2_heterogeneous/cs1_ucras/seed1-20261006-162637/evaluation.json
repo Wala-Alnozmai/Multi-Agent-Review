@@ -1,0 +1,231 @@
+{
+  "case_study": "cs1_ucras",
+  "config": "c2_heterogeneous",
+  "seed": 1,
+  "completeness": 0.5294,
+  "consistency": 0.6944,
+  "completeness_items": [
+    {
+      "id": "FR1",
+      "text": "Students can browse the course catalog for the upcoming term and view course details.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR2",
+      "text": "Students can register for a course section online.",
+      "symbol_hit": true,
+      "judge_hit": false,
+      "score": 1.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR3",
+      "text": "The system enforces prerequisites; registration fails if a prerequisite is not completed with a passing grade.",
+      "symbol_hit": true,
+      "judge_hit": false,
+      "score": 1.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR4",
+      "text": "Enrollment caps are enforced in real time.",
+      "symbol_hit": true,
+      "judge_hit": false,
+      "score": 1.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR5",
+      "text": "When a section is full, students may join a waitlist and are promoted automatically in position order when a seat opens.",
+      "symbol_hit": true,
+      "judge_hit": false,
+      "score": 1.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR6",
+      "text": "Students can drop a course within the published drop deadline without penalty.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR7",
+      "text": "Dropping after the deadline requires advisor approval submitted through the system.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR8",
+      "text": "Advisors can view their advisees' transcripts, planned schedules, and registration holds.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR9",
+      "text": "Advisors can approve or deny override requests (prerequisite waivers, over-capacity enrollment, late drops).",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR10",
+      "text": "The system notifies students of advisor decisions by e-mail.",
+      "symbol_hit": true,
+      "judge_hit": false,
+      "score": 1.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR11",
+      "text": "The registrar manages the master course catalog \u2014 adding, updating, and deactivating courses and setting enrollment caps.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR12",
+      "text": "The registrar publishes term calendars including registration windows and drop deadlines.",
+      "symbol_hit": true,
+      "judge_hit": false,
+      "score": 1.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR13",
+      "text": "The registrar can place registration holds on student accounts; a hold blocks registration until resolved.",
+      "symbol_hit": true,
+      "judge_hit": false,
+      "score": 1.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR14",
+      "text": "The system logs all override decisions and hold changes for audit purposes.",
+      "symbol_hit": true,
+      "judge_hit": false,
+      "score": 1.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR15",
+      "text": "At term end the system archives enrollment records and generates utilization reports (seat fill rate, waitlist length distribution).",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "NFR1",
+      "text": "Faculty and registrar staff authenticate with university credentials; students authenticate through single sign-on.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "NFR2",
+      "text": "Enrollment caps and waitlist promotion are enforced in real time (state stays consistent after every operation).",
+      "symbol_hit": true,
+      "judge_hit": false,
+      "score": 1.0,
+      "evidence": ""
+    }
+  ],
+  "consistency_detail": {
+    "concepts_total": 8,
+    "concepts_in_code": [
+      "Student",
+      "Course",
+      "Enrollment",
+      "Waitlist",
+      "Advisor",
+      "Hold"
+    ],
+    "concepts_missing": [
+      "Section",
+      "OverrideRequest"
+    ],
+    "operations_total": 9,
+    "operations_in_code": [
+      "registerForCourse",
+      "joinWaitlist",
+      "publishTermCalendar"
+    ],
+    "operations_missing": [
+      "browseCatalog",
+      "dropCourse",
+      "submitOverride",
+      "decideOverride",
+      "placeHold",
+      "viewAdvisees"
+    ],
+    "design_classes_total": 7,
+    "design_classes_in_code": [
+      "ApprovalRequest",
+      "Course",
+      "Enrollment",
+      "RegistrationHold",
+      "Student",
+      "TermCalendar",
+      "Waitlist"
+    ],
+    "design_classes_missing": [],
+    "concept_trace": 0.75,
+    "operation_trace": 0.3333,
+    "design_trace": 1.0
+  },
+  "task_validity": {
+    "T1": 1.0,
+    "T2": 1.0,
+    "T3": 1.0,
+    "T4": 1.0,
+    "T5": 0.5,
+    "T6": 1.0
+  },
+  "build": {
+    "main_files": [
+      "ApprovalRequest.java",
+      "Course.java",
+      "Enrollment.java",
+      "RegistrationHold.java",
+      "Student.java",
+      "TermCalendar.java",
+      "Waitlist.java"
+    ],
+    "test_files": [
+      "ApprovalRequestTest.java",
+      "CourseTest.java",
+      "EnrollmentTest.java",
+      "RegistrationHoldTest.java",
+      "StudentTest.java",
+      "TermCalendarTest.java",
+      "WaitlistTest.java"
+    ],
+    "compile_ok": false,
+    "compile_errors": 26,
+    "compile_log": "[ERROR] COMPILATION ERROR : \n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs1_ucras/seed1-20261006-162637/java/src/main/java/ucras/ApprovalRequest.java:[8,13] cannot find symbol\n  symbol:   class ApprovalDecision\n  location: class ucras.ApprovalRequest\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs1_ucras/seed1-20261006-162637/java/src/main/java/ucras/ApprovalRequest.java:[11,104] cannot find symbol\n  symbol:   class ApprovalDecision\n  location: class ucras.ApprovalRequest\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs1_ucras/seed1-20261006-162637/java/src/main/java/ucras/ApprovalRequest.java:[47,12] cannot find symbol\n  symbol:   class ApprovalDecision\n  location: class ucras.ApprovalRequest\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs1_ucras/seed1-20261006-162637/java/src/main/java/ucras/ApprovalRequest.java:[51,36] cannot find symbol\n  symbol:   class ApprovalDecision\n  location: class ucras.ApprovalRequest\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs1_ucras/seed1-20261006-162637/java/src/main/java/ucras/Waitlist.java:[8,13] cannot find symbol\n  symbol:   class WaitlistStatus\n  location: class ucras.Waitlist\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs1_ucras/seed1-20261006-162637/java/src/main/java/ucras/Waitlist.java:[10,90] cannot find symbol\n  symbol:   class WaitlistStatus\n  location: class ucras.Waitlist\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs1_ucras/seed1-20261006-162637/java/src/main/java/ucras/Waitlist.java:[45,12] cannot find symbol\n  symbol:   class WaitlistStatus\n  location: class ucras.Waitlist\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs1_ucras/seed1-20261006-162637/java/src/main/java/ucras/Waitlist.java:[49,35] cannot find symbol\n  symbol:   class WaitlistStatus\n  location: class ucras.Waitlist\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs1_ucras/seed1-20261006-162637/java/src/main/java/ucras/Enrollment.java:[8,13] cannot find symbol\n  symbol:   class EnrollmentStatus\n  location: class ucras.Enrollment\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs1_ucras/seed1-20261006-162637/java/src/main/java/ucras/Enrollment.java:[10,94] cannot find symbol\n  symbol:   class EnrollmentStatus\n  location: class ucras.Enrollment\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs1_ucras/seed1-20261006-162637/java/src/main/java/ucras/Enrollment.java:[45,12] cannot find symbol\n  symbol:   class EnrollmentStatus\n  location: class ucras.Enrollment\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs1_ucras/seed1-20261006-162637/java/src/main/java/ucras/Enrollment.java:[49,37] cannot find symbol\n  symbol:   class EnrollmentStatus\n  location: class ucras.Enrollment\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs1_ucras/seed1-20261006-162637/java/src/main/java/ucras/ApprovalRequest.java:[16,46] cannot find symbol\n  symbol:   variable termID\n  location: class ucras.ApprovalRequest\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.13.0:compile (default-compile) on project ucras: Compilation failure: Compilation failure: \n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs1_ucras/seed1-20261006-162637/java/src/main/java/ucras/ApprovalRequest.java:[8,13] cannot find symbol\n[ERROR]   symbol:   class ApprovalDecision\n[ERROR]   location: class ucras.ApprovalRequest\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs1_ucras/seed1-20261006-162637/java/src/main/java/ucras/ApprovalRequest.java:[11,104] cannot find symbol\n[ERROR]   symbol:   class ApprovalDecision\n[ERROR]   location: class ucras.ApprovalRequest\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs1_ucras/seed1-20261006-162637/java/src/main/java/ucras/ApprovalRequest.java:[47,12] cannot find symbol\n[ERROR]   symbol:   class ApprovalDecision\n[ERROR]   location: class ucras.ApprovalRequest\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs1_ucras/seed1-20261006-162637/java/src/main/java/ucras/ApprovalRequest.java:[51,36] cannot find symbol\n[ERROR]   symbol:   class ApprovalDecision\n[ERROR]   location: class ucras.ApprovalRequest\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs1_ucras/seed1-20261006-162637/java/src/main/java/ucras/Waitlist.java:[8,13] cannot find symbol\n[ERROR]   symbol:   class WaitlistStatus\n[ERROR]   location: class ucras.Waitlist\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs1_ucras/seed1-20261006-162637/java/src/main/java/ucras/Waitlist.java:[10,90] cannot find symbol\n[ERROR]   symbol:   class WaitlistStatus\n[ERROR]   location: class ucras.Waitlist\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs1_ucras/seed1-20261006-162637/java/src/main/java/ucras/Waitlist.java:[45,12] cannot find symbol\n[ERROR]   symbol:   class WaitlistStatus\n[ERROR]   location: class ucras.Waitlist\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs1_ucras/seed1-20261006-162637/java/src/main/java/ucras/Waitlist.java:[49,35] cannot find symbol\n[ERROR]   symbol:   class WaitlistStatus\n[ERROR]   location: class ucras.Waitlist\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs1_ucras/seed1-20261006-162637/java/src/main/java/ucras/Enrollment.java:[8,13] cannot find symbol\n[ERROR]   symbol:   class EnrollmentStatus\n[ERROR]   location: class ucras.Enrollment\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs1_ucras/seed1-20261006-162637/java/src/main/java/ucras/Enrollment.java:[10,94] cannot find symbol\n[ERROR]   symbol:   class EnrollmentStatus\n[ERROR]   location: class ucras.Enrollment\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs1_ucras/seed1-20261006-162637/java/src/main/java/ucras/Enrollment.java:[45,12] cannot find symbol\n[ERROR]   symbol:   class EnrollmentStatus\n[ERROR]   location: class ucras.Enrollment\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs1_ucras/seed1-20261006-162637/java/src/main/java/ucras/Enrollment.java:[49,37] cannot find symbol\n[ERROR]   symbol:   class EnrollmentStatus\n[ERROR]   location: class ucras.Enrollment\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs1_ucras/seed1-20261006-162637/java/src/main/java/ucras/ApprovalRequest.java:[16,46] cannot find symbol\n[ERROR]   symbol:   variable termID\n[ERROR]   location: class ucras.ApprovalRequest\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+    "tests_ran": false,
+    "tests_total": 0,
+    "tests_failed": 0,
+    "tests_errors": 0,
+    "tests_skipped": 0,
+    "test_log": "",
+    "acceptance_ran": false,
+    "acceptance_total": 0,
+    "acceptance_failed": 0,
+    "acceptance_errors": 0,
+    "acceptance_log": "main sources did not compile; acceptance suite could not run",
+    "acceptance_failures": []
+  }
+}

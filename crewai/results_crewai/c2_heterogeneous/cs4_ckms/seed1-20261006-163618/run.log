@@ -1,0 +1,61 @@
+config      : c2_heterogeneous (C2 — Heterogeneous, no controller)
+fingerprint : c69579ba5d8f
+case study  : cs4_ckms — Cryptographic Key Management System
+seed        : 1
+homogeneous : False
+output      : /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs4_ckms/seed1-20261006-163618
+ollama      : http://127.0.0.1:11439
+model calls : /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs4_ckms/seed1-20261006-163618/model_calls.jsonl
+model: bare tag granite3.3:8b; num_ctx=8192 sent per request
+model: bare tag mistral:7b; num_ctx=8192 sent per request
+model: bare tag deepseek-coder:6.7b; num_ctx=8192 sent per request
+model: bare tag qwen2.5-coder:7b-instruct-q4_K_M; num_ctx=8192 sent per request
+
+=== T1 Use Case Modeling  [model: ollama/granite3.3:8b] ===
+  iter 1 try 1: valid (7267 chars, 17.4s)
+  review 1: APPROVED
+
+=== T2 Use Case Specification  [model: ollama/granite3.3:8b] ===
+  iter 1 try 1: valid (12080 chars, 31.7s)
+  review 1: APPROVED
+
+=== T3 Domain Modeling  [model: ollama/mistral:7b] ===
+  iter 1 try 1: valid (2227 chars, 6.8s)
+  review 1: APPROVED
+
+=== T4 Design Modeling  [model: ollama/mistral:7b] ===
+  iter 1 try 1: valid (8538 chars, 23.9s)
+  review 1: APPROVED
+
+=== T5 Java Implementation  [model: ollama/deepseek-coder:6.7b] ===
+  iter 1 try 1: valid (3520 chars, 10.3s)
+  review 1: REJECTED
+  iter 2 try 1: valid (8802 chars, 26.2s)
+  review 2: REJECTED
+  iter 3 try 1: valid (4696 chars, 14.0s)
+  review 3: REJECTED
+  iter 4 try 1: valid (4742 chars, 13.8s)
+  review 4: REJECTED
+  iter 5 try 1: valid (1318 chars, 4.5s)
+  review 5: REJECTED
+  ⚠ no approval within N iterations; using best rejected artifact
+
+=== T6 JUnit 5 Testing  [model: ollama/qwen2.5-coder:7b-instruct-q4_K_M] ===
+  iter 1 try 1: valid (15397 chars, 30.6s)
+  review 1: APPROVED
+
+generation finished in 3.6 min
+
+=== building and testing generated Java ===
+  main files : ['AuditRecord.java', 'Byte.java', 'ComplianceReport.java', 'CryptographicPolicy.java', 'Developer.java', 'ExportFormat.java', 'Key.java', 'KeyMaterial.java', 'KeyOperation.java', 'KeyRequest.java', 'SecurityAdministrator.java', 'Vault.java', 'VaultAccessToken.java']
+  test files : ['AuditRecordTest.java', 'ByteTest.java', 'ComplianceReportTest.java', 'CryptographicPolicyTest.java', 'DeveloperTest.java', 'ExportFormatTest.java', 'KeyMaterialTest.java', 'KeyOperationTest.java', 'KeyRequestTest.java', 'KeyTest.java', 'SecurityAdministratorTest.java', 'VaultAccessTokenTest.java', 'VaultTest.java']
+  compiles   : False (10 error lines)
+  tests      : 0 run, 0 failed, 0 errored  (model-written, not scored)
+  acceptance : did not run — main sources did not compile; acceptance suite could not run
+
+=== evaluating final output ===
+  completeness : 0.294
+  consistency  : 0.732
+  baseline V   : {'T1': 1.0, 'T2': 1.0, 'T3': 1.0, 'T4': 1.0, 'T5': 0.5, 'T6': 1.0}
+
+total wall time 3.7 min

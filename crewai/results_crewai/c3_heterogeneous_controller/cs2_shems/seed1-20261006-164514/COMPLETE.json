@@ -1,0 +1,31 @@
+{
+ "validated_at": "2026-10-18T07:44:20.547585-04:00",
+ "sha256": {
+  "artifacts/T1_use_case_model.md": "a8ceb6fc86e9de69b9318a11d5c7371cdb4229f33afad54748d408a96032ccd3",
+  "artifacts/T2_use_case_spec.md": "c130a49d5f2b6b51e53c05a2a3052579635c5ecbe2440dbc910a99bf8cbe2d48",
+  "artifacts/T3_domain_model.md": "cf658dd45ee2e87155d41fa40cb91fee8c1a008636a493b8482829613d1b32fb",
+  "artifacts/T4_design_model.md": "1d2cb0dcb66822f0a71072d7e6529a94812bb09bad699a3de6d7f1bd665b8bad",
+  "artifacts/T5_implementation.md": "ca8a683d71a734139c491141cea18d1c4a8747f0b0852ac7ad76b46837e107af",
+  "artifacts/T6_tests.md": "eaf34749e29877c6909a9a322406c7da4cd6433ae4129a1dd1ac372a435a73ee",
+  "build.json": "3ec9e9da10ef6ae2fcbe1321c5680644916e00d47f026ff5de22a85ab6617482",
+  "controller_ledger.json": "40ba33b734be2623fe18c1ca615e70bf8df68f515d82cb52fd81086c71627540",
+  "evaluation.json": "ab27d2747bb3c01a8b794dca6c9944d0a3b9ada84e32330e64015daa79bf7319",
+  "java/pom.xml": "9a1091972c022ea2a3ffac33a2b9fc0c15f01209f14e45a1460e955357abb2a6",
+  "java/src/main/java/shems/Preference.java": "cdebccf5c7b6195aea5f60cefd8c2f8742dd86af3a8d28839133d7e6c1146c55",
+  "java/src/main/java/shems/Resident.java": "973919aa021b7dc834406b235b85a2bc9b1da46e2c2f192db2b58d21cee65e66",
+  "java/src/test/java/shems/AnomalyTest.java": "41eee55d04a5e44cc87758d34fe81419df01419b70d9e5089b2dda935b0068c1",
+  "java/src/test/java/shems/CourseTest.java": "be954ed90bbcbd569a59b42b8b0660c219052e272661af4b9df748a400be3ab9",
+  "java/src/test/java/shems/PreferenceTest.java": "7043e03f7026b7d90c1fc4ffe54bc87ab13d8e32844dce53c98078521c24346c",
+  "java/src/test/java/shems/RealTimeDataTest.java": "7a6534970c54be511ccd1106673749c2c358a493dc3ba3430ce23c1c7f07bb2e",
+  "java/src/test/java/shems/RegistrationTest.java": "bd9f9e2164aa05312a038df5193bd48e38e00b8fec4121a629c139eb0bfc4316",
+  "java/src/test/java/shems/ResidentServiceTest.java": "f749cc67287e39b083b4c4be3f874debd10ddb2e771fe668efada15c15e657f0",
+  "java/src/test/java/shems/ResidentTest.java": "2a22a3fad2c5ca0aa91b4108e886d0609d628f795b7177e613c1195d05f3189c",
+  "java/src/test/java/shems/SystemTest.java": "955b55f4f631fd5001c987086bbe99019c1de96f0b371057bb002d7d8d76dad6",
+  "manifest.json": "6d0864d97710fc6651b2d0ea95b76c703f8abb6c3fd5ccef478032dcef406d16",
+  "model_calls.jsonl": "1cfaad917d885fc6d6b50af601a0c71e7bb65eadf43976fdeeab77eda1a56d41",
+  "orchestrator_report.json": "a3128454d76cc1b584240e5f784b7b538fb15251d9f02248b1b980c7d1faab22",
+  "run.log": "5f428fda3e8774efda3677d98eb758965a42800d85f220f06ef09b396ae78955",
+  "trace.json": "68c38474a805cf6568ead8ab512b651b58ce2479e31cff9047be809c51d4b155",
+  "validation.json": "ece5ce0fff54d3939cc88858e88ed76b26ae1ed5eebb4271664b19a51092c272"
+ }
+}

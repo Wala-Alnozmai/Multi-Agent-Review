@@ -1,0 +1,31 @@
+{
+ "validated_at": "2026-12-05T14:30:30.820344-05:00",
+ "sha256": {
+  "artifact_flow.json": "332d8a8a1027facab6734dadf937a3eb2ea76889ffd2408ee57cf4f39b318989",
+  "artifacts/T1_use_case_model.md": "21e57d348ae3c9a8cdc675e5e7dd92b71afd566e979462b08f60185fb49cf404",
+  "artifacts/T2_use_case_spec.md": "af3b98a53b266a9e9456c8c234ef35df37d8f5f4444b3c47fe42adfe185b763a",
+  "artifacts/T3_domain_model.md": "a699c7d57986309778057978bd44cc40f853b96442b73ad40c62474cfb0c968d",
+  "artifacts/T4_design_model.md": "ab5cc9937d81827790f4995152fcd6c7a79c3474dc990d19c8217600b4ae1c66",
+  "artifacts/T5_implementation.md": "c31b9daaacece9771f58ce18fb8bc77be7febb2737214de4de6e2f5b8f3555b3",
+  "artifacts/T6_tests.md": "0ced990fe5da4809f0eacb8063fda9efe4d8b91270506667b3ec3a4ae6e5e52a",
+  "audit_hashes.json": "c1338e843c33b943154886c5f1723ba5f5fc0fab8cc0592bab0422a4690135d7",
+  "build.json": "7457ac78d0c54d28769e5b8f12f9ae77b05eb79be3501193c21344928b8fa15c",
+  "controller_ledger.json": "f7cdb6c9b61e401402cbdd157950c89f54d00c121dbc766b6cfa4667633a74bc",
+  "evaluation.json": "b2d3b29820041b6730c3d967fe8c8ee53808a537c2c30511051556b28d887fb7",
+  "java/pom.xml": "5b803750ba523983a226cb198970a20a15f45b9f677f2e93a5ec666df0e54fa4",
+  "java/src/main/java/ucras/Advisor.java": "310960114cc2de4b5aa0928c9f1345fd18f3e54ac076744f34d35a868b30a701",
+  "java/src/main/java/ucras/Course.java": "5e2acb6970fcb20d18143d7e3afafb05a8bf62adb5f111132fec0926ddcacd05",
+  "java/src/main/java/ucras/Registrar.java": "be0287b4586a1a8a66cfcb238f7197f840d27f3bfea8288d9c1a3261b1cc35d2",
+  "java/src/main/java/ucras/Student.java": "35ec5b71f230cc2dde3c52705fc34b3e872b64462abc11931787e3b1bc4e67dd",
+  "java/src/test/java/ucras/AdvisorTest.java": "7f12c332b7a4977720ca74d8a07b042c4ffd34321fb7cb666c9d4ce905cd746e",
+  "java/src/test/java/ucras/CourseTest.java": "72da020e3b062649243c5582321fb8a36fa944415613477c073026f270073f39",
+  "java/src/test/java/ucras/RegistrarTest.java": "7bda6385a3aa4bb7d4f06bd17b7be041ecebc923af9f66a6103f6255fd1a3a9e",
+  "java/src/test/java/ucras/StudentTest.java": "7b160cf485575fd914df82bd3721bbc5922137a29d9fee0b614667bd33f846d0",
+  "manifest.json": "1ba9f83b420b288496377dab5e0732c8d27e0d89bb47e1033ee9ed8db40829d6",
+  "model_calls.jsonl": "7a15d023ceaf7f99ef95bc02d635d53baa7b3c9c53d130c3b132fa90d968a3ff",
+  "orchestrator_report.json": "eb6be6a81437f4ef9c5cf9e44e8071ea47be19dcc03ba905dbe2d9825990ab7d",
+  "run.log": "8aed2a6266fc9676f3c8277a80d549030e53c631076a875e201d330bc4a4fc99",
+  "trace.json": "96eb9b3fce4a6b08df0061778e669e8e00a64a7e108ff931a291f32e6625e224",
+  "validation.json": "e94fe151f8353e76f6ec138800546976fe3860851005234ff195be20fe195c1f"
+ }
+}

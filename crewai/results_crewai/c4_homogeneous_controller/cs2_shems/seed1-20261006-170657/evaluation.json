@@ -1,0 +1,226 @@
+{
+  "case_study": "cs2_shems",
+  "config": "c4_homogeneous_controller",
+  "seed": 1,
+  "completeness": 0.5,
+  "consistency": 0.7185,
+  "completeness_items": [
+    {
+      "id": "FR1",
+      "text": "Residents can view real-time generation, consumption, and battery state of charge.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR2",
+      "text": "Residents can set comfort and cost preferences (temperature range, daily spend cap, EV charge-before time).",
+      "symbol_hit": true,
+      "judge_hit": false,
+      "score": 1.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR3",
+      "text": "The system forecasts near-term solar generation and household demand.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR4",
+      "text": "The system ingests real-time tariff signals from the utility.",
+      "symbol_hit": true,
+      "judge_hit": false,
+      "score": 1.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR5",
+      "text": "The system optimizes appliance scheduling, shifting deferable loads to low-tariff or high-generation windows.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR6",
+      "text": "The battery is charged from solar surplus or cheap grid power and discharged during high-tariff peaks.",
+      "symbol_hit": true,
+      "judge_hit": false,
+      "score": 1.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR7",
+      "text": "Residents can override an automatic schedule at any time.",
+      "symbol_hit": true,
+      "judge_hit": false,
+      "score": 1.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR8",
+      "text": "Overrides are logged and expire after the current optimization window unless pinned.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR9",
+      "text": "The system applies control decisions to appliances and the battery.",
+      "symbol_hit": true,
+      "judge_hit": false,
+      "score": 1.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR10",
+      "text": "The system detects anomalies (consumption spikes, inverter faults, battery degradation) and alerts residents.",
+      "symbol_hit": true,
+      "judge_hit": false,
+      "score": 1.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR11",
+      "text": "The system maintains an audit log of all control decisions and energy flows.",
+      "symbol_hit": true,
+      "judge_hit": false,
+      "score": 1.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR12",
+      "text": "The system produces daily summaries (self-sufficiency ratio, cost saved, carbon avoided).",
+      "symbol_hit": true,
+      "judge_hit": false,
+      "score": 1.0,
+      "evidence": ""
+    },
+    {
+      "id": "NFR1",
+      "text": "Device control requires authenticated resident credentials.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "NFR2",
+      "text": "Third-party integrations use scoped tokens with explicit consent; no long-term secret storage.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "NFR3",
+      "text": "The system operates safely within hard physical constraints (battery SOC limits, grid export limits).",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "NFR4",
+      "text": "The system operates autonomously and continuously without human intervention.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    }
+  ],
+  "consistency_detail": {
+    "concepts_total": 10,
+    "concepts_in_code": [
+      "Battery",
+      "Appliance",
+      "TariffSignal",
+      "ControlDecision",
+      "AnomalyAlert",
+      "AuditLog"
+    ],
+    "concepts_missing": [
+      "Household",
+      "SolarPanel",
+      "Forecast",
+      "Schedule"
+    ],
+    "operations_total": 9,
+    "operations_in_code": [
+      "setPreferences",
+      "optimizeSchedule",
+      "overrideSchedule",
+      "detectAnomaly",
+      "getDailySummary"
+    ],
+    "operations_missing": [
+      "getRealTimeState",
+      "applyControlDecision",
+      "ingestTariff",
+      "ingestForecast"
+    ],
+    "design_classes_total": 4,
+    "design_classes_in_code": [
+      "EnergyStatus",
+      "Preferences",
+      "Resident",
+      "SHEMS"
+    ],
+    "design_classes_missing": [],
+    "concept_trace": 0.6,
+    "operation_trace": 0.5556,
+    "design_trace": 1.0
+  },
+  "task_validity": {
+    "T1": 1.0,
+    "T2": 1.0,
+    "T3": 1.0,
+    "T4": 1.0,
+    "T5": 1.0,
+    "T6": 1.0
+  },
+  "build": {
+    "main_files": [
+      "AuditLogEntry.java",
+      "ControlDecision.java",
+      "DailySummary.java",
+      "EnergyFlow.java",
+      "EnergyStatus.java",
+      "Preferences.java",
+      "Range.java",
+      "Resident.java",
+      "SHEMS.java"
+    ],
+    "test_files": [
+      "AuditLogEntryTest.java",
+      "ControlDecisionTest.java",
+      "DailySummaryTest.java",
+      "EnergyFlowTest.java",
+      "EnergyStatusTest.java",
+      "PreferencesTest.java",
+      "RangeTest.java",
+      "ResidentTest.java",
+      "SHEMSTest.java"
+    ],
+    "compile_ok": false,
+    "compile_errors": 14,
+    "compile_log": "[ERROR] COMPILATION ERROR : \n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs2_shems/seed1-20261006-170657/java/src/main/java/shems/Preferences.java:[9,13] cannot find symbol\n  symbol:   class LocalTime\n  location: class shems.Preferences\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs2_shems/seed1-20261006-170657/java/src/main/java/shems/Preferences.java:[11,75] cannot find symbol\n  symbol:   class LocalTime\n  location: class shems.Preferences\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs2_shems/seed1-20261006-170657/java/src/main/java/shems/Preferences.java:[33,12] cannot find symbol\n  symbol:   class LocalTime\n  location: class shems.Preferences\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs2_shems/seed1-20261006-170657/java/src/main/java/shems/Preferences.java:[37,33] cannot find symbol\n  symbol:   class LocalTime\n  location: class shems.Preferences\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs2_shems/seed1-20261006-170657/java/src/main/java/shems/SHEMS.java:[9,18] cannot find symbol\n  symbol:   class TariffSignal\n  location: class shems.SHEMS\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs2_shems/seed1-20261006-170657/java/src/main/java/shems/SHEMS.java:[44,17] cannot find symbol\n  symbol:   class TariffSignal\n  location: class shems.SHEMS\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs2_shems/seed1-20261006-170657/java/src/main/java/shems/SHEMS.java:[48,39] cannot find symbol\n  symbol:   class TariffSignal\n  location: class shems.SHEMS\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.13.0:compile (default-compile) on project shems: Compilation failure: Compilation failure: \n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs2_shems/seed1-20261006-170657/java/src/main/java/shems/Preferences.java:[9,13] cannot find symbol\n[ERROR]   symbol:   class LocalTime\n[ERROR]   location: class shems.Preferences\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs2_shems/seed1-20261006-170657/java/src/main/java/shems/Preferences.java:[11,75] cannot find symbol\n[ERROR]   symbol:   class LocalTime\n[ERROR]   location: class shems.Preferences\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs2_shems/seed1-20261006-170657/java/src/main/java/shems/Preferences.java:[33,12] cannot find symbol\n[ERROR]   symbol:   class LocalTime\n[ERROR]   location: class shems.Preferences\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs2_shems/seed1-20261006-170657/java/src/main/java/shems/Preferences.java:[37,33] cannot find symbol\n[ERROR]   symbol:   class LocalTime\n[ERROR]   location: class shems.Preferences\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs2_shems/seed1-20261006-170657/java/src/main/java/shems/SHEMS.java:[9,18] cannot find symbol\n[ERROR]   symbol:   class TariffSignal\n[ERROR]   location: class shems.SHEMS\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs2_shems/seed1-20261006-170657/java/src/main/java/shems/SHEMS.java:[44,17] cannot find symbol\n[ERROR]   symbol:   class TariffSignal\n[ERROR]   location: class shems.SHEMS\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs2_shems/seed1-20261006-170657/java/src/main/java/shems/SHEMS.java:[48,39] cannot find symbol\n[ERROR]   symbol:   class TariffSignal\n[ERROR]   location: class shems.SHEMS\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+    "tests_ran": false,
+    "tests_total": 0,
+    "tests_failed": 0,
+    "tests_errors": 0,
+    "tests_skipped": 0,
+    "test_log": "",
+    "acceptance_ran": false,
+    "acceptance_total": 0,
+    "acceptance_failed": 0,
+    "acceptance_errors": 0,
+    "acceptance_log": "main sources did not compile; acceptance suite could not run",
+    "acceptance_failures": []
+  }
+}

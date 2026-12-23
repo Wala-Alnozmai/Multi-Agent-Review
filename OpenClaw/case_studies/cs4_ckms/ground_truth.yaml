@@ -1,0 +1,158 @@
+# CS4 (CKMS) — machine-readable grading anchor.
+#
+# Consumed by the evaluator and, in controller configurations, by the artifact
+# ledger. Never shown to agents; they see only the "## System Description" section
+# of system_description.md.
+key: cs3_ckms
+name: Cryptographic Key Management System
+java_package: ckms
+
+actors:
+  - name: Developer
+    aliases: [developer, dev, application developer]
+  - name: Security Administrator
+    aliases: [security administrator, security admin, admin, sec admin]
+  - name: Auditor
+    aliases: [auditor, compliance auditor, security auditor]
+
+requirements:
+  - id: FR1
+    text: Developers can browse the key catalog and view key metadata, expiration dates, and usage restrictions.
+    symbols: [[browseKeys, catalog, listKeys, viewKeyMetadata]]
+    judge: Does the code let a developer browse or list keys and view their metadata?
+  - id: FR2
+    text: Developers can request a cryptographic key by specifying type, algorithm, use case, and rotation schedule.
+    symbols: [[requestKey, createKeyRequest, KeyRequest]]
+    judge: Can a developer submit a key request with the required parameters?
+  - id: FR3
+    text: Security administrators review and approve or deny key requests based on cryptographic policy.
+    symbols: [[reviewKeyRequest, approveRequest, denyRequest, decide]]
+    judge: Can an administrator approve or deny a key request?
+  - id: FR4
+    text: Approved keys are generated using a hardware security module and stored in a designated vault partition.
+    symbols: [[generateKey, storeKey, Vault, hsm]]
+    judge: Does key generation involve an HSM and storage in a vault partition?
+  - id: FR5
+    text: Keys have mandatory expiration dates; the system enforces 90-day advance notice and queues automatic rotation.
+    symbols: [[expirationDate, rotationSchedule, queueRotation, notifyExpiration]]
+    judge: Does the code enforce expiration dates and queue rotation with advance notice?
+  - id: FR6
+    text: Developers can request early key rotation or revocation through the system.
+    symbols: [[requestRotation, requestRevocation, rotateKey, revokeKey]]
+    judge: Can a developer request rotation or revocation of a key?
+  - id: FR7
+    text: Security administrators approve revocations, invalidate keys, update revocation lists, and notify affected applications.
+    symbols: [[approveRevocation, invalidateKey, RevocationList, notifyApplications]]
+    judge: Does revocation invalidate the key, update the revocation list, and notify applications?
+  - id: FR8
+    text: Developers access keys only through scoped vault API tokens; direct export is prohibited for production keys.
+    symbols: [[vaultToken, scopedAccess, accessKey, exportProhibited]]
+    judge: Is key access restricted to scoped tokens with export prohibition for production?
+  - id: FR9
+    text: Developers can view their assigned keys, expiration dates, usage logs, and pending requests.
+    symbols: [[viewAssignedKeys, usageLogs, getKeyStatus, pendingRequests]]
+    judge: Can a developer view their assigned keys, logs, and request status?
+  - id: FR10
+    text: Security administrators can suspend developer access when a security incident is detected.
+    symbols: [[suspendAccess, suspendDeveloper, accessSuspended, securityIncident]]
+    judge: Can an administrator suspend a developer's key access?
+  - id: FR11
+    text: Security administrators manage the cryptographic policy and configure vault partitions.
+    symbols: [[manageCryptoPolicy, CryptoPolicy, configureVault, VaultPartition]]
+    judge: Can administrators define cryptographic policy and configure vault partitions?
+  - id: FR12
+    text: Auditors have read-only access to all key operations, access logs, policy changes, and administrator actions.
+    symbols: [[auditLog, viewAuditLog, readOnlyAccess, complianceReport]]
+    judge: Can auditors view all operations and logs in read-only mode?
+  - id: FR13
+    text: The system maintains a tamper-evident audit log of every key operation with cryptographic timestamps.
+    symbols: [[tamperEvident, AuditLog, cryptoTimestamp, logOperation]]
+    judge: Does every key operation produce a tamper-evident log entry with a cryptographic timestamp?
+  - id: FR14
+    text: At compliance period end, the system archives metadata and generates usage and compliance reports.
+    symbols: [[archiveMetadata, complianceReport, usageReport, generateReport]]
+    judge: Does the code archive key metadata and produce compliance and usage reports?
+  - id: FR15
+    text: Key operations (generation, rotation, revocation) are atomic so applications never see intermediate states.
+    symbols: [[atomic, transaction, synchronized, consistentState]]
+    judge: Are key operations atomic, preventing applications from observing intermediate states?
+  - id: NFR1
+    text: Developers authenticate through the identity provider; administrators use multi-factor hardware tokens.
+    symbols: [[authenticate, identityProvider, mfa, hardwareToken]]
+    judge: Does authentication enforce identity-provider login for developers and MFA for administrators?
+  - id: NFR2
+    text: Production keys cannot be exported in plaintext; access is vault-API-only with scoped tokens.
+    symbols: [[exportProhibited, plaintextProhibited, vaultApiOnly, scopedToken]]
+    judge: Is plaintext export prohibited for production keys, with access restricted to scoped vault tokens?
+
+concepts:
+  - name: Developer
+    aliases: [developer, dev]
+    attributes: [id, name, applications, accessStatus]
+  - name: KeyRequest
+    aliases: [keyRequest, request]
+    attributes: [requestId, developerId, keyType, algorithm, useCase, justification, status]
+  - name: CryptographicKey
+    aliases: [cryptographicKey, key, cryptoKey]
+    attributes: [keyId, algorithm, keyType, createdAt, expiresAt, vaultId, ownerId]
+  - name: Vault
+    aliases: [vault, keyVault]
+    attributes: [vaultId, partition, environment, keys]
+  - name: RotationSchedule
+    aliases: [rotationSchedule, rotation]
+    attributes: [keyId, interval, lastRotated, nextRotation]
+  - name: RevocationList
+    aliases: [revocationList, crl, revokedKeys]
+    attributes: [listId, revokedKeyIds, updatedAt]
+  - name: AccessToken
+    aliases: [accessToken, token, vaultToken]
+    attributes: [tokenId, developerId, vaultId, scope, expiresAt]
+  - name: AuditLog
+    aliases: [auditLog, audit, log]
+    attributes: [entryId, timestamp, actor, operation, keyId, signature]
+
+operations:
+  - name: browseKeys
+    aliases: [browseKeys, listKeys, viewKeyMetadata, getCatalog]
+    returns: List<CryptographicKey>
+  - name: requestKey
+    aliases: [requestKey, createKeyRequest, submitKeyRequest]
+    returns: String
+  - name: reviewKeyRequest
+    aliases: [reviewKeyRequest, approveRequest, denyRequest, decideRequest]
+    returns: boolean
+  - name: generateKey
+    aliases: [generateKey, createKey, provisionKey]
+    returns: String
+  - name: rotateKey
+    aliases: [rotateKey, requestRotation, renewKey]
+    returns: boolean
+  - name: revokeKey
+    aliases: [revokeKey, requestRevocation, invalidateKey]
+    returns: boolean
+  - name: accessKey
+    aliases: [accessKey, getKey, retrieveKey, useKey]
+    returns: boolean
+  - name: suspendAccess
+    aliases: [suspendAccess, suspendDeveloper, blockAccess]
+    returns: boolean
+  - name: generateComplianceReport
+    aliases: [generateComplianceReport, complianceReport, usageReport, auditReport]
+    returns: Report
+
+invariants:
+  - id: INV1
+    text: A suspended developer cannot request, access, or rotate keys until access is restored.
+    judge: Does every key operation reject suspended developers?
+  - id: INV2
+    text: A key cannot be accessed after its expiration date or after revocation.
+    judge: Is key access refused when the key is expired or revoked?
+  - id: INV3
+    text: Production keys cannot be exported in plaintext; all access must use scoped vault tokens.
+    judge: Does the code prohibit plaintext export of production keys and enforce scoped token access?
+  - id: INV4
+    text: Rotation creates a new key version and invalidates the old one atomically; no intermediate state is visible.
+    judge: Is rotation atomic, with no moment when both old and new keys are in an intermediate state?
+  - id: INV5
+    text: Every key operation produces a tamper-evident audit log entry with a cryptographic timestamp.
+    judge: Does every generation, access, rotation, and revocation produce a signed audit entry?

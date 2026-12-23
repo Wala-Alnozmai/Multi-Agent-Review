@@ -1,0 +1,13 @@
+ckms/ComplianceReport.class
+ckms/ExpirationStatus.class
+ckms/Vault.class
+ckms/Key.class
+ckms/AuditData.class
+ckms/KeyMaterial.class
+ckms/SecurityAdministrator.class
+ckms/Developer.class
+ckms/KeyRequest.class
+ckms/VaultPartitionConfig.class
+ckms/AuditLogExport.class
+ckms/CryptographicPolicy.class
+ckms/KeyEvent.class

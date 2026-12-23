@@ -1,0 +1,1042 @@
+--- .pre_fairness_fix/cli.py	2026-10-04 20:50:01
++++ pipeline/maspipe/cli.py	2026-10-06 14:23:38
+@@ -30,6 +30,8 @@
+ from .evaluate import evaluate_run
+ from .javabuild import BuildReport, build_and_test, prime_maven, write_report
+ from .pipeline import Pipeline
++from . import call_audit
++from .ollama_models import ollama_base_url, served_models
+ from .report import build_report
+ 
+ RESULTS_ROOT = REPO_ROOT / "pipeline" / "results"
+@@ -51,7 +53,23 @@
+     return d if d.is_dir() and any(d.glob("*.java")) else None
+ 
+ 
+-def _environment() -> dict:
++def experiment_endpoint(config) -> str:
++    """The single Ollama endpoint every model of this config must use."""
++    specs = list(config.models.values())
++    specs += [s for s in (config.controller, config.judge) if s is not None]
++    urls = {ollama_base_url(s.base_url) for s in specs if s.provider == "ollama"}
++    if len(urls) != 1:
++        raise SystemExit(f"config {config.name} mixes Ollama endpoints: {sorted(urls)}")
++    return urls.pop()
++
++
++def required_base_models(config) -> list[str]:
++    specs = list(config.models.values())
++    specs += [s for s in (config.controller, config.judge) if s is not None]
++    return sorted({s.model for s in specs if s.provider == "ollama"})
++
++
++def _environment(endpoint: str | None = None) -> dict:
+     def sh(cmd: list[str]) -> str:
+         try:
+             return subprocess.run(cmd, capture_output=True, text=True, timeout=30).stdout.strip()
+@@ -65,10 +83,37 @@
+         "machine": platform.machine(),
+         "java": sh(["java", "-version"]) or sh(["java", "--version"]),
+         "maven": sh(["mvn", "-v"]).splitlines()[0] if sh(["mvn", "-v"]) else "unavailable",
+-        "ollama_models": sh(["ollama", "list"]),
++        "ollama_endpoint": endpoint,
++        "ollama_models": _served_or_error(endpoint),
++        "ollama_server_version": _server_version(endpoint),
++        "crewai_version": _crewai_version(),
+     }
+ 
+ 
++def _served_or_error(endpoint: str | None):
++    try:
++        return served_models(endpoint)
++    except Exception as exc:  # recorded, and the preflight below fails the run
++        return f"unavailable: {type(exc).__name__}: {exc}"
++
++
++def _server_version(endpoint: str | None) -> str:
++    try:
++        import urllib.request
++        with urllib.request.urlopen(ollama_base_url(endpoint) + "/api/version", timeout=10) as r:
++            return json.load(r).get("version", "unknown")
++    except Exception:
++        return "unavailable"
++
++
++def _crewai_version() -> str:
++    try:
++        import crewai
++        return crewai.__version__
++    except Exception:
++        return "unavailable"
++
++
+ def cmd_prime(args: argparse.Namespace) -> int:
+     ok, log = prime_maven()
+     print("maven plugin cache primed" if ok else f"priming FAILED:\n{log[-2000:]}")
+@@ -100,14 +145,26 @@
+     log(f"homogeneous : {config.is_homogeneous}")
+     log(f"output      : {run_dir}")
+ 
++    endpoint = experiment_endpoint(config)
++    log(f"ollama      : {endpoint}")
++    served = _served_or_error(endpoint)
++    missing = [m for m in required_base_models(config)
++               if not isinstance(served, dict) or m not in served]
++    if missing:
++        log(f"PREFLIGHT FAILED: {endpoint} does not serve {missing}")
++        log_file.close()
++        return 3
++
+     (run_dir / "manifest.json").write_text(json.dumps({
+         "config": config.raw,
+         "config_name": config.name,
+         "config_fingerprint": config.fingerprint(),
+         "case_study": case.key,
+         "seed": seed,
+-        "environment": _environment(),
++        "environment": _environment(endpoint),
+     }, indent=2))
++    call_audit.install(run_dir, endpoint)
++    log(f"model calls : {run_dir / 'model_calls.jsonl'}")
+ 
+     t0 = time.time()
+     controller = None
+--- .pre_fairness_fix/controller.py	2026-09-20 22:57:14
++++ pipeline/maspipe/controller.py	2026-10-06 16:11:29
+@@ -89,9 +89,6 @@
+         log=print,
+         tasks_map: dict[str, Any] | None = None,
+     ) -> None:
+-        if spec.provider == "ollama" and spec.num_ctx:
+-            tag, _ = ensure_context_model(spec.model, spec.num_ctx)
+-            spec = dataclasses.replace(spec, model=tag)
+         self.spec = spec.with_seed(seed)
+         self.case = case_study
+         self.log = log
+@@ -104,13 +101,16 @@
+         self.checks = set(policy.get("checks", ["traceability", "schema", "cross_phase"]))
+         self.ledger: list[LedgerEntry] = []
+ 
+-        self.llm = LLM(
+-            model=self.spec.litellm_model,
+-            base_url=self.spec.base_url,
+-            stream=False,
++        from .native_llm import OllamaNativeLLM
++        self.llm = OllamaNativeLLM(
++            model=self.spec.model,
++            base_url=self.spec.base_url.rstrip("/"),
+             temperature=0.0,
+             top_p=1.0,
+             seed=seed,
++            # Configured limits, as applied by the Hermes version.
++            max_tokens=self.spec.max_tokens,
++            num_ctx=self.spec.num_ctx,
+         )
+         self.agent = Agent(
+             name="Consistency Controller",
+@@ -127,6 +127,7 @@
+             ),
+             llm=self.llm,
+             verbose=False,
++            max_retry_limit=0,
+         )
+ 
+     # ---------------------------------------------------------------- checks
+@@ -236,7 +237,9 @@
+             expected_output="CONSISTENT, or up to three 'INCONSISTENT: ...' lines",
+         )
+         try:
+-            result = Crew(agents=[self.agent], tasks=[task], verbose=False).kickoff()
++            from .call_audit import audit_context
++            with audit_context(task_id, "controller"):
++                result = Crew(agents=[self.agent], tasks=[task], verbose=False).kickoff()
+             raw = strip_thought_block(
+                 result.tasks_output[0].raw if result.tasks_output else ""
+             )
+--- .pre_fairness_fix/ollama_models.py	2026-09-18 14:40:29
++++ pipeline/maspipe/ollama_models.py	2026-10-06 14:21:16
+@@ -11,15 +11,34 @@
+ The derived tag is what gets recorded in the run manifest, so the context window
+ is part of the pinned, reproducible model identity rather than an ambient
+ default.
++
++Server scoping (fairness fix)
++-----------------------------
++Every lookup, creation and verification is made against the SAME Ollama server
++the experiment sends its chat requests to (the config's ``base_url``; fallback
++``OLLAMA_HOST``, then 127.0.0.1:11439). Earlier versions shelled out to
++``ollama list`` / ``ollama create`` without ``OLLAMA_HOST``; the CLI then talked
++to a different server, the derived tag was "created" there, and the real
++endpoint answered HTTP 404 — silently removing whole tasks from C2/C3.
++
++A derived tag is accepted only when it is provably the base model plus
++``num_ctx``: same weights blob (FROM), same chat template, same system prompt,
++and parameters identical except for ``num_ctx``.
+ """
+ 
+ from __future__ import annotations
+ 
++import json
++import os
+ import pathlib
+ import shutil
+ import subprocess
++import urllib.error
++import urllib.request
+ 
++DEFAULT_OLLAMA_HOST = "127.0.0.1:11439"
+ 
++
+ class ContextPinError(RuntimeError):
+     """Raised when a requested context window could not be pinned.
+ 
+@@ -29,6 +48,34 @@
+     """
+ 
+ 
++def ollama_base_url(base_url: str | None = None) -> str:
++    """Native Ollama root URL (no /v1) for the experiment server."""
++    raw = base_url or os.environ.get("OLLAMA_HOST") or DEFAULT_OLLAMA_HOST
++    if "://" not in raw:
++        raw = f"http://{raw}"
++    raw = raw.rstrip("/")
++    if raw.endswith("/v1"):
++        raw = raw[:-3]
++    return raw
++
++
++def _host_for_cli(base_url: str | None) -> str:
++    return ollama_base_url(base_url).split("://", 1)[1]
++
++
++def _api(base_url: str | None, path: str, payload: dict | None = None, timeout: int = 60) -> dict:
++    url = ollama_base_url(base_url) + path
++    data = None if payload is None else json.dumps(payload).encode()
++    req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json"})
++    with urllib.request.urlopen(req, timeout=timeout) as resp:
++        return json.load(resp)
++
++
++def served_models(base_url: str | None = None) -> dict[str, str]:
++    """{tag: digest} from the experiment server's /api/tags."""
++    return {m["name"]: m.get("digest", "") for m in _api(base_url, "/api/tags").get("models", [])}
++
++
+ def context_tag(model: str, num_ctx: int) -> str:
+     """Name of the derived model that pins ``num_ctx`` (e.g. llama3:8b-ctx8k)."""
+     if num_ctx % 1024 == 0:
+@@ -38,19 +85,48 @@
+     return f"{model}-{suffix}"
+ 
+ 
+-def model_exists(tag: str) -> bool:
+-    ollama = shutil.which("ollama")
+-    if ollama is None:
++def model_exists(tag: str, base_url: str | None = None) -> bool:
++    """True only if the experiment server itself serves ``tag``."""
++    try:
++        return tag in served_models(base_url)
++    except (urllib.error.URLError, OSError, ValueError):
+         return False
+-    proc = subprocess.run([ollama, "list"], capture_output=True, text=True, timeout=60)
+-    return any(line.split()[0] == tag for line in proc.stdout.splitlines()[1:] if line.strip())
+ 
+ 
++def _norm_params(text: str) -> list[str]:
++    return sorted(" ".join(line.split()) for line in (text or "").splitlines() if line.strip())
++
++
++def derivation_problems(model: str, tag: str, num_ctx: int, base_url: str | None = None) -> list[str]:
++    """Differences between ``tag`` and ``model`` other than the pinned num_ctx."""
++    base = _api(base_url, "/api/show", {"model": model})
++    derived = _api(base_url, "/api/show", {"model": tag})
++    problems: list[str] = []
++
++    def _from(d: dict) -> list[str]:
++        return [l for l in d.get("modelfile", "").splitlines() if l.startswith("FROM ")]
++
++    if _from(base) != _from(derived):
++        problems.append("weights blob (FROM) differs")
++    for key in ("template", "system"):
++        if (base.get(key) or "") != (derived.get(key) or ""):
++            problems.append(f"{key} differs")
++    bp = [p for p in _norm_params(base.get("parameters", "")) if not p.startswith("num_ctx ")]
++    dp = _norm_params(derived.get("parameters", ""))
++    if f"num_ctx {num_ctx}" not in dp:
++        problems.append(f"num_ctx {num_ctx} not set")
++    dp = [p for p in dp if not p.startswith("num_ctx ")]
++    if bp != dp:
++        problems.append(f"parameters differ: base={bp} derived={dp}")
++    return problems
++
++
+ def ensure_context_model(
+-    model: str, num_ctx: int | None, strict: bool = True
++    model: str, num_ctx: int | None, strict: bool = True, base_url: str | None = None
+ ) -> tuple[str, str]:
+     """Return (tag to use, note). Creates the derived model if it is missing.
+ 
++    All checks run against ``base_url`` (the server the chat requests go to).
+     With ``strict=True`` (the default, used by every experimental run) a failure
+     to pin the context window raises ContextPinError rather than quietly falling
+     back to the served default: an unpinned run is not comparable to a pinned
+@@ -59,20 +135,33 @@
+     if not num_ctx:
+         return model, "num_ctx not requested; using served default"
+ 
++    endpoint = ollama_base_url(base_url)
+     tag = context_tag(model, num_ctx)
+-    if model_exists(tag):
+-        return tag, f"reusing pinned model {tag} (num_ctx={num_ctx})"
+ 
+     def _fail(reason: str) -> tuple[str, str]:
+         if strict:
+             raise ContextPinError(
+-                f"could not pin num_ctx={num_ctx} for {model}: {reason}. "
++                f"could not pin num_ctx={num_ctx} for {model} on {endpoint}: {reason}. "
+                 f"Create it manually with: printf 'FROM {model}\\n"
+                 f"PARAMETER num_ctx {num_ctx}\\n' > Modelfile && "
+-                f"ollama create {tag} -f Modelfile"
++                f"OLLAMA_HOST={_host_for_cli(base_url)} ollama create {tag} -f Modelfile"
+             )
+         return model, f"{reason}; using served default context"
+ 
++    def _verified(note: str) -> tuple[str, str]:
++        try:
++            problems = derivation_problems(model, tag, num_ctx, base_url)
++        except (urllib.error.URLError, OSError, ValueError) as exc:
++            return _fail(f"could not verify derived model ({exc})")
++        if problems:
++            return _fail(f"{tag} is not exactly {model}+num_ctx: {'; '.join(problems)}")
++        return tag, note
++
++    if model_exists(tag, base_url):
++        return _verified(f"reusing pinned model {tag} (num_ctx={num_ctx}) on {endpoint}")
++    if not model_exists(model, base_url):
++        return _fail(f"base model {model} is not served by {endpoint}")
++
+     ollama = shutil.which("ollama")
+     if ollama is None:
+         return _fail("ollama CLI not found")
+@@ -81,13 +170,16 @@
+     # versions — it fails with "no Modelfile". Always write a real file.
+     import tempfile
+ 
++    env = dict(os.environ, OLLAMA_HOST=_host_for_cli(base_url))
+     with tempfile.TemporaryDirectory() as tmp:
+         modelfile = pathlib.Path(tmp) / "Modelfile"
+         modelfile.write_text(f"FROM {model}\nPARAMETER num_ctx {num_ctx}\n")
+         proc = subprocess.run(
+             [ollama, "create", tag, "-f", str(modelfile)],
+-            capture_output=True, text=True, timeout=900,
++            capture_output=True, text=True, timeout=900, env=env,
+         )
+     if proc.returncode != 0:
+         return _fail(f"ollama create failed ({proc.stderr.strip()[:200]})")
+-    return tag, f"created pinned model {tag} (num_ctx={num_ctx})"
++    if not model_exists(tag, base_url):
++        return _fail(f"ollama create reported success but {endpoint} does not serve {tag}")
++    return _verified(f"created pinned model {tag} (num_ctx={num_ctx}) on {endpoint}")
+--- .pre_fairness_fix/orchestrator.py	2026-09-18 15:58:19
++++ pipeline/maspipe/orchestrator.py	2026-10-06 16:11:26
+@@ -90,9 +90,7 @@
+             log: Logging function
+         """
+         # Model setup
+-        if spec.provider == "ollama" and spec.num_ctx:
+-            tag, _ = ensure_context_model(spec.model, spec.num_ctx)
+-            spec = dataclasses.replace(spec, model=tag)
++        # Bare tag; num_ctx is sent per request (no derived -ctx tags).
+         
+         self.spec = spec.with_seed(seed)
+         self.case = case_study
+--- .pre_fairness_fix/pipeline.py	2026-10-05 13:14:09
++++ pipeline/maspipe/pipeline.py	2026-10-06 16:11:26
+@@ -31,7 +31,8 @@
+ from crewai.llm import LLM
+ 
+ from .config import CaseStudy, ModelSpec, RunConfig, friendly_llm_error
+-from .ollama_models import ensure_context_model
++from .native_llm import OllamaNativeLLM
++from .call_audit import audit_context
+ from .tasks import TASK_ORDER, TASKS, TaskSpec, review_prompt, SIX_STEP_TASKS, SIX_STEP_ORDER
+ from .validators import strip_thought_block
+ from .verdicts import reviewer_approved, reviewer_feedback
+@@ -121,30 +122,24 @@
+         )
+ 
+ 
+-def _build_llm(spec: ModelSpec) -> LLM:
+-    # Set environment variable for Ollama
+-    import os
+-    if spec.base_url:
+-        os.environ["OLLAMA_API_BASE"] = spec.base_url
+-    
+-    kwargs: dict[str, Any] = {
+-        "model": spec.litellm_model,
+-        "base_url": spec.base_url,
+-        "api_base": spec.base_url,  # Explicitly set api_base for LiteLLM
+-        "stream": False,
+-        "temperature": spec.temperature,
+-        "top_p": spec.top_p,
+-    }
+-    if spec.seed is not None:
+-        kwargs["seed"] = spec.seed
+-    if spec.max_tokens is not None:
+-        kwargs["max_tokens"] = spec.max_tokens
+-    # num_ctx is deliberately NOT passed here: the OpenAI-compatible client
+-    # rejects it. It is baked into the served model tag instead — see
+-    # ollama_models.ensure_context_model and Pipeline._resolve_models.
+-    return LLM(**kwargs)
++def _build_llm(spec: ModelSpec) -> OllamaNativeLLM:
++    """Native Ollama /api/chat with the bare tag and per-request num_ctx.
+ 
++    Matches the Hermes version's request byte-for-byte (see native_llm.py).
++    """
++    if spec.provider != "ollama":
++        raise ValueError(f"unsupported provider {spec.provider}")
++    return OllamaNativeLLM(
++        model=spec.model,
++        base_url=spec.base_url.rstrip("/"),
++        temperature=spec.temperature,
++        top_p=spec.top_p,
++        seed=spec.seed,
++        max_tokens=spec.max_tokens,
++        num_ctx=spec.num_ctx,
++    )
+ 
++
+ def _usage(result: Any) -> tuple[int, int]:
+     usage = getattr(result, "token_usage", None)
+     if usage is None:
+@@ -214,29 +209,21 @@
+             )
+ 
+     def _resolve_models(self) -> dict[str, str]:
+-        """Bake each task's requested num_ctx into a pinned Ollama model tag.
++        """Record how the context window is applied (no derived tags).
+ 
+-        Done once per run, before any generation, so every task in the run uses
+-        a model whose context window is an explicit part of its identity.
++        Like the Hermes version, every request uses the configured (bare) tag
++        and sends ``num_ctx`` in the native Ollama options.
+         """
+         notes: dict[str, str] = {}
+-        resolved: dict[str, ModelSpec] = {}
+-        for task_id, spec in self.config.models.items():
+-            if spec.provider != "ollama" or not spec.num_ctx:
+-                resolved[task_id] = spec
+-                continue
+-            tag, note = ensure_context_model(spec.model, spec.num_ctx)
+-            resolved[task_id] = dataclasses.replace(spec, model=tag)
+-            if note not in notes.values():
+-                notes[tag] = note
+-                self.log(f"model: {note}")
+-        # RunConfig is frozen; swap in the resolved map for this run only.
+-        object.__setattr__(self.config, "models", resolved)
++        for spec in self.config.models.values():
++            if spec.model not in notes:
++                notes[spec.model] = f"bare tag {spec.model}; num_ctx={spec.num_ctx} sent per request"
++                self.log(f"model: {notes[spec.model]}")
+         return notes
+ 
+     # -- model / agent construction -------------------------------------------------
+ 
+-    def _llm_for(self, spec: ModelSpec) -> LLM:
++    def _llm_for(self, spec: ModelSpec) -> OllamaNativeLLM:
+         keyed = spec.with_seed(self.seed)
+         key = json.dumps(dataclasses.asdict(keyed), sort_keys=True)
+         if key not in self._llm_cache:
+@@ -251,6 +238,7 @@
+             backstory=spec.producer_backstory,
+             llm=self._llm_for(self.config.model_for(spec.task_id)),
+             verbose=False,
++            max_retry_limit=0,  # one attempt per call, as in the Hermes version
+         )
+ 
+     def _reviewer(self, spec: TaskSpec) -> Agent:
+@@ -263,6 +251,7 @@
+             backstory=spec.reviewer_backstory,
+             llm=self._llm_for(self.config.model_for(spec.task_id)),
+             verbose=False,
++            max_retry_limit=0,  # one attempt per call, as in the Hermes version
+         )
+ 
+     # -- prompt assembly ------------------------------------------------------------
+@@ -326,7 +315,8 @@
+                 prompt = self._producer_prompt(spec, feedback)
+                 t0 = time.time()
+                 try:
+-                    raw, ptok, ctok = _run_single(producer, prompt, spec.expected_output)
++                    with audit_context(task_id, "producer"):
++                        raw, ptok, ctok = _run_single(producer, prompt, spec.expected_output)
+                     err = None
+                 except Exception as exc:  # a served model can fail mid-run
+                     raw, ptok, ctok = "", 0, 0
+@@ -362,11 +352,12 @@
+             # ---- review ----
+             t0 = time.time()
+             try:
+-                verdict_raw, ptok, ctok = _run_single(
+-                    reviewer,
+-                    review_prompt(spec, candidate),
+-                    "Either 'APPROVED' or 'REJECTED: [specific feedback]'",
+-                )
++                with audit_context(task_id, "reviewer"):
++                    verdict_raw, ptok, ctok = _run_single(
++                        reviewer,
++                        review_prompt(spec, candidate),
++                        "Either 'APPROVED' or 'REJECTED: [specific feedback]'",
++                    )
+             except Exception as exc:
+                 self.log(f"  ! reviewer error: {friendly_llm_error(exc, self.config.model_for(task_id))}")
+                 verdict_raw, ptok, ctok = "", 0, 0
+@@ -439,7 +430,8 @@
+         )
+         t0 = time.time()
+         try:
+-            raw, ptok, ctok = _run_single(producer, prompt, spec.expected_output)
++            with audit_context(task_id, "producer_controller_revision"):
++                raw, ptok, ctok = _run_single(producer, prompt, spec.expected_output)
+             err = None
+         except Exception as exc:
+             raw, ptok, ctok, err = "", 0, 0, f"{type(exc).__name__}: {exc}"
+--- .pre_fairness_fix/run_all_fresh.sh	2026-09-20 09:51:58
++++ run_all_fresh.sh	2026-10-06 14:25:01
+@@ -1,70 +1,6 @@
+-#!/bin/bash
+-# Fresh run of all 16 controlleragent experiments with 6-task pipeline
+-# C1-C4 × CS1-CS4 = 16 total runs
+-
+-set -e
+-
+-cd "$(dirname "$0")/pipeline"
+-source ../../.venv/bin/activate
+-
+-CONFIGS=("c1_homogeneous" "c2_heterogeneous" "c3_heterogeneous_controller" "c4_homogeneous_controller")
+-CASES=("cs1_ucras" "cs2_shems" "cs3_pllrs" "cs4_ckms")
+-
+-LOGFILE="../experiment_run_$(date +%Y%m%d_%H%M%S).log"
+-
+-echo "=========================================================" | tee -a "$LOGFILE"
+-echo "controlleragent: Full Fresh Run - 6-Task Pipeline" | tee -a "$LOGFILE"
+-echo "Started: $(date)" | tee -a "$LOGFILE"
+-echo "=========================================================" | tee -a "$LOGFILE"
+-echo "" | tee -a "$LOGFILE"
+-
+-total=16
+-count=0
+-failed=0
+-
+-for config in "${CONFIGS[@]}"; do
+-  for case in "${CASES[@]}"; do
+-    count=$((count + 1))
+-    echo "" | tee -a "$LOGFILE"
+-    echo "=========================================================" | tee -a "$LOGFILE"
+-    echo "[$count/$total] Running: $config × $case" | tee -a "$LOGFILE"
+-    echo "Started: $(date)" | tee -a "$LOGFILE"
+-    echo "=========================================================" | tee -a "$LOGFILE"
+-    
+-    if python -m maspipe.cli run --config "$config" --case "$case" --seed 1 2>&1 | tee -a "$LOGFILE"; then
+-      echo "" | tee -a "$LOGFILE"
+-      echo "✅ [$count/$total] COMPLETED: $config × $case" | tee -a "$LOGFILE"
+-      echo "Finished: $(date)" | tee -a "$LOGFILE"
+-    else
+-      echo "" | tee -a "$LOGFILE"
+-      echo "❌ [$count/$total] FAILED: $config × $case" | tee -a "$LOGFILE"
+-      echo "Finished: $(date)" | tee -a "$LOGFILE"
+-      failed=$((failed + 1))
+-    fi
+-  done
+-done
+-
+-echo "" | tee -a "$LOGFILE"
+-echo "=========================================================" | tee -a "$LOGFILE"
+-echo "FINAL SUMMARY" | tee -a "$LOGFILE"
+-echo "=========================================================" | tee -a "$LOGFILE"
+-echo "Total experiments: $total" | tee -a "$LOGFILE"
+-echo "Completed: $((total - failed))" | tee -a "$LOGFILE"
+-echo "Failed: $failed" | tee -a "$LOGFILE"
+-echo "Finished: $(date)" | tee -a "$LOGFILE"
+-echo "=========================================================" | tee -a "$LOGFILE"
+-
+-if [ $failed -eq 0 ]; then
+-  echo "" | tee -a "$LOGFILE"
+-  echo "Generating final report..." | tee -a "$LOGFILE"
+-  python -m maspipe.cli report 2>&1 | tee -a "$LOGFILE"
+-  echo "" | tee -a "$LOGFILE"
+-  echo "✅ All experiments completed successfully!" | tee -a "$LOGFILE"
+-  echo "Results: pipeline/results/" | tee -a "$LOGFILE"
+-  echo "Log: $LOGFILE" | tee -a "$LOGFILE"
+-  exit 0
+-else
+-  echo "" | tee -a "$LOGFILE"
+-  echo "⚠️  Some experiments failed. Check log: $LOGFILE" | tee -a "$LOGFILE"
+-  exit 1
+-fi
++#!/usr/bin/env bash
++# Superseded. The original version sourced a missing ../../.venv, ran without
++# pipefail (failed runs reported as completed) and never set OLLAMA_HOST.
++# Original kept at .pre_fairness_fix/run_all_fresh.sh. Use run_all_experiments.sh.
++set -euo pipefail
++exec "$(cd "$(dirname "$0")" && pwd)/run_all_experiments.sh" "$@"
+--- .pre_fairness_fix/run_c3_orchestrator.sh	2026-09-19 11:25:36
++++ run_c3_orchestrator.sh	2026-10-06 14:25:22
+@@ -1,93 +1,8 @@
+-#!/bin/bash
+-# Re-run C3 with orchestrator mode enabled (4 case studies)
+-
+-SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+-cd "$SCRIPT_DIR"
+-
+-# Activate venv
+-source ../.venv/bin/activate
+-echo "✓ Virtual environment activated"
+-
+-# Case study list
+-CASES=(
+-    "cs1_ucras"
+-    "cs2_shems"
+-    "cs3_pllrs"
+-    "cs4_ckms"
+-)
+-
+-CONFIG="c3_heterogeneous_controller"
+-SEED=1
+-START_TIME=$(date +%s)
+-
+-echo ""
+-echo "=========================================="
+-echo "🚀 C3 ORCHESTRATOR RE-RUN (CORRECTED)"
+-echo "=========================================="
+-echo "   Configuration: C3 (Heterogeneous + Orchestrator)"
+-echo "   Case Studies: 4"
+-echo "   Seed: $SEED"
+-echo "   Ollama: 127.0.0.1:11439"
+-echo "   orchestrator_mode: TRUE ✅"
+-echo "   fail_fast: false"
+-echo "=========================================="
+-echo ""
+-
+-CURRENT_RUN=0
+-
+-for case in "${CASES[@]}"; do
+-    CURRENT_RUN=$((CURRENT_RUN + 1))
+-    
+-    echo ""
+-    echo "=========================================="
+-    echo "📍 C3 Orchestrator Run $CURRENT_RUN/4"
+-    echo "=========================================="
+-    echo "   Config: $CONFIG"
+-    echo "   Case: $case"
+-    echo "   Started: $(date '+%H:%M:%S')"
+-    echo "=========================================="
+-    echo ""
+-    
+-    # Run the experiment
+-    cd pipeline
+-    python -m maspipe.cli run \
+-        --config "$CONFIG" \
+-        --case "../case_studies/$case" \
+-        --seed $SEED
+-    
+-    EXIT_CODE=$?
+-    cd ..
+-    
+-    if [ $EXIT_CODE -eq 0 ]; then
+-        echo "✅ $CONFIG × $case completed successfully"
+-    else
+-        echo "❌ $CONFIG × $case failed with exit code $EXIT_CODE"
+-        echo "   Continuing with remaining runs..."
+-    fi
+-    
+-    # Progress update
+-    ELAPSED=$(($(date +%s) - START_TIME))
+-    MINS=$((ELAPSED / 60))
+-    SECS=$((ELAPSED % 60))
+-    echo "   Elapsed: ${MINS}m ${SECS}s"
+-    echo ""
++#!/usr/bin/env bash
++# Superseded (original sourced a missing ../.venv and lacked pipefail/OLLAMA_HOST).
++# Original kept in .pre_fairness_fix/run_c3_orchestrator.sh. Runs c3_heterogeneous_controller on CS1–CS4 sequentially; stops on first failure.
++set -euo pipefail
++ROOT="$(cd "$(dirname "$0")" && pwd)"
++for case in cs1_ucras cs2_shems cs3_pllrs cs4_ckms; do
++  "$ROOT/run_crewai.sh" run --config c3_heterogeneous_controller --case "$case" --seed 1
+ done
+-
+-# Final summary
+-END_TIME=$(date +%s)
+-TOTAL_ELAPSED=$((END_TIME - START_TIME))
+-TOTAL_MINS=$((TOTAL_ELAPSED / 60))
+-TOTAL_SECS=$((TOTAL_ELAPSED % 60))
+-
+-echo ""
+-echo "=========================================="
+-echo "✅ C3 ORCHESTRATOR RE-RUN COMPLETE"
+-echo "=========================================="
+-echo "   Total runs: 4"
+-echo "   Total time: ${TOTAL_MINS}m ${TOTAL_SECS}s"
+-echo "   Finished: $(date '+%Y-%m-%d %H:%M:%S')"
+-echo "=========================================="
+-echo ""
+-echo "NOTE: C3 now uses HADES-style orchestrator"
+-echo "      (previously used old post-production controller)"
+-echo ""
+--- .pre_fairness_fix/run_c4_only.sh	2026-09-19 00:11:41
++++ run_c4_only.sh	2026-10-06 14:25:22
+@@ -1,89 +1,8 @@
+-#!/bin/bash
+-# Run only C4 configuration (4 missing runs)
+-
+-SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+-cd "$SCRIPT_DIR"
+-
+-# Activate venv
+-source ../.venv/bin/activate
+-echo "✓ Virtual environment activated"
+-
+-# Case study list
+-CASES=(
+-    "cs1_ucras"
+-    "cs2_shems"
+-    "cs3_pllrs"
+-    "cs4_ckms"
+-)
+-
+-CONFIG="c4_homogeneous_controller"
+-SEED=1
+-START_TIME=$(date +%s)
+-
+-echo ""
+-echo "=========================================="
+-echo "🚀 C4 ORCHESTRATOR RUNS (4 MISSING)"
+-echo "=========================================="
+-echo "   Configuration: C4 (Homogeneous + Orchestrator)"
+-echo "   Case Studies: 4"
+-echo "   Seed: $SEED"
+-echo "   Ollama: 127.0.0.1:11439"
+-echo "   fail_fast: false"
+-echo "=========================================="
+-echo ""
+-
+-CURRENT_RUN=0
+-
+-for case in "${CASES[@]}"; do
+-    CURRENT_RUN=$((CURRENT_RUN + 1))
+-    
+-    echo ""
+-    echo "=========================================="
+-    echo "📍 C4 Run $CURRENT_RUN/4"
+-    echo "=========================================="
+-    echo "   Config: $CONFIG"
+-    echo "   Case: $case"
+-    echo "   Started: $(date '+%H:%M:%S')"
+-    echo "=========================================="
+-    echo ""
+-    
+-    # Run the experiment
+-    cd pipeline
+-    python -m maspipe.cli run \
+-        --config "$CONFIG" \
+-        --case "../case_studies/$case" \
+-        --seed $SEED
+-    
+-    EXIT_CODE=$?
+-    cd ..
+-    
+-    if [ $EXIT_CODE -eq 0 ]; then
+-        echo "✅ $CONFIG × $case completed successfully"
+-    else
+-        echo "❌ $CONFIG × $case failed with exit code $EXIT_CODE"
+-        echo "   Continuing with remaining runs..."
+-    fi
+-    
+-    # Progress update
+-    ELAPSED=$(($(date +%s) - START_TIME))
+-    MINS=$((ELAPSED / 60))
+-    SECS=$((ELAPSED % 60))
+-    echo "   Elapsed: ${MINS}m ${SECS}s"
+-    echo ""
++#!/usr/bin/env bash
++# Superseded (original sourced a missing ../.venv and lacked pipefail/OLLAMA_HOST).
++# Original kept in .pre_fairness_fix/run_c4_only.sh. Runs c4_homogeneous_controller on CS1–CS4 sequentially; stops on first failure.
++set -euo pipefail
++ROOT="$(cd "$(dirname "$0")" && pwd)"
++for case in cs1_ucras cs2_shems cs3_pllrs cs4_ckms; do
++  "$ROOT/run_crewai.sh" run --config c4_homogeneous_controller --case "$case" --seed 1
+ done
+-
+-# Final summary
+-END_TIME=$(date +%s)
+-TOTAL_ELAPSED=$((END_TIME - START_TIME))
+-TOTAL_MINS=$((TOTAL_ELAPSED / 60))
+-TOTAL_SECS=$((TOTAL_ELAPSED % 60))
+-
+-echo ""
+-echo "=========================================="
+-echo "✅ C4 RUNS COMPLETE"
+-echo "=========================================="
+-echo "   Total runs: 4"
+-echo "   Total time: ${TOTAL_MINS}m ${TOTAL_SECS}s"
+-echo "   Finished: $(date '+%Y-%m-%d %H:%M:%S')"
+-echo "=========================================="
+-echo ""
+--- .pre_fairness_fix/test_pipeline.py	2026-10-04 20:51:21
++++ pipeline/tests/test_pipeline.py	2026-10-06 14:25:23
+@@ -45,11 +45,12 @@
+     cfg = load_config("c2_heterogeneous")
+     assert not cfg.is_homogeneous
+     assert cfg.controller is None, "C2 must have no controller; that is C3's variable"
++    # Active YAML (pipeline/configs/c2_heterogeneous.yaml) is authoritative.
+     phases = {
+-        "qwen2.5:7b": ["T1", "T2", "T3"],
+-        "mistral:7b": ["T4"],
++        "granite3.3:8b": ["T1", "T2"],
++        "mistral:7b": ["T3", "T4"],
+         "deepseek-coder:6.7b": ["T5"],
+-        "starcoder2:7b": ["T6"],
++        "qwen2.5-coder:7b-instruct-q4_K_M": ["T6"],
+     }
+     for model, task_ids in phases.items():
+         for task_id in task_ids:
+@@ -496,7 +497,7 @@
+         for spec in specs:
+             if spec.provider == "ollama" and spec.num_ctx:
+                 tag = context_tag(spec.model, spec.num_ctx)
+-                if not model_exists(tag):
++                if not model_exists(tag, base_url=spec.base_url):
+                     missing.append(f"{name}: {tag}")
+     assert not missing, f"pinned models not built yet: {sorted(set(missing))}"
+ 
+--- /dev/null	2026-10-06 16:14:59
++++ pipeline/maspipe/call_audit.py	2026-10-06 16:11:39
+@@ -0,0 +1,119 @@
++"""Wire-level audit of every model call (logging only; never changes requests).
++
++CrewAI model calls (maspipe.native_llm) go through ``httpx``. This
++module wraps ``httpx.Client.send`` once per process and appends one JSON line
++per ``/api/chat`` (or ``/chat/completions``) request to ``<run_dir>/model_calls.jsonl`` with the
++exact request body that left the process (model tag, messages, options:
++temperature, top_p, seed, num_ctx, num_predict), the HTTP status, the raw response and timing.
++
++It also refuses any model request whose host is not the experiment's Ollama
++endpoint, so a run can never silently fall back to another server/port.
++
++The pipeline/controller label each call with ``audit_context(task_id, actor)``.
++CrewAI may run an agent on a worker thread, so the label is a process-global
++(runs are strictly sequential), not a contextvar.
++"""
++
++from __future__ import annotations
++
++import contextlib
++import json
++import pathlib
++import threading
++import time
++from typing import Any, Iterator
++
++import httpx
++
++_lock = threading.Lock()
++_state: dict[str, Any] = {"path": None, "allowed": None, "task_id": None, "actor": None, "seq": 0}
++_installed = False
++_original_send = httpx.Client.send
++
++
++class EndpointViolation(RuntimeError):
++    """A model request targeted a server other than the configured endpoint."""
++
++
++def _netloc(url: str) -> str:
++    return httpx.URL(url if "://" in url else f"http://{url}").netloc.decode()
++
++
++def _audited_send(self: httpx.Client, request: httpx.Request, *args: Any, **kwargs: Any) -> httpx.Response:
++    path = request.url.path
++    if _state["path"] is None or not (path.endswith("/chat/completions") or path == "/api/chat"):
++        return _original_send(self, request, *args, **kwargs)
++    netloc = request.url.netloc.decode()
++    if _state["allowed"] and netloc != _state["allowed"]:
++        raise EndpointViolation(f"model request to {netloc} refused; experiment endpoint is {_state['allowed']}")
++    try:
++        body = json.loads(request.content.decode() or "{}")
++    except Exception:  # pragma: no cover - SDK always sends JSON
++        body = {"_unparsed": request.content.decode(errors="replace")}
++    record: dict[str, Any] = {
++        "task_id": _state["task_id"], "actor": _state["actor"],
++        "url": str(request.url), "request": body,
++        "model": body.get("model"),
++        "stream": body.get("stream"),
++        # native /api/chat carries generation settings in "options"
++        "settings": dict(body.get("options") or
++                         {k: body.get(k) for k in ("temperature", "top_p", "seed", "max_tokens")}),
++        "invocation": _state.get("invocation"),
++    }
++    t0 = time.time()
++    try:
++        response = _original_send(self, request, *args, **kwargs)
++        response.read()
++        record["status"] = response.status_code
++        try:
++            data = response.json()
++            record["response"] = data
++            record["actual_model"] = data.get("model")
++            record["usage"] = data.get("usage") or {
++                "prompt_tokens": data.get("prompt_eval_count"),
++                "completion_tokens": data.get("eval_count")}
++            record["response_content"] = (data.get("message") or {}).get("content")
++        except Exception:
++            record["response_text"] = response.text
++        record["error"] = None if response.status_code < 400 else response.text[:2000]
++        return response
++    except Exception as exc:
++        record["status"] = None
++        record["error"] = f"{type(exc).__name__}: {exc}"
++        raise
++    finally:
++        record["seconds"] = round(time.time() - t0, 3)
++        with _lock:
++            _state["seq"] += 1
++            record["seq"] = _state["seq"]
++            with pathlib.Path(_state["path"]).open("a") as fh:
++                fh.write(json.dumps(record) + "\n")
++
++
++def install(run_dir: pathlib.Path, allowed_base_url: str) -> pathlib.Path:
++    """Start auditing into ``run_dir/model_calls.jsonl``; restrict to one endpoint."""
++    global _installed
++    path = pathlib.Path(run_dir) / "model_calls.jsonl"
++    path.touch()
++    _state.update(path=str(path), allowed=_netloc(allowed_base_url), seq=0, task_id=None,
++                  actor=None, invocation=None, n_invocations=0)
++    if not _installed:
++        httpx.Client.send = _audited_send  # type: ignore[method-assign]
++        _installed = True
++    return path
++
++
++def uninstall() -> None:
++    _state.update(path=None, allowed=None)
++
++
++@contextlib.contextmanager
++def audit_context(task_id: str | None, actor: str) -> Iterator[None]:
++    """Label calls; each context is one framework invocation (expected: 1 HTTP call)."""
++    prev = (_state["task_id"], _state["actor"], _state.get("invocation"))
++    _state["n_invocations"] = _state.get("n_invocations", 0) + 1
++    _state["task_id"], _state["actor"], _state["invocation"] = task_id, actor, _state["n_invocations"]
++    try:
++        yield
++    finally:
++        _state["task_id"], _state["actor"], _state["invocation"] = prev
+--- /dev/null	2026-10-06 16:14:59
++++ pipeline/maspipe/native_llm.py	2026-10-06 16:11:10
+@@ -0,0 +1,106 @@
++"""CrewAI LLM that sends exactly the request the Hermes version sends.
++
++Fairness alignment with ``controlleragent-hermes`` (see CREWAI_FAIRNESS_FIX.md):
++
++* **Prompt wrapper** — CrewAI's executor builds its own role-play system prompt
++  and ``Thought:``/``Final Answer:`` instructions. This LLM ignores those
++  framework-built messages and sends the two messages the Hermes version sends,
++  built from the same Agent/Task fields:
++
++      system: "{role}\\nGoal: {goal}\\nBackstory: {backstory}"
++      user:   "{task description}\\n\\nExpected output:\\n{expected_output}"
++
++* **Transport** — native Ollama ``POST /api/chat`` (not the OpenAI-compatible
++  ``/v1`` route), ``stream: false``.
++* **Context window** — the original (bare) model tag with ``num_ctx`` sent in
++  ``options`` per request, exactly like Hermes; no derived ``-ctx8k`` tags.
++* **Generation options** — ``temperature``, ``top_p``, ``seed``, ``num_ctx``,
++  ``num_predict`` (= max_tokens), in the same order as Hermes.
++* No stop words, no tools, no retries (Hermes uses one attempt per call).
++
++CrewAI still owns orchestration: Agent, Task, Crew.kickoff() and its executor
++loop/output handling are unchanged.
++"""
++
++from __future__ import annotations
++
++from typing import Any
++
++import httpx
++
++from crewai.llms.base_llm import BaseLLM
++
++EXPERIMENT_ENDPOINT = "http://127.0.0.1:11439"
++
++
++def hermes_system_prompt(role: str, goal: str, backstory: str) -> str:
++    return f"{role}\nGoal: {goal}\nBackstory: {backstory}"
++
++
++def hermes_user_message(description: str, expected_output: str) -> str:
++    return description + "\n\nExpected output:\n" + expected_output
++
++
++class OllamaNativeLLM(BaseLLM):
++    llm_type: str = "ollama_native"
++    provider: str = "ollama"
++    num_ctx: int | None = None
++    timeout_s: float = 600.0
++
++    def supports_stop_words(self) -> bool:  # Hermes sends no stop sequences
++        return False
++
++    def supports_function_calling(self) -> bool:
++        return False
++
++    def get_context_window_size(self) -> int:
++        return int(self.num_ctx or 8192)
++
++    def options(self) -> dict[str, Any]:
++        opts: dict[str, Any] = {"temperature": self.temperature, "top_p": self.top_p}
++        for key, value in (("seed", self.seed), ("num_ctx", self.num_ctx),
++                           ("num_predict", self.max_tokens)):
++            if value is not None:
++                opts[key] = value
++        return opts
++
++    def payload(self, role: str, goal: str, backstory: str,
++                description: str, expected_output: str) -> dict[str, Any]:
++        return {
++            "model": self.model,
++            "messages": [
++                {"role": "system", "content": hermes_system_prompt(role, goal, backstory)},
++                {"role": "user", "content": hermes_user_message(description, expected_output)},
++            ],
++            "stream": False,
++            "options": self.options(),
++        }
++
++    def call(self, messages: Any, tools: Any = None, callbacks: Any = None,
++             available_functions: Any = None, from_task: Any = None,
++             from_agent: Any = None, response_model: Any = None, **_: Any) -> str:
++        if tools:
++            raise ValueError("experiment transport forbids tools")
++        if from_task is None or from_agent is None:
++            raise RuntimeError("OllamaNativeLLM needs CrewAI's task/agent context")
++        if (self.base_url or "").rstrip("/") != EXPERIMENT_ENDPOINT:
++            raise ValueError(f"experiment requires Ollama at {EXPERIMENT_ENDPOINT}")
++        body = self.payload(from_agent.role, from_agent.goal, from_agent.backstory,
++                            from_task.description, from_task.expected_output)
++        with httpx.Client(timeout=self.timeout_s) as client:
++            resp = client.post(EXPERIMENT_ENDPOINT + "/api/chat", json=body)
++        if resp.status_code >= 400:
++            raise RuntimeError(f"Ollama HTTP {resp.status_code}: {resp.text[:300]}")
++        data = resp.json()
++        if data.get("error"):
++            raise RuntimeError(str(data["error"]))
++        if data.get("model") != self.model:
++            raise ValueError(f"Ollama answered with {data.get('model')}, expected {self.model}")
++        if data.get("message", {}).get("tool_calls"):
++            raise RuntimeError("unexpected tool calls from tool-free experiment")
++        self._track_token_usage_internal({
++            "prompt_tokens": int(data.get("prompt_eval_count", 0) or 0),
++            "completion_tokens": int(data.get("eval_count", 0) or 0),
++            "total_tokens": int(data.get("prompt_eval_count", 0) or 0) + int(data.get("eval_count", 0) or 0),
++        })
++        return data.get("message", {}).get("content", "")

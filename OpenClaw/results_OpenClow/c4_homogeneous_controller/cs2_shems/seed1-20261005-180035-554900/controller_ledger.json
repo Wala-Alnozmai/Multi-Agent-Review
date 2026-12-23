@@ -1,0 +1,134 @@
+{
+  "controller_model": "ollama/llama3:8b",
+  "max_consistency_rounds": 2,
+  "checks": [
+    "cross_phase",
+    "schema",
+    "traceability"
+  ],
+  "interventions": [
+    {
+      "task_id": "T1",
+      "round_index": 1,
+      "passed": true,
+      "findings": [],
+      "deterministic_findings": [],
+      "semantic_findings": [],
+      "revised": false,
+      "seconds": 5.3882598876953125e-05
+    },
+    {
+      "task_id": "T2",
+      "round_index": 1,
+      "passed": false,
+      "findings": [
+        "15 element(s) from T1 are absent here: FR1, FR10, FR2, FR3, FR4, FR5, FR6, FR7, FR8, FR9, NFR1, NFR2 \u2026"
+      ],
+      "deterministic_findings": [
+        "15 element(s) from T1 are absent here: FR1, FR10, FR2, FR3, FR4, FR5, FR6, FR7, FR8, FR9, NFR1, NFR2 \u2026"
+      ],
+      "semantic_findings": [],
+      "revised": true,
+      "seconds": 11.464285850524902
+    },
+    {
+      "task_id": "T2",
+      "round_index": 2,
+      "passed": false,
+      "findings": [
+        "15 element(s) from T1 are absent here: FR1, FR10, FR2, FR3, FR4, FR5, FR6, FR7, FR8, FR9, NFR1, NFR2 \u2026"
+      ],
+      "deterministic_findings": [
+        "15 element(s) from T1 are absent here: FR1, FR10, FR2, FR3, FR4, FR5, FR6, FR7, FR8, FR9, NFR1, NFR2 \u2026"
+      ],
+      "semantic_findings": [],
+      "revised": false,
+      "seconds": 11.507328033447266
+    },
+    {
+      "task_id": "T3",
+      "round_index": 1,
+      "passed": false,
+      "findings": [
+        "8 element(s) from T2 are absent here: UC1, UC2, UC3, UC4, UC5, UC6, UC7, UC8"
+      ],
+      "deterministic_findings": [
+        "8 element(s) from T2 are absent here: UC1, UC2, UC3, UC4, UC5, UC6, UC7, UC8"
+      ],
+      "semantic_findings": [],
+      "revised": true,
+      "seconds": 3.6271281242370605
+    },
+    {
+      "task_id": "T3",
+      "round_index": 2,
+      "passed": false,
+      "findings": [
+        "8 element(s) from T2 are absent here: UC1, UC2, UC3, UC4, UC5, UC6, UC7, UC8"
+      ],
+      "deterministic_findings": [
+        "8 element(s) from T2 are absent here: UC1, UC2, UC3, UC4, UC5, UC6, UC7, UC8"
+      ],
+      "semantic_findings": [],
+      "revised": true,
+      "seconds": 3.614229917526245
+    },
+    {
+      "task_id": "T4",
+      "round_index": 1,
+      "passed": true,
+      "findings": [],
+      "deterministic_findings": [],
+      "semantic_findings": [],
+      "revised": false,
+      "seconds": 0.9141266345977783
+    },
+    {
+      "task_id": "T5",
+      "round_index": 1,
+      "passed": true,
+      "findings": [],
+      "deterministic_findings": [],
+      "semantic_findings": [],
+      "revised": false,
+      "seconds": 1.371777057647705
+    },
+    {
+      "task_id": "T6",
+      "round_index": 1,
+      "passed": false,
+      "findings": [
+        "Code is not emitted inside fenced java code blocks.",
+        "Resident's account is specified as \"account\" in the Resident class, but in the ResidentTest, it is set to \"newAccount\" in the testSetAccount method.",
+        "The Range class has a setMin and setMax method, but in the RangeTest, the min and max values are set to 0 and 0 respectively, which does not utilize these methods.",
+        "The ControlDecision class has no specific implementation, but in the ControlDecisionTest, it is expected to have some implementation."
+      ],
+      "deterministic_findings": [
+        "Code is not emitted inside fenced java code blocks."
+      ],
+      "semantic_findings": [
+        "Resident's account is specified as \"account\" in the Resident class, but in the ResidentTest, it is set to \"newAccount\" in the testSetAccount method.",
+        "The Range class has a setMin and setMax method, but in the RangeTest, the min and max values are set to 0 and 0 respectively, which does not utilize these methods.",
+        "The ControlDecision class has no specific implementation, but in the ControlDecisionTest, it is expected to have some implementation."
+      ],
+      "revised": true,
+      "seconds": 22.183743953704834
+    },
+    {
+      "task_id": "T6",
+      "round_index": 2,
+      "passed": true,
+      "findings": [],
+      "deterministic_findings": [],
+      "semantic_findings": [],
+      "revised": false,
+      "seconds": 1.5654358863830566
+    }
+  ],
+  "summary": {
+    "tasks_gated": 6,
+    "tasks_passed_first_check": 3,
+    "revisions_forced": 4,
+    "total_findings": 8
+  }
+}

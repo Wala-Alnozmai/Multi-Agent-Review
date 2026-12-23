@@ -1,0 +1,61 @@
+# Configuration 4 — Homogeneous with controller.
+#
+# This configuration uses the same model (Llama 3 8B Instruct) for all producer
+# and reviewer agents across T1-T6, with a Gemma 2 9B controller agent. This
+# tests whether controller mediation improves quality in a homogeneous setting,
+# providing a comparison to C1 (homogeneous without controller) and C3
+# (heterogeneous with controller).
+name: c4_homogeneous_controller
+label: "C4 — Homogeneous with controller"
+description: >
+  Every producer, reviewer, and controller agent across the six-task lifecycle
+  (T1-T6) uses Llama 3 8B Instruct (Q4_0) served through Ollama. This is a
+  fully homogeneous configuration that tests whether controller mediation
+  improves quality even when all agents use the same model.
+
+model_defaults:
+  provider: ollama
+  base_url: http://127.0.0.1:11439  # HPC tunnel endpoint
+  temperature: 0.0      # deterministic decoding
+  top_p: 1.0
+  num_ctx: 8192         # fits upstream artifacts without truncation
+  max_tokens: 4096
+
+models:
+  # All tasks T1-T6 use Llama 3 8B
+  all: llama3:8b
+
+# Controller agent — uses the same model as all other agents for true
+# homogeneous configuration. This tests whether controller mediation helps
+# even when the controller uses the same model as the workers.
+controller:
+  model: llama3:8b
+  temperature: 0.0
+
+# Semantic scoring model. Disabled: scoring is fully deterministic
+# (symbol evidence, compilation, JUnit results), so no LLM sits in the
+# measuring instrument.
+judge: null
+task_set: six_step
+
+# NEW: Orchestrator mode settings
+orchestrator_mode: true
+orchestrator_policy:
+  max_revision_rounds: 2
+  enforce_handoff_contracts: true
+  fail_fast: false
+
+review:
+  max_iterations: 5       # N — reviewer rounds
+  max_retries: 5          # M — regeneration attempts per round
+  upstream_char_limit: null   # pass full upstream artifacts
+
+# Controller behaviour: inspects each completed artifact against the ledger
+# of everything approved upstream and either passes it through or returns
+# a consistency complaint that triggers further producer revision.
+controller_policy:
+  max_consistency_rounds: 2   # revision rounds the controller may force per task
+  checks:
+    - traceability            # do upstream elements survive into this artifact?
+    - schema                  # does the artifact keep its required structure?
+    - cross_phase             # do requirements, design, and code agree?

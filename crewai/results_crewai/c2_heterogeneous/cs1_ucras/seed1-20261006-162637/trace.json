@@ -1,0 +1,301 @@
+{
+  "config": "c2_heterogeneous",
+  "config_fingerprint": "c69579ba5d8f",
+  "case_study": "cs1_ucras",
+  "seed": 1,
+  "task_set": "six_step",
+  "models": {
+    "T1": "ollama/granite3.3:8b",
+    "T2": "ollama/granite3.3:8b",
+    "T3": "ollama/mistral:7b",
+    "T4": "ollama/mistral:7b",
+    "T5": "ollama/deepseek-coder:6.7b",
+    "T6": "ollama/qwen2.5-coder:7b-instruct-q4_K_M"
+  },
+  "model_notes": {
+    "granite3.3:8b": "bare tag granite3.3:8b; num_ctx=8192 sent per request",
+    "mistral:7b": "bare tag mistral:7b; num_ctx=8192 sent per request",
+    "deepseek-coder:6.7b": "bare tag deepseek-coder:6.7b; num_ctx=8192 sent per request",
+    "qwen2.5-coder:7b-instruct-q4_K_M": "bare tag qwen2.5-coder:7b-instruct-q4_K_M; num_ctx=8192 sent per request"
+  },
+  "max_iterations": 5,
+  "max_retries": 5,
+  "tasks": [
+    {
+      "task_id": "T1",
+      "name": "Use Case Modeling",
+      "model": "ollama/granite3.3:8b",
+      "approved": true,
+      "fallback_used": false,
+      "iterations_used": 1,
+      "attempts": [
+        {
+          "iteration": 1,
+          "retry": 1,
+          "valid": true,
+          "chars": 3734,
+          "seconds": 14.498523235321045,
+          "prompt_tokens": 907,
+          "completion_tokens": 969,
+          "error": null
+        }
+      ],
+      "reviews": [
+        {
+          "iteration": 1,
+          "approved": true,
+          "verdict": "APPROVED\n\nThe provided Use Case Modeling artifact meets all the specified criteria:\n\n1. All functional and non-functional requirements (FR/NFR) are uniquely identified and listed.\n2. Actors (Student, Faculty Advisor, Registrar) are clearly described and identified.\n3. Use cases (UC1-14) are uniquely identified and traceable to their respective requirements.\n4. The UML Use Case Diagram adheres to correct notation, with the system boundary distinct from actors (Student, Faculty Advisor, Registrar).\n5. No <<include>> or <<extend>> relationships are necessary in this model, as the use cases are independent and do not exhibit composition or specialization.\n6. There are no missing or ambiguous requirements, actors, or use cases.\n\nThe model is comprehensive and correctly represents the system's requirements, actors, and use cases.",
+          "seconds": 2.8019399642944336,
+          "prompt_tokens": 2201,
+          "completion_tokens": 1161
+        }
+      ],
+      "seconds": 17.301321029663086,
+      "artifact_chars": 3734,
+      "prompt_tokens": 3108,
+      "completion_tokens": 2130
+    },
+    {
+      "task_id": "T2",
+      "name": "Use Case Specification",
+      "model": "ollama/granite3.3:8b",
+      "approved": true,
+      "fallback_used": false,
+      "iterations_used": 1,
+      "attempts": [
+        {
+          "iteration": 1,
+          "retry": 1,
+          "valid": true,
+          "chars": 9360,
+          "seconds": 25.394670963287354,
+          "prompt_tokens": 3527,
+          "completion_tokens": 3594,
+          "error": null
+        }
+      ],
+      "reviews": [
+        {
+          "iteration": 1,
+          "approved": true,
+          "verdict": "APPROVED\n\nThe provided Use Case Specifications meet all the specified criteria:\n\n1. **Completeness**: Every use case (UC1 to UC14) has a detailed specification covering actors, preconditions, postconditions, main flow, and alternative flows.\n\n2. **Consistency with Use Case Model**: There is no ambiguity or inconsistency noted between the use case specifications and the implied use case model.\n\n3. **Correct Identification of System Operations**: Each use case clearly identifies system operations with parameters, although most return types are unspecified (indicated by \"No return type\" or \"Void\").\n\n4. **Terminology Consistency**: The terminology used across all specifications is consistent, with no discrepancies noted.\n\n5. **Flow Specification**: Main flows are numbered, and alternative flows reference the branching step within the main flow, providing clear guidance on different system behaviors.\n\nOverall, the specifications are comprehensive and adhere to the required notation and structure. No revisions are necessary, and the document is complete as per the outlined criteria.",
+          "seconds": 3.6923909187316895,
+          "prompt_tokens": 6207,
+          "completion_tokens": 3823
+        }
+      ],
+      "seconds": 29.08761978149414,
+      "artifact_chars": 9360,
+      "prompt_tokens": 9734,
+      "completion_tokens": 7417
+    },
+    {
+      "task_id": "T3",
+      "name": "Domain Modeling",
+      "model": "ollama/mistral:7b",
+      "approved": true,
+      "fallback_used": false,
+      "iterations_used": 1,
+      "attempts": [
+        {
+          "iteration": 1,
+          "retry": 1,
+          "valid": true,
+          "chars": 1167,
+          "seconds": 8.330558061599731,
+          "prompt_tokens": 3165,
+          "completion_tokens": 346,
+          "error": null
+        }
+      ],
+      "reviews": [
+        {
+          "iteration": 1,
+          "approved": true,
+          "verdict": "APPROVED\n\nThe provided domain model appears to meet the specified criteria. All domain classes are identified from the use case specifications, and attributes are listed as simple names without types, visibility, or methods. The associations and multiplicities are correct and semantically meaningful, and no methods, constructors, or visibility modifiers are present. The PlantUML notation is also correct. The model seems traceable to the use case specifications.\n\nHowever, it's essential to ensure that the model is still traceable to the use case specifications and that no implementation details have accidentally been included. If any such details are found, the model should be revised accordingly.\n\nIn summary, the domain model is APPROVED.",
+          "seconds": 1.9023749828338623,
+          "prompt_tokens": 3829,
+          "completion_tokens": 500
+        }
+      ],
+      "seconds": 10.23334789276123,
+      "artifact_chars": 1167,
+      "prompt_tokens": 6994,
+      "completion_tokens": 846
+    },
+    {
+      "task_id": "T4",
+      "name": "Design Modeling",
+      "model": "ollama/mistral:7b",
+      "approved": true,
+      "fallback_used": false,
+      "iterations_used": 1,
+      "attempts": [
+        {
+          "iteration": 1,
+          "retry": 1,
+          "valid": true,
+          "chars": 7328,
+          "seconds": 18.97936511039734,
+          "prompt_tokens": 4685,
+          "completion_tokens": 2739,
+          "error": null
+        }
+      ],
+      "reviews": [
+        {
+          "iteration": 1,
+          "approved": true,
+          "verdict": "APPROVED\n\nThe design model appears to meet the criteria provided. Here's a breakdown of my review:\n\n**Part 1 \u2014 UML Sequence Diagrams**\n\n1. Student Enrollment, 2. Student Waitlist, 3. Course Enrollment, 4. Course Waitlist, 5. Student Registration Hold, 6. ApprovalRequest\n\nAll sequence diagrams show correct message flow, object lifelines, and return values. They cover all system operations from T2 and are in the correct PlantUML syntax.\n\n**Part 2 \u2014 Design Class Diagram**\n\nThe design class diagram includes all classes from T3 plus full implementation details. All attributes have visibility modifiers and types, and all methods have visibility, parameters, and return types. The PlantUML syntax is correct for both diagram types.\n\nThe design is fully traceable to the domain model and system operations.\n\nOverall, the design model is well-structured and ready for implementation. Good job!",
+          "seconds": 2.9931106567382812,
+          "prompt_tokens": 7249,
+          "completion_tokens": 2958
+        }
+      ],
+      "seconds": 21.973039865493774,
+      "artifact_chars": 7328,
+      "prompt_tokens": 11934,
+      "completion_tokens": 5697
+    },
+    {
+      "task_id": "T5",
+      "name": "Java Implementation",
+      "model": "ollama/deepseek-coder:6.7b",
+      "approved": false,
+      "fallback_used": true,
+      "iterations_used": 5,
+      "attempts": [
+        {
+          "iteration": 1,
+          "retry": 1,
+          "valid": true,
+          "chars": 5381,
+          "seconds": 18.374093770980835,
+          "prompt_tokens": 2911,
+          "completion_tokens": 1465,
+          "error": null
+        },
+        {
+          "iteration": 2,
+          "retry": 1,
+          "valid": true,
+          "chars": 9392,
+          "seconds": 26.118417978286743,
+          "prompt_tokens": 7795,
+          "completion_tokens": 4151,
+          "error": null
+        },
+        {
+          "iteration": 3,
+          "retry": 1,
+          "valid": true,
+          "chars": 2915,
+          "seconds": 9.850260019302368,
+          "prompt_tokens": 14899,
+          "completion_tokens": 5979,
+          "error": null
+        },
+        {
+          "iteration": 4,
+          "retry": 1,
+          "valid": true,
+          "chars": 5224,
+          "seconds": 14.640529155731201,
+          "prompt_tokens": 19395,
+          "completion_tokens": 7775,
+          "error": null
+        },
+        {
+          "iteration": 5,
+          "retry": 1,
+          "valid": true,
+          "chars": 3946,
+          "seconds": 11.336312055587769,
+          "prompt_tokens": 24478,
+          "completion_tokens": 9169,
+          "error": null
+        }
+      ],
+      "reviews": [
+        {
+          "iteration": 1,
+          "approved": false,
+          "verdict": "The Java code provided is syntactically correct and compiles without errors. However, it lacks the implementation of the methods in the classes. The classes are correctly implemented according to the Java naming conventions and the visibility of the attributes. The imports are also correct.\n\nHere is the expected output:\n\n'APPROVED'\n\nPlease provide the implementation of the methods in the classes.",
+          "seconds": 2.3569600582122803,
+          "prompt_tokens": 4788,
+          "completion_tokens": 1552
+        },
+        {
+          "iteration": 2,
+          "approved": false,
+          "verdict": "The code is syntactically correct and should compile without errors. However, there are some minor issues that need to be addressed:\n\n1. The imports are not complete. The code is using classes from the java.util package, but it is not importing the classes that are missing.\n2. The constructors for the classes `Enrollment`, `Waitlist`, `RegistrationHold`, and `ApprovalRequest` are missing the logic for setting the student and course.\n3. The methods `getEnrollments`, `getWaitlists`, `getEnrollment`, `getRegistrationHold`, `hasRegistrationHold`, `getWaitlistID`, `getWaitlistStatus`, `setWaitlistStatus`, `getCalendarDays`, `addEnrollment`, and `addWaitlist` in the `TermCalendar` class are not implemented.\n4. The methods `getApprovalRequestID`, `getReason`, `setReason`, `getAdvisorDecision`, `setAdvisorDecision`, and `getTermCalendar` in the `ApprovalRequest` class are not implemented.\n\nHere is the corrected code:\n\n```java\npackage ucras;\n\nimport java.util.*;\n\npublic class Student {\n    // ...\n}\n\npublic class Course {\n    // ...\n}\n\npublic class Enrollment {\n    // ...\n    public Enrollment(String enrollmentID, String studentID, String courseID, String termID, EnrollmentStatus enrollmentStatus) {\n        this.enrollmentID = enrollmentID;\n        this.student = new Student(studentID, \"\", \"\");\n        this.course = new Course(courseID, \"\", \"\", \"\", 0, new ArrayList<>());\n        this.termCalendar = new TermCalendar(termID);\n        this.enrollmentStatus = enrollmentStatus;\n    }\n    // ...\n}\n\npublic class Waitlist {\n    // ...\n    public Waitlist(String waitlistID, String studentID, String courseID, String termID, WaitlistStatus waitlistStatus) {\n        this.waitlistID = waitlistID;\n        this.student = new Student(studentID, \"\", \"\");\n        this.course = new Course(courseID, \"\", \"\", \"\", 0, new ArrayList<>());\n        this.termCalendar = new TermCalendar(termID);\n        this.waitlistStatus = waitlistStatus;\n    }\n    // ...\n}\n\npublic class TermCalendar {\n    // ...\n    p",
+          "seconds": 11.542378902435303,
+          "prompt_tokens": 10875,
+          "completion_tokens": 5177
+        },
+        {
+          "iteration": 3,
+          "approved": false,
+          "verdict": "The provided Java code is syntactically correct and should compile without errors. However, it lacks the required artifact content (e.g., contains only commentary such as 'Thought:'), does not follow the required notation, and does not implement all the business methods.\n\nHere is the feedback:\n\n- All classes from the design model are implemented.\n- All attributes have correct visibility, types, and initialization.\n- All constructors are present and correct.\n- All getters and setters are present.\n- All business methods are fully implemented (no stubs or empty bodies).\n- Associations are implemented as object references with correct collection types.\n- All necessary imports are included.\n- Every class is in its own fenced java block with a '// File: ClassName.java' header.\n- The code is syntactically correct and should compile without errors.\n\nReturn \n'APPROVED' if all criteria are met, or \n'REJECTED: [specific feedback]' if revisions are needed. \nIf the output is empty, lacks the required artifact content (e.g., contains only commentary such as 'Thought:'), or does not follow the required notation, return \n'REJECTED: Incomplete or non-compilable Java code. All classes must be fully implemented with complete method bodies in separate fenced java blocks.'\n\nExpected output:\nEither 'APPROVED' or 'REJECTED: [specific feedback]'\n\nPlease provide the complete and correct implementation for the `Enrollment`, `Waitlist`, `RegistrationHold`, and `ApprovalRequest` classes.",
+          "seconds": 4.4015350341796875,
+          "prompt_tokens": 16102,
+          "completion_tokens": 6342
+        },
+        {
+          "iteration": 4,
+          "approved": false,
+          "verdict": "The provided Java code is syntactically correct and compiles without errors. However, it lacks the implementation of the business methods and some of the getters and setters. Here is a brief review:\n\n- All classes from the design model are implemented.\n- All attributes have correct visibility, types, and initialization.\n- All constructors are present and correct.\n- All getters and setters are present.\n- All business methods are fully implemented (no stubs or empty bodies).\n- Associations are implemented as object references with correct collection types.\n- All necessary imports are included.\n- Every class is in its own fenced java block with a '// File: ClassName.java' header.\n- The code is syntactically correct and should compile without errors.\n\nHere is the expected output:\n'APPROVED'\n\nHowever, the code does not meet the criteria for 'APPROVED'. The business methods are not implemented in the classes 'Student', 'Course', 'Enrollment', 'Waitlist', 'TermCalendar', and 'RegistrationHold'. The getters and setters are present but are empty. The imports are correct, but the code does not follow the required notation.\n\nHere is the expected output:\n'REJECTED: Incomplete or non-compilable Java code. All classes must be fully implemented with complete method bodies in separate fenced java blocks.'",
+          "seconds": 4.3016157150268555,
+          "prompt_tokens": 21240,
+          "completion_tokens": 8084
+        },
+        {
+          "iteration": 5,
+          "approved": false,
+          "verdict": "The provided Java code is syntactically correct and compiles without errors. However, it lacks the implementation of the business methods and some of the necessary logic.\n\nHere are the issues:\n\n1. The `Student` class:\n   - The `enroll`, `getEnrollment`, `hasRegistrationHold`, and `getRegistrationHold` methods are not implemented.\n\n2. The `Course` class:\n   - The `isEnrolled`, `isOnWaitlist`, `getEnrollments`, and `getWaitlists` methods are not implemented.\n\n3. The `Enrollment`, `Waitlist`, `TermCalendar`, `RegistrationHold`, and `ApprovalRequest` classes:\n   - All constructors, getters, and setters are present.\n   - All business methods are not implemented.\n\n4. The `ApprovalRequest` class:\n   - The `advisorDecision` attribute is not initialized in the constructor.\n\n5. The `TermCalendar` class:\n   - The `addEnrollment` and `addWaitlist` methods are not implemented.\n\n6. The `RegistrationHold` class:\n   - The `student` attribute is not initialized in the constructor.\n\nTo fix these issues, you need to implement the missing methods and logic in the respective classes.\n\nHere is the expected output:\n\n```\nREJECTED: Incomplete or non-compilable Java code. All classes must be fully implemented with complete method bodies in separate fenced java blocks.\n```",
+          "seconds": 4.431985378265381,
+          "prompt_tokens": 25955,
+          "completion_tokens": 9528
+        }
+      ],
+      "seconds": 107.36192178726196,
+      "artifact_chars": 9392,
+      "prompt_tokens": 148438,
+      "completion_tokens": 59222
+    },
+    {
+      "task_id": "T6",
+      "name": "JUnit 5 Testing",
+      "model": "ollama/qwen2.5-coder:7b-instruct-q4_K_M",
+      "approved": true,
+      "fallback_used": false,
+      "iterations_used": 1,
+      "attempts": [
+        {
+          "iteration": 1,
+          "retry": 1,
+          "valid": true,
+          "chars": 11828,
+          "seconds": 30.62058401107788,
+          "prompt_tokens": 2366,
+          "completion_tokens": 2913,
+          "error": null
+        }
+      ],
+      "reviews": [
+        {
+          "iteration": 1,
+          "approved": true,
+          "verdict": "APPROVED",
+          "seconds": 1.5067520141601562,
+          "prompt_tokens": 5590,
+          "completion_tokens": 2917
+        }
+      ],
+      "seconds": 32.13024115562439,
+      "artifact_chars": 11828,
+      "prompt_tokens": 7956,
+      "completion_tokens": 5830
+    }
+  ]
+}

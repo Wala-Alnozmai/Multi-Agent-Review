@@ -1,0 +1,29 @@
+{
+  "main_files": [
+    "Advisor.java",
+    "Course.java",
+    "Registrar.java",
+    "Student.java"
+  ],
+  "test_files": [
+    "AdvisorTest.java",
+    "CourseTest.java",
+    "RegistrarTest.java",
+    "StudentTest.java"
+  ],
+  "compile_ok": false,
+  "compile_errors": 12,
+  "compile_log": "[ERROR] COMPILATION ERROR : \n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs1_ucras/seed1-20261006-170453/java/src/main/java/ucras/Advisor.java:[35,1] class, interface, enum, or record expected\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs1_ucras/seed1-20261006-170453/java/src/main/java/ucras/Advisor.java:[37,1] class, interface, enum, or record expected\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs1_ucras/seed1-20261006-170453/java/src/main/java/ucras/Course.java:[58,1] class, interface, enum, or record expected\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs1_ucras/seed1-20261006-170453/java/src/main/java/ucras/Student.java:[50,1] class, interface, enum, or record expected\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs1_ucras/seed1-20261006-170453/java/src/main/java/ucras/Student.java:[52,1] class, interface, enum, or record expected\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs1_ucras/seed1-20261006-170453/java/src/main/java/ucras/Student.java:[53,1] class, interface, enum, or record expected\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.13.0:compile (default-compile) on project ucras: Compilation failure: Compilation failure: \n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs1_ucras/seed1-20261006-170453/java/src/main/java/ucras/Advisor.java:[35,1] class, interface, enum, or record expected\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs1_ucras/seed1-20261006-170453/java/src/main/java/ucras/Advisor.java:[37,1] class, interface, enum, or record expected\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs1_ucras/seed1-20261006-170453/java/src/main/java/ucras/Course.java:[58,1] class, interface, enum, or record expected\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs1_ucras/seed1-20261006-170453/java/src/main/java/ucras/Student.java:[50,1] class, interface, enum, or record expected\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs1_ucras/seed1-20261006-170453/java/src/main/java/ucras/Student.java:[52,1] class, interface, enum, or record expected\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs1_ucras/seed1-20261006-170453/java/src/main/java/ucras/Student.java:[53,1] class, interface, enum, or record expected\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+  "tests_ran": false,
+  "tests_total": 0,
+  "tests_failed": 0,
+  "tests_errors": 0,
+  "tests_skipped": 0,
+  "test_log": "",
+  "acceptance_ran": false,
+  "acceptance_total": 0,
+  "acceptance_failed": 0,
+  "acceptance_errors": 0,
+  "acceptance_log": "main sources did not compile; acceptance suite could not run",
+  "acceptance_failures": []
+}

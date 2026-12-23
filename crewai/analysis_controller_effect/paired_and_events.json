@@ -1,0 +1,1062 @@
+{
+  "B": [
+    {
+      "pair": "C3-C2",
+      "case": "cs1_ucras",
+      "task": "T1",
+      "gt_without": 0.604,
+      "gt_with": 0.604,
+      "delta_gt": 0.0,
+      "chars_without": 3734,
+      "chars_with": 5243,
+      "controller_changed": false,
+      "noise_from_T1": true
+    },
+    {
+      "pair": "C3-C2",
+      "case": "cs1_ucras",
+      "task": "T2",
+      "gt_without": 0.778,
+      "gt_with": 0.833,
+      "delta_gt": 5.6,
+      "chars_without": 9360,
+      "chars_with": 7943,
+      "controller_changed": true,
+      "noise_from_T1": true
+    },
+    {
+      "pair": "C3-C2",
+      "case": "cs1_ucras",
+      "task": "T3",
+      "gt_without": 0.486,
+      "gt_with": 0.549,
+      "delta_gt": 6.2,
+      "chars_without": 1167,
+      "chars_with": 1544,
+      "controller_changed": true,
+      "noise_from_T1": true
+    },
+    {
+      "pair": "C3-C2",
+      "case": "cs1_ucras",
+      "task": "T4",
+      "gt_without": 0.542,
+      "gt_with": 0.66,
+      "delta_gt": 11.8,
+      "chars_without": 7328,
+      "chars_with": 5655,
+      "controller_changed": true,
+      "noise_from_T1": true
+    },
+    {
+      "pair": "C3-C2",
+      "case": "cs1_ucras",
+      "task": "T5",
+      "gt_without": 0.542,
+      "gt_with": 0.66,
+      "delta_gt": 11.8,
+      "chars_without": 9392,
+      "chars_with": 3890,
+      "controller_changed": false,
+      "noise_from_T1": true
+    },
+    {
+      "pair": "C3-C2",
+      "case": "cs1_ucras",
+      "task": "T6",
+      "gt_without": 0.597,
+      "gt_with": 0.66,
+      "delta_gt": 6.2,
+      "chars_without": 11828,
+      "chars_with": 4658,
+      "controller_changed": false,
+      "noise_from_T1": true
+    },
+    {
+      "pair": "C3-C2",
+      "case": "cs2_shems",
+      "task": "T1",
+      "gt_without": 0.611,
+      "gt_with": 0.611,
+      "delta_gt": 0.0,
+      "chars_without": 4485,
+      "chars_with": 4348,
+      "controller_changed": false,
+      "noise_from_T1": true
+    },
+    {
+      "pair": "C3-C2",
+      "case": "cs2_shems",
+      "task": "T2",
+      "gt_without": 0.722,
+      "gt_with": 0.733,
+      "delta_gt": 1.1,
+      "chars_without": 8230,
+      "chars_with": 6395,
+      "controller_changed": true,
+      "noise_from_T1": true
+    },
+    {
+      "pair": "C3-C2",
+      "case": "cs2_shems",
+      "task": "T3",
+      "gt_without": 0.506,
+      "gt_with": 0.467,
+      "delta_gt": -3.9,
+      "chars_without": 2622,
+      "chars_with": 2627,
+      "controller_changed": true,
+      "noise_from_T1": true
+    },
+    {
+      "pair": "C3-C2",
+      "case": "cs2_shems",
+      "task": "T4",
+      "gt_without": 0.561,
+      "gt_with": 0.467,
+      "delta_gt": -9.4,
+      "chars_without": 5918,
+      "chars_with": 6381,
+      "controller_changed": true,
+      "noise_from_T1": true
+    },
+    {
+      "pair": "C3-C2",
+      "case": "cs2_shems",
+      "task": "T5",
+      "gt_without": 0.406,
+      "gt_with": 0.05,
+      "delta_gt": -35.6,
+      "chars_without": 5833,
+      "chars_with": 2369,
+      "controller_changed": true,
+      "noise_from_T1": true
+    },
+    {
+      "pair": "C3-C2",
+      "case": "cs2_shems",
+      "task": "T6",
+      "gt_without": 0.406,
+      "gt_with": 0.05,
+      "delta_gt": -35.6,
+      "chars_without": 8844,
+      "chars_with": 6929,
+      "controller_changed": false,
+      "noise_from_T1": true
+    },
+    {
+      "pair": "C3-C2",
+      "case": "cs4_ckms",
+      "task": "T1",
+      "gt_without": 0.438,
+      "gt_with": 0.438,
+      "delta_gt": 0.0,
+      "chars_without": 7267,
+      "chars_with": 7267,
+      "controller_changed": false,
+      "noise_from_T1": false
+    },
+    {
+      "pair": "C3-C2",
+      "case": "cs4_ckms",
+      "task": "T2",
+      "gt_without": 0.778,
+      "gt_with": 0.778,
+      "delta_gt": 0.0,
+      "chars_without": 12080,
+      "chars_with": 11929,
+      "controller_changed": true,
+      "noise_from_T1": false
+    },
+    {
+      "pair": "C3-C2",
+      "case": "cs4_ckms",
+      "task": "T3",
+      "gt_without": 0.493,
+      "gt_with": 0.431,
+      "delta_gt": -6.2,
+      "chars_without": 2227,
+      "chars_with": 3174,
+      "controller_changed": true,
+      "noise_from_T1": false
+    },
+    {
+      "pair": "C3-C2",
+      "case": "cs4_ckms",
+      "task": "T4",
+      "gt_without": 0.66,
+      "gt_with": 0.431,
+      "delta_gt": -22.9,
+      "chars_without": 8538,
+      "chars_with": 9736,
+      "controller_changed": true,
+      "noise_from_T1": false
+    },
+    {
+      "pair": "C3-C2",
+      "case": "cs4_ckms",
+      "task": "T5",
+      "gt_without": 0.597,
+      "gt_with": 0.431,
+      "delta_gt": -16.7,
+      "chars_without": 8802,
+      "chars_with": 8573,
+      "controller_changed": true,
+      "noise_from_T1": false
+    },
+    {
+      "pair": "C3-C2",
+      "case": "cs4_ckms",
+      "task": "T6",
+      "gt_without": 0.597,
+      "gt_with": 0.486,
+      "delta_gt": -11.1,
+      "chars_without": 15397,
+      "chars_with": 13693,
+      "controller_changed": true,
+      "noise_from_T1": false
+    },
+    {
+      "pair": "C4-C1",
+      "case": "cs1_ucras",
+      "task": "T1",
+      "gt_without": 0.604,
+      "gt_with": 0.604,
+      "delta_gt": 0.0,
+      "chars_without": 4932,
+      "chars_with": 4932,
+      "controller_changed": false,
+      "noise_from_T1": false
+    },
+    {
+      "pair": "C4-C1",
+      "case": "cs1_ucras",
+      "task": "T2",
+      "gt_without": 0.597,
+      "gt_with": 0.597,
+      "delta_gt": 0.0,
+      "chars_without": 8442,
+      "chars_with": 8003,
+      "controller_changed": true,
+      "noise_from_T1": false
+    },
+    {
+      "pair": "C4-C1",
+      "case": "cs1_ucras",
+      "task": "T3",
+      "gt_without": 0.243,
+      "gt_with": 0.243,
+      "delta_gt": 0.0,
+      "chars_without": 619,
+      "chars_with": 603,
+      "controller_changed": true,
+      "noise_from_T1": false
+    },
+    {
+      "pair": "C4-C1",
+      "case": "cs1_ucras",
+      "task": "T4",
+      "gt_without": 0.361,
+      "gt_with": 0.243,
+      "delta_gt": -11.8,
+      "chars_without": 2888,
+      "chars_with": 1964,
+      "controller_changed": false,
+      "noise_from_T1": false
+    },
+    {
+      "pair": "C4-C1",
+      "case": "cs1_ucras",
+      "task": "T5",
+      "gt_without": 0.361,
+      "gt_with": 0.306,
+      "delta_gt": -5.6,
+      "chars_without": 3971,
+      "chars_with": 3751,
+      "controller_changed": false,
+      "noise_from_T1": false
+    },
+    {
+      "pair": "C4-C1",
+      "case": "cs1_ucras",
+      "task": "T6",
+      "gt_without": 0.361,
+      "gt_with": 0.243,
+      "delta_gt": -11.8,
+      "chars_without": 3714,
+      "chars_with": 4841,
+      "controller_changed": true,
+      "noise_from_T1": false
+    },
+    {
+      "pair": "C4-C1",
+      "case": "cs2_shems",
+      "task": "T1",
+      "gt_without": 0.561,
+      "gt_with": 0.561,
+      "delta_gt": 0.0,
+      "chars_without": 3478,
+      "chars_with": 3478,
+      "controller_changed": false,
+      "noise_from_T1": false
+    },
+    {
+      "pair": "C4-C1",
+      "case": "cs2_shems",
+      "task": "T2",
+      "gt_without": 0.517,
+      "gt_with": 0.517,
+      "delta_gt": 0.0,
+      "chars_without": 4817,
+      "chars_with": 4859,
+      "controller_changed": true,
+      "noise_from_T1": false
+    },
+    {
+      "pair": "C4-C1",
+      "case": "cs2_shems",
+      "task": "T3",
+      "gt_without": 0.361,
+      "gt_with": 0.361,
+      "delta_gt": 0.0,
+      "chars_without": 720,
+      "chars_with": 937,
+      "controller_changed": true,
+      "noise_from_T1": false
+    },
+    {
+      "pair": "C4-C1",
+      "case": "cs2_shems",
+      "task": "T4",
+      "gt_without": 0.417,
+      "gt_with": 0.472,
+      "delta_gt": 5.6,
+      "chars_without": 2054,
+      "chars_with": 3141,
+      "controller_changed": false,
+      "noise_from_T1": false
+    },
+    {
+      "pair": "C4-C1",
+      "case": "cs2_shems",
+      "task": "T5",
+      "gt_without": 0.361,
+      "gt_with": 0.578,
+      "delta_gt": 21.7,
+      "chars_without": 3657,
+      "chars_with": 7578,
+      "controller_changed": false,
+      "noise_from_T1": false
+    },
+    {
+      "pair": "C4-C1",
+      "case": "cs2_shems",
+      "task": "T6",
+      "gt_without": 0.361,
+      "gt_with": 0.311,
+      "delta_gt": -5.0,
+      "chars_without": 5192,
+      "chars_with": 9433,
+      "controller_changed": true,
+      "noise_from_T1": false
+    },
+    {
+      "pair": "C4-C1",
+      "case": "cs4_ckms",
+      "task": "T1",
+      "gt_without": 0.438,
+      "gt_with": 0.438,
+      "delta_gt": 0.0,
+      "chars_without": 4885,
+      "chars_with": 4885,
+      "controller_changed": false,
+      "noise_from_T1": false
+    },
+    {
+      "pair": "C4-C1",
+      "case": "cs4_ckms",
+      "task": "T2",
+      "gt_without": 0.597,
+      "gt_with": 0.597,
+      "delta_gt": 0.0,
+      "chars_without": 9110,
+      "chars_with": 9271,
+      "controller_changed": true,
+      "noise_from_T1": false
+    },
+    {
+      "pair": "C4-C1",
+      "case": "cs4_ckms",
+      "task": "T3",
+      "gt_without": 0.312,
+      "gt_with": 0.312,
+      "delta_gt": 0.0,
+      "chars_without": 774,
+      "chars_with": 1640,
+      "controller_changed": true,
+      "noise_from_T1": false
+    },
+    {
+      "pair": "C4-C1",
+      "case": "cs4_ckms",
+      "task": "T4",
+      "gt_without": 0.479,
+      "gt_with": 0.479,
+      "delta_gt": 0.0,
+      "chars_without": 2228,
+      "chars_with": 3569,
+      "controller_changed": false,
+      "noise_from_T1": false
+    },
+    {
+      "pair": "C4-C1",
+      "case": "cs4_ckms",
+      "task": "T5",
+      "gt_without": 0.368,
+      "gt_with": 0.535,
+      "delta_gt": 16.7,
+      "chars_without": 3575,
+      "chars_with": 7199,
+      "controller_changed": false,
+      "noise_from_T1": false
+    },
+    {
+      "pair": "C4-C1",
+      "case": "cs4_ckms",
+      "task": "T6",
+      "gt_without": 0.368,
+      "gt_with": 0.479,
+      "delta_gt": 11.1,
+      "chars_without": 5296,
+      "chars_with": 5475,
+      "controller_changed": false,
+      "noise_from_T1": false
+    }
+  ],
+  "design_trace": [
+    {
+      "config": "C1",
+      "case": "cs1_ucras",
+      "t4_classes": 4,
+      "in_code": 4,
+      "missing": [],
+      "design_trace": 1.0
+    },
+    {
+      "config": "C1",
+      "case": "cs2_shems",
+      "t4_classes": 4,
+      "in_code": 4,
+      "missing": [],
+      "design_trace": 1.0
+    },
+    {
+      "config": "C1",
+      "case": "cs4_ckms",
+      "t4_classes": 6,
+      "in_code": 6,
+      "missing": [],
+      "design_trace": 1.0
+    },
+    {
+      "config": "C2",
+      "case": "cs1_ucras",
+      "t4_classes": 7,
+      "in_code": 7,
+      "missing": [],
+      "design_trace": 1.0
+    },
+    {
+      "config": "C2",
+      "case": "cs2_shems",
+      "t4_classes": 16,
+      "in_code": 11,
+      "missing": [
+        "HomeBattery",
+        "PowerSink",
+        "PowerSource",
+        "TariffAPIConnection",
+        "WeatherForecastServiceConnection"
+      ],
+      "design_trace": 0.6875
+    },
+    {
+      "config": "C2",
+      "case": "cs4_ckms",
+      "t4_classes": 13,
+      "in_code": 13,
+      "missing": [],
+      "design_trace": 1.0
+    },
+    {
+      "config": "C3",
+      "case": "cs1_ucras",
+      "t4_classes": 10,
+      "in_code": 6,
+      "missing": [
+        "AuditDetails",
+        "Report",
+        "Term",
+        "TermCalendar"
+      ],
+      "design_trace": 0.6
+    },
+    {
+      "config": "C3",
+      "case": "cs2_shems",
+      "t4_classes": 15,
+      "in_code": 5,
+      "missing": [
+        "AffectedElements",
+        "Appliance",
+        "BatteryStatus",
+        "DailySummaryReport",
+        "Enrollment",
+        "GridData",
+        "OperationType",
+        "OptimizationStrategy",
+        "TariffSignals",
+        "WeatherForecasts"
+      ],
+      "design_trace": 0.3333
+    },
+    {
+      "config": "C3",
+      "case": "cs4_ckms",
+      "t4_classes": 16,
+      "in_code": 13,
+      "missing": [
+        "Course",
+        "Registration",
+        "Student"
+      ],
+      "design_trace": 0.8125
+    },
+    {
+      "config": "C4",
+      "case": "cs1_ucras",
+      "t4_classes": 4,
+      "in_code": 4,
+      "missing": [],
+      "design_trace": 1.0
+    },
+    {
+      "config": "C4",
+      "case": "cs2_shems",
+      "t4_classes": 4,
+      "in_code": 4,
+      "missing": [],
+      "design_trace": 1.0
+    },
+    {
+      "config": "C4",
+      "case": "cs4_ckms",
+      "t4_classes": 10,
+      "in_code": 10,
+      "missing": [],
+      "design_trace": 1.0
+    }
+  ],
+  "events": [
+    {
+      "config": "C3",
+      "case": "cs1_ucras",
+      "task": "T2",
+      "approved": true,
+      "pre_chars": 8362,
+      "chars": 7943,
+      "truncated_view": true,
+      "changed": true,
+      "gt_pre": 0.833,
+      "gt_post": 0.833,
+      "det": [
+        "18 element(s) from T1 are absent here: FR1, FR10, FR11, FR2, FR3, FR4, FR5, FR6, FR7, FR8, FR9, NFR1 \u2026",
+        "18 element(s) from T1 are absent here: FR1, FR10, FR11, FR2, FR3, FR4, FR5, FR6, FR7, FR8, FR9, NFR1 \u2026"
+      ],
+      "sem": [],
+      "unsupported": [],
+      "modes": [
+        "info_loss",
+        "unreviewed_override_of_approved",
+        "conflicting_instruction(ID demand not in task template)",
+        "redundant_repeat(finding unchanged after revision)"
+      ]
+    },
+    {
+      "config": "C3",
+      "case": "cs1_ucras",
+      "task": "T3",
+      "approved": true,
+      "pre_chars": 1387,
+      "chars": 1544,
+      "truncated_view": false,
+      "changed": true,
+      "gt_pre": 0.549,
+      "gt_post": 0.549,
+      "det": [
+        "11 element(s) from T2 are absent here: UC1, UC10, UC11, UC2, UC3, UC4, UC5, UC6, UC7, UC8, UC9",
+        "11 element(s) from T2 are absent here: UC1, UC10, UC11, UC2, UC3, UC4, UC5, UC6, UC7, UC8, UC9"
+      ],
+      "sem": [],
+      "unsupported": [],
+      "modes": [
+        "unreviewed_override_of_approved",
+        "conflicting_instruction(ID demand not in task template)",
+        "redundant_repeat(finding unchanged after revision)"
+      ]
+    },
+    {
+      "config": "C3",
+      "case": "cs1_ucras",
+      "task": "T4",
+      "approved": true,
+      "pre_chars": 4637,
+      "chars": 5655,
+      "truncated_view": false,
+      "changed": true,
+      "gt_pre": 0.66,
+      "gt_post": 0.66,
+      "det": [],
+      "sem": [
+        "Course.enrollments  - The new artifact does not specify the association between Course and Registration.",
+        "Course.waitlists - The new artifact does not specify the association between Course and Waitlist.",
+        "Registration.overrideRequest - The new artifact does not specify the association between Registration and OverrideRequest."
+      ],
+      "unsupported": [],
+      "modes": [
+        "unreviewed_override_of_approved"
+      ]
+    },
+    {
+      "config": "C3",
+      "case": "cs1_ucras",
+      "task": "T5",
+      "approved": false,
+      "pre_chars": 3890,
+      "chars": 3890,
+      "truncated_view": false,
+      "changed": false,
+      "gt_pre": 0.66,
+      "gt_post": 0.66,
+      "det": [],
+      "sem": [
+        "Student.registerForCourse() -  Missing implementation.",
+        "Student.dropFromCourse() - Missing implementation.",
+        "Student.registerForCourse() - Missing implementation"
+      ],
+      "unsupported": [],
+      "modes": [
+        "token_cutoff",
+        "churn(no net change after revision)"
+      ]
+    },
+    {
+      "config": "C3",
+      "case": "cs2_shems",
+      "task": "T2",
+      "approved": true,
+      "pre_chars": 6369,
+      "chars": 6395,
+      "truncated_view": false,
+      "changed": true,
+      "gt_pre": 0.733,
+      "gt_post": 0.733,
+      "det": [
+        "14 element(s) from T1 are absent here: FR1, FR2, FR3, FR4, FR5, FR6, FR7, NFR1, NFR2, NFR3, NFR4, NFR5 \u2026",
+        "14 element(s) from T1 are absent here: FR1, FR2, FR3, FR4, FR5, FR6, FR7, NFR1, NFR2, NFR3, NFR4, NFR5 \u2026"
+      ],
+      "sem": [],
+      "unsupported": [],
+      "modes": [
+        "unreviewed_override_of_approved",
+        "conflicting_instruction(ID demand not in task template)",
+        "redundant_repeat(finding unchanged after revision)"
+      ]
+    },
+    {
+      "config": "C3",
+      "case": "cs2_shems",
+      "task": "T3",
+      "approved": true,
+      "pre_chars": 2156,
+      "chars": 2627,
+      "truncated_view": false,
+      "changed": true,
+      "gt_pre": 0.467,
+      "gt_post": 0.467,
+      "det": [
+        "10 element(s) from T2 are absent here: UC1, UC10, UC2, UC3, UC4, UC5, UC6, UC7, UC8, UC9",
+        "10 element(s) from T2 are absent here: UC1, UC10, UC2, UC3, UC4, UC5, UC6, UC7, UC8, UC9"
+      ],
+      "sem": [
+        "OperationType.  The `scheduleOverride` operation type is missing from the list.",
+        "AffectedElements. The `AffectedElements` class is missing a field to represent the specific schedule being overridden.",
+        "OperationType.  The `scheduleOverride` operation type is missing from the list."
+      ],
+      "unsupported": [],
+      "modes": [
+        "unreviewed_override_of_approved",
+        "conflicting_instruction(ID demand not in task template)"
+      ]
+    },
+    {
+      "config": "C3",
+      "case": "cs2_shems",
+      "task": "T4",
+      "approved": true,
+      "pre_chars": 5165,
+      "chars": 6381,
+      "truncated_view": false,
+      "changed": true,
+      "gt_pre": 0.467,
+      "gt_post": 0.467,
+      "det": [],
+      "sem": [
+        "RealTimeData.generation,  The new artifact does not specify a generation attribute for RealTimeData.",
+        "RealTimeData.consumption,  The new artifact does not specify a consumption attribute for RealTimeData.",
+        "RealTimeData.batteryStateOfCharge,  The new artifact does not specify a batteryStateOfCharge attribute for RealTimeData."
+      ],
+      "unsupported": [],
+      "modes": [
+        "unreviewed_override_of_approved",
+        "redundant_repeat(finding unchanged after revision)"
+      ]
+    },
+    {
+      "config": "C3",
+      "case": "cs2_shems",
+      "task": "T5",
+      "approved": false,
+      "pre_chars": 3312,
+      "chars": 2369,
+      "truncated_view": false,
+      "changed": true,
+      "gt_pre": 0.1,
+      "gt_post": 0.05,
+      "det": [
+        "Code blocks lack the required `// File: <Name>.java` headers.",
+        "No import statements are present; collection and utility types used in the code will not resolve."
+      ],
+      "sem": [
+        "OperationType.affectedElements,  missing from Java implementation",
+        "AffectedElements, missing from Java implementation"
+      ],
+      "unsupported": [],
+      "modes": [
+        "info_loss",
+        "unreviewed_override_of_fallback",
+        "token_cutoff"
+      ]
+    },
+    {
+      "config": "C3",
+      "case": "cs4_ckms",
+      "task": "T2",
+      "approved": true,
+      "pre_chars": 12080,
+      "chars": 11929,
+      "truncated_view": true,
+      "changed": true,
+      "gt_pre": 0.778,
+      "gt_post": 0.778,
+      "det": [
+        "30 element(s) from T1 are absent here: FR1, FR10, FR11, FR12, FR13, FR14, FR15, FR16, FR17, FR18, FR19, FR2 \u2026",
+        "30 element(s) from T1 are absent here: FR1, FR10, FR11, FR12, FR13, FR14, FR15, FR16, FR17, FR18, FR19, FR2 \u2026"
+      ],
+      "sem": [],
+      "unsupported": [],
+      "modes": [
+        "info_loss",
+        "unreviewed_override_of_approved",
+        "conflicting_instruction(ID demand not in task template)",
+        "redundant_repeat(finding unchanged after revision)"
+      ]
+    },
+    {
+      "config": "C3",
+      "case": "cs4_ckms",
+      "task": "T3",
+      "approved": true,
+      "pre_chars": 2031,
+      "chars": 3174,
+      "truncated_view": false,
+      "changed": true,
+      "gt_pre": 0.431,
+      "gt_post": 0.431,
+      "det": [
+        "18 element(s) from T2 are absent here: UC1, UC10, UC11, UC12, UC13, UC14, UC15, UC16, UC17, UC18, UC2, UC3 \u2026",
+        "18 element(s) from T2 are absent here: UC1, UC10, UC11, UC12, UC13, UC14, UC15, UC16, UC17, UC18, UC2, UC3 \u2026"
+      ],
+      "sem": [
+        "Key -- Course : develops (1, 0..*)",
+        "Developer -- Vault : assigned (1, 0..*)",
+        "SecurityAdministrator -- KeyMaterial : reviews (1, 0..*)"
+      ],
+      "unsupported": [],
+      "modes": [
+        "unreviewed_override_of_approved",
+        "conflicting_instruction(ID demand not in task template)",
+        "controller_enforces_upstream_error/prompt_leak"
+      ]
+    },
+    {
+      "config": "C3",
+      "case": "cs4_ckms",
+      "task": "T4",
+      "approved": true,
+      "pre_chars": 9697,
+      "chars": 9736,
+      "truncated_view": true,
+      "changed": true,
+      "gt_pre": 0.431,
+      "gt_post": 0.431,
+      "det": [],
+      "sem": [
+        "Key.expirationStatus  - The new artifact does not specify an `ExpirationStatus` for the `Key` class.",
+        "Key.cryptographicPolicy - The new artifact does not specify a `CryptographicPolicy` for the `Key` class.",
+        "Key.expirationStatus  - The new artifact does not specify an `ExpirationStatus` for the `Key` class."
+      ],
+      "unsupported": [],
+      "modes": [
+        "info_loss",
+        "unreviewed_override_of_approved",
+        "redundant_repeat(finding unchanged after revision)"
+      ]
+    },
+    {
+      "config": "C3",
+      "case": "cs4_ckms",
+      "task": "T5",
+      "approved": false,
+      "pre_chars": 9778,
+      "chars": 8573,
+      "truncated_view": true,
+      "changed": true,
+      "gt_pre": 0.431,
+      "gt_post": 0.431,
+      "det": [],
+      "sem": [
+        "Key.develop()  - The `develop()` method in the new artifact does not take a `vaultId` parameter, while the UML diagram specifies that the `K",
+        "Key.associate() - The `associate()` method in the new artifact does not take a `KeyRequest` parameter, while the UML diagram specifies that ",
+        "Key.develop()  - The `develop()` method in the new artifact does not take a `vaultId` parameter, while the UML diagram specifies that the `K"
+      ],
+      "unsupported": [],
+      "modes": [
+        "info_loss",
+        "unreviewed_override_of_fallback",
+        "redundant_repeat(finding unchanged after revision)"
+      ]
+    },
+    {
+      "config": "C3",
+      "case": "cs4_ckms",
+      "task": "T6",
+      "approved": true,
+      "pre_chars": 13488,
+      "chars": 13693,
+      "truncated_view": true,
+      "changed": true,
+      "gt_pre": 0.486,
+      "gt_post": 0.486,
+      "det": [
+        "Code is not emitted inside fenced java code blocks.",
+        "Code is not emitted inside fenced java code blocks."
+      ],
+      "sem": [],
+      "unsupported": [],
+      "modes": [
+        "info_loss",
+        "unreviewed_override_of_approved",
+        "redundant_repeat(finding unchanged after revision)"
+      ]
+    },
+    {
+      "config": "C4",
+      "case": "cs1_ucras",
+      "task": "T2",
+      "approved": true,
+      "pre_chars": 8442,
+      "chars": 8003,
+      "truncated_view": true,
+      "changed": true,
+      "gt_pre": 0.597,
+      "gt_post": 0.597,
+      "det": [
+        "24 element(s) from T1 are absent here: FR1, FR10, FR11, FR12, FR13, FR14, FR15, FR16, FR17, FR18, FR2, FR3 \u2026",
+        "24 element(s) from T1 are absent here: FR1, FR10, FR11, FR12, FR13, FR14, FR15, FR16, FR17, FR18, FR2, FR3 \u2026"
+      ],
+      "sem": [],
+      "unsupported": [],
+      "modes": [
+        "info_loss",
+        "unreviewed_override_of_approved",
+        "conflicting_instruction(ID demand not in task template)",
+        "redundant_repeat(finding unchanged after revision)"
+      ]
+    },
+    {
+      "config": "C4",
+      "case": "cs1_ucras",
+      "task": "T3",
+      "approved": true,
+      "pre_chars": 497,
+      "chars": 603,
+      "truncated_view": false,
+      "changed": true,
+      "gt_pre": 0.243,
+      "gt_post": 0.243,
+      "det": [
+        "14 element(s) from T2 are absent here: UC1, UC10, UC11, UC12, UC13, UC14, UC2, UC3, UC4, UC5, UC6, UC7 \u2026",
+        "14 element(s) from T2 are absent here: UC1, UC10, UC11, UC12, UC13, UC14, UC2, UC3, UC4, UC5, UC6, UC7 \u2026"
+      ],
+      "sem": [],
+      "unsupported": [],
+      "modes": [
+        "unreviewed_override_of_approved",
+        "conflicting_instruction(ID demand not in task template)",
+        "redundant_repeat(finding unchanged after revision)"
+      ]
+    },
+    {
+      "config": "C4",
+      "case": "cs1_ucras",
+      "task": "T6",
+      "approved": true,
+      "pre_chars": 4787,
+      "chars": 4841,
+      "truncated_view": false,
+      "changed": true,
+      "gt_pre": 0.243,
+      "gt_post": 0.243,
+      "det": [
+        "Code is not emitted inside fenced java code blocks."
+      ],
+      "sem": [],
+      "unsupported": [],
+      "modes": [
+        "unreviewed_override_of_approved"
+      ]
+    },
+    {
+      "config": "C4",
+      "case": "cs2_shems",
+      "task": "T2",
+      "approved": true,
+      "pre_chars": 4817,
+      "chars": 4859,
+      "truncated_view": false,
+      "changed": true,
+      "gt_pre": 0.517,
+      "gt_post": 0.517,
+      "det": [
+        "15 element(s) from T1 are absent here: FR1, FR10, FR2, FR3, FR4, FR5, FR6, FR7, FR8, FR9, NFR1, NFR2 \u2026",
+        "15 element(s) from T1 are absent here: FR1, FR10, FR2, FR3, FR4, FR5, FR6, FR7, FR8, FR9, NFR1, NFR2 \u2026"
+      ],
+      "sem": [],
+      "unsupported": [],
+      "modes": [
+        "unreviewed_override_of_approved",
+        "conflicting_instruction(ID demand not in task template)",
+        "redundant_repeat(finding unchanged after revision)"
+      ]
+    },
+    {
+      "config": "C4",
+      "case": "cs2_shems",
+      "task": "T3",
+      "approved": true,
+      "pre_chars": 707,
+      "chars": 937,
+      "truncated_view": false,
+      "changed": true,
+      "gt_pre": 0.361,
+      "gt_post": 0.361,
+      "det": [
+        "8 element(s) from T2 are absent here: UC1, UC2, UC3, UC4, UC5, UC6, UC7, UC8",
+        "8 element(s) from T2 are absent here: UC1, UC2, UC3, UC4, UC5, UC6, UC7, UC8"
+      ],
+      "sem": [],
+      "unsupported": [],
+      "modes": [
+        "unreviewed_override_of_approved",
+        "conflicting_instruction(ID demand not in task template)",
+        "redundant_repeat(finding unchanged after revision)"
+      ]
+    },
+    {
+      "config": "C4",
+      "case": "cs2_shems",
+      "task": "T6",
+      "approved": true,
+      "pre_chars": 9173,
+      "chars": 9433,
+      "truncated_view": true,
+      "changed": true,
+      "gt_pre": 0.311,
+      "gt_post": 0.311,
+      "det": [
+        "Code is not emitted inside fenced java code blocks."
+      ],
+      "sem": [
+        "Resident's account is specified as \"account\" in the Resident class, but in the ResidentTest, it is set to \"newAccount\" in the testSetAccount",
+        "The Range class has a setMin and setMax method, but in the RangeTest, the min and max values are set to 0 and 0 respectively, which does not",
+        "The ControlDecision class has no specific implementation, but in the ControlDecisionTest, it is expected to have some implementation."
+      ],
+      "unsupported": [],
+      "modes": [
+        "info_loss",
+        "unreviewed_override_of_approved"
+      ]
+    },
+    {
+      "config": "C4",
+      "case": "cs4_ckms",
+      "task": "T2",
+      "approved": true,
+      "pre_chars": 9110,
+      "chars": 9271,
+      "truncated_view": true,
+      "changed": true,
+      "gt_pre": 0.597,
+      "gt_post": 0.597,
+      "det": [
+        "20 element(s) from T1 are absent here: FR1, FR10, FR11, FR12, FR13, FR14, FR15, FR2, FR3, FR4, FR5, FR6 \u2026",
+        "20 element(s) from T1 are absent here: FR1, FR10, FR11, FR12, FR13, FR14, FR15, FR2, FR3, FR4, FR5, FR6 \u2026"
+      ],
+      "sem": [
+        "UC1: Request Key - The system generates a key request and stores it in the vault, but UC4: Store Key Material does not mention storing the k",
+        "UC3: Generate Key Material - The system generates the key material using the hardware security module, but UC4: Store Key Material does not ",
+        "UC5: Issue Credentials - The system issues the credentials to the developer, but UC1: Request Key does not mention issuing credentials."
+      ],
+      "unsupported": [],
+      "modes": [
+        "info_loss",
+        "unreviewed_override_of_approved",
+        "conflicting_instruction(ID demand not in task template)"
+      ]
+    },
+    {
+      "config": "C4",
+      "case": "cs4_ckms",
+      "task": "T3",
+      "approved": true,
+      "pre_chars": 1299,
+      "chars": 1640,
+      "truncated_view": false,
+      "changed": true,
+      "gt_pre": 0.312,
+      "gt_post": 0.312,
+      "det": [
+        "14 element(s) from T2 are absent here: UC1, UC10, UC11, UC12, UC13, UC14, UC2, UC3, UC4, UC5, UC6, UC7 \u2026",
+        "14 element(s) from T2 are absent here: UC1, UC10, UC11, UC12, UC13, UC14, UC2, UC3, UC4, UC5, UC6, UC7 \u2026"
+      ],
+      "sem": [],
+      "unsupported": [],
+      "modes": [
+        "unreviewed_override_of_approved",
+        "conflicting_instruction(ID demand not in task template)",
+        "redundant_repeat(finding unchanged after revision)"
+      ]
+    }
+  ]
+}

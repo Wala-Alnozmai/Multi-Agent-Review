@@ -1,0 +1,231 @@
+{
+  "case_study": "cs2_shems",
+  "config": "c1_homogeneous",
+  "seed": 1,
+  "completeness": 0.3125,
+  "consistency": 0.437,
+  "completeness_items": [
+    {
+      "id": "FR1",
+      "text": "Residents can view real-time generation, consumption, and battery state of charge.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR2",
+      "text": "Residents can set comfort and cost preferences (temperature range, daily spend cap, EV charge-before time).",
+      "symbol_hit": true,
+      "judge_hit": false,
+      "score": 1.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR3",
+      "text": "The system forecasts near-term solar generation and household demand.",
+      "symbol_hit": true,
+      "judge_hit": false,
+      "score": 1.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR4",
+      "text": "The system ingests real-time tariff signals from the utility.",
+      "symbol_hit": true,
+      "judge_hit": false,
+      "score": 1.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR5",
+      "text": "The system optimizes appliance scheduling, shifting deferable loads to low-tariff or high-generation windows.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR6",
+      "text": "The battery is charged from solar surplus or cheap grid power and discharged during high-tariff peaks.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR7",
+      "text": "Residents can override an automatic schedule at any time.",
+      "symbol_hit": true,
+      "judge_hit": false,
+      "score": 1.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR8",
+      "text": "Overrides are logged and expire after the current optimization window unless pinned.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR9",
+      "text": "The system applies control decisions to appliances and the battery.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR10",
+      "text": "The system detects anomalies (consumption spikes, inverter faults, battery degradation) and alerts residents.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR11",
+      "text": "The system maintains an audit log of all control decisions and energy flows.",
+      "symbol_hit": true,
+      "judge_hit": false,
+      "score": 1.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR12",
+      "text": "The system produces daily summaries (self-sufficiency ratio, cost saved, carbon avoided).",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "NFR1",
+      "text": "Device control requires authenticated resident credentials.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "NFR2",
+      "text": "Third-party integrations use scoped tokens with explicit consent; no long-term secret storage.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "NFR3",
+      "text": "The system operates safely within hard physical constraints (battery SOC limits, grid export limits).",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "NFR4",
+      "text": "The system operates autonomously and continuously without human intervention.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    }
+  ],
+  "consistency_detail": {
+    "concepts_total": 10,
+    "concepts_in_code": [
+      "TariffSignal",
+      "Forecast"
+    ],
+    "concepts_missing": [
+      "Household",
+      "SolarPanel",
+      "Battery",
+      "Appliance",
+      "Schedule",
+      "ControlDecision",
+      "AnomalyAlert",
+      "AuditLog"
+    ],
+    "operations_total": 9,
+    "operations_in_code": [
+      "overrideSchedule"
+    ],
+    "operations_missing": [
+      "getRealTimeState",
+      "setPreferences",
+      "optimizeSchedule",
+      "applyControlDecision",
+      "detectAnomaly",
+      "ingestTariff",
+      "ingestForecast",
+      "getDailySummary"
+    ],
+    "design_classes_total": 9,
+    "design_classes_in_code": [
+      "Overrides",
+      "Preferences",
+      "Resident",
+      "Utility",
+      "UtilityTariff",
+      "UtilityTariffAPI",
+      "UtilityTariffSignals",
+      "WeatherForecast",
+      "WeatherForecastAPI"
+    ],
+    "design_classes_missing": [],
+    "concept_trace": 0.2,
+    "operation_trace": 0.1111,
+    "design_trace": 1.0
+  },
+  "task_validity": {
+    "T1": 1.0,
+    "T2": 1.0,
+    "T3": 1.0,
+    "T4": 1.0,
+    "T5": 1.0,
+    "T6": 1.0
+  },
+  "build": {
+    "main_files": [
+      "Overrides.java",
+      "Preferences.java",
+      "Resident.java",
+      "Utility.java",
+      "UtilityTariff.java",
+      "UtilityTariffAPI.java",
+      "UtilityTariffSignals.java",
+      "WeatherForecast.java",
+      "WeatherForecastAPI.java"
+    ],
+    "test_files": [
+      "OverridesTest.java",
+      "PreferencesTest.java",
+      "ResidentTest.java",
+      "UtilityTariffAPITest.java",
+      "UtilityTariffSignalsTest.java",
+      "UtilityTariffTest.java",
+      "UtilityTest.java",
+      "WeatherForecastAPITest.java",
+      "WeatherForecastTest.java"
+    ],
+    "compile_ok": false,
+    "compile_errors": 18,
+    "compile_log": "[ERROR] COMPILATION ERROR : \n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c1_homogeneous/cs2_shems/seed1-20261005-171601-648507/java/src/main/java/shems/Overrides.java:[13,1] class, interface, enum, or record expected\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c1_homogeneous/cs2_shems/seed1-20261005-171601-648507/java/src/main/java/shems/Overrides.java:[15,1] class, interface, enum, or record expected\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c1_homogeneous/cs2_shems/seed1-20261005-171601-648507/java/src/main/java/shems/Preferences.java:[13,1] class, interface, enum, or record expected\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c1_homogeneous/cs2_shems/seed1-20261005-171601-648507/java/src/main/java/shems/Resident.java:[38,1] class, interface, enum, or record expected\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c1_homogeneous/cs2_shems/seed1-20261005-171601-648507/java/src/main/java/shems/Utility.java:[13,1] class, interface, enum, or record expected\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c1_homogeneous/cs2_shems/seed1-20261005-171601-648507/java/src/main/java/shems/UtilityTariff.java:[13,1] class, interface, enum, or record expected\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c1_homogeneous/cs2_shems/seed1-20261005-171601-648507/java/src/main/java/shems/UtilityTariffAPI.java:[13,1] class, interface, enum, or record expected\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c1_homogeneous/cs2_shems/seed1-20261005-171601-648507/java/src/main/java/shems/WeatherForecast.java:[13,1] class, interface, enum, or record expected\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c1_homogeneous/cs2_shems/seed1-20261005-171601-648507/java/src/main/java/shems/WeatherForecastAPI.java:[13,1] class, interface, enum, or record expected\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.13.0:compile (default-compile) on project shems: Compilation failure: Compilation failure: \n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c1_homogeneous/cs2_shems/seed1-20261005-171601-648507/java/src/main/java/shems/Overrides.java:[13,1] class, interface, enum, or record expected\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c1_homogeneous/cs2_shems/seed1-20261005-171601-648507/java/src/main/java/shems/Overrides.java:[15,1] class, interface, enum, or record expected\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c1_homogeneous/cs2_shems/seed1-20261005-171601-648507/java/src/main/java/shems/Preferences.java:[13,1] class, interface, enum, or record expected\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c1_homogeneous/cs2_shems/seed1-20261005-171601-648507/java/src/main/java/shems/Resident.java:[38,1] class, interface, enum, or record expected\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c1_homogeneous/cs2_shems/seed1-20261005-171601-648507/java/src/main/java/shems/Utility.java:[13,1] class, interface, enum, or record expected\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c1_homogeneous/cs2_shems/seed1-20261005-171601-648507/java/src/main/java/shems/UtilityTariff.java:[13,1] class, interface, enum, or record expected\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c1_homogeneous/cs2_shems/seed1-20261005-171601-648507/java/src/main/java/shems/UtilityTariffAPI.java:[13,1] class, interface, enum, or record expected\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c1_homogeneous/cs2_shems/seed1-20261005-171601-648507/java/src/main/java/shems/WeatherForecast.java:[13,1] class, interface, enum, or record expected\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c1_homogeneous/cs2_shems/seed1-20261005-171601-648507/java/src/main/java/shems/WeatherForecastAPI.java:[13,1] class, interface, enum, or record expected\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+    "tests_ran": false,
+    "tests_total": 0,
+    "tests_failed": 0,
+    "tests_errors": 0,
+    "tests_skipped": 0,
+    "test_log": "",
+    "acceptance_ran": false,
+    "acceptance_total": 0,
+    "acceptance_failed": 0,
+    "acceptance_errors": 0,
+    "acceptance_log": "main sources did not compile; acceptance suite could not run",
+    "acceptance_failures": []
+  }
+}

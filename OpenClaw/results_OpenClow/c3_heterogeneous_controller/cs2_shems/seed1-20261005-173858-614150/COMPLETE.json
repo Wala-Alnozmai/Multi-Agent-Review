@@ -1,0 +1,33 @@
+{
+ "validated_at": "2026-12-05T14:30:30.809825-05:00",
+ "sha256": {
+  "artifact_flow.json": "044eac9aa649fae3798e05223fc8e0b09e87490d762da7157851eee145a41ee3",
+  "artifacts/T1_use_case_model.md": "a8ceb6fc86e9de69b9318a11d5c7371cdb4229f33afad54748d408a96032ccd3",
+  "artifacts/T2_use_case_spec.md": "c130a49d5f2b6b51e53c05a2a3052579635c5ecbe2440dbc910a99bf8cbe2d48",
+  "artifacts/T3_domain_model.md": "cf658dd45ee2e87155d41fa40cb91fee8c1a008636a493b8482829613d1b32fb",
+  "artifacts/T4_design_model.md": "1d2cb0dcb66822f0a71072d7e6529a94812bb09bad699a3de6d7f1bd665b8bad",
+  "artifacts/T5_implementation.md": "ca8a683d71a734139c491141cea18d1c4a8747f0b0852ac7ad76b46837e107af",
+  "artifacts/T6_tests.md": "eaf34749e29877c6909a9a322406c7da4cd6433ae4129a1dd1ac372a435a73ee",
+  "audit_hashes.json": "7067d358b24d0cb6088cc65777fff8e38188e3a873038d3973d976fb90f97dfe",
+  "build.json": "cfdff1a35131f2a4fc0a4524cfd84797c44f2a27966854e6ef6f2aa1bc2e225d",
+  "controller_ledger.json": "f4b3f2e87e0eec5230cb3944823d6a794671d9813eab3bb3db840ae6cb845540",
+  "evaluation.json": "e37c6b81ed4ed985228759e115e09914f353d3961ab1774e95af54d40a2cfaa3",
+  "java/pom.xml": "9a1091972c022ea2a3ffac33a2b9fc0c15f01209f14e45a1460e955357abb2a6",
+  "java/src/main/java/shems/Preference.java": "cdebccf5c7b6195aea5f60cefd8c2f8742dd86af3a8d28839133d7e6c1146c55",
+  "java/src/main/java/shems/Resident.java": "973919aa021b7dc834406b235b85a2bc9b1da46e2c2f192db2b58d21cee65e66",
+  "java/src/test/java/shems/AnomalyTest.java": "41eee55d04a5e44cc87758d34fe81419df01419b70d9e5089b2dda935b0068c1",
+  "java/src/test/java/shems/CourseTest.java": "be954ed90bbcbd569a59b42b8b0660c219052e272661af4b9df748a400be3ab9",
+  "java/src/test/java/shems/PreferenceTest.java": "7043e03f7026b7d90c1fc4ffe54bc87ab13d8e32844dce53c98078521c24346c",
+  "java/src/test/java/shems/RealTimeDataTest.java": "7a6534970c54be511ccd1106673749c2c358a493dc3ba3430ce23c1c7f07bb2e",
+  "java/src/test/java/shems/RegistrationTest.java": "bd9f9e2164aa05312a038df5193bd48e38e00b8fec4121a629c139eb0bfc4316",
+  "java/src/test/java/shems/ResidentServiceTest.java": "f749cc67287e39b083b4c4be3f874debd10ddb2e771fe668efada15c15e657f0",
+  "java/src/test/java/shems/ResidentTest.java": "2a22a3fad2c5ca0aa91b4108e886d0609d628f795b7177e613c1195d05f3189c",
+  "java/src/test/java/shems/SystemTest.java": "955b55f4f631fd5001c987086bbe99019c1de96f0b371057bb002d7d8d76dad6",
+  "manifest.json": "29c4a5708c680cf5efda58af83c7e1806f7c9523326dfb37977482348a6b078b",
+  "model_calls.jsonl": "46fb7193959c816b426d2968a194c716a8c85c3b8049357917d8d9a404abb7e4",
+  "orchestrator_report.json": "27c444caa604909ced8ed7c288bd8e18e5cbdd8d5d6139fbc76a793e8d933fa1",
+  "run.log": "3f635bea0cc8fbde76d431d59a538a54f3092d385ad6a64117e6e0e4ef1382f2",
+  "trace.json": "feb39eeb30b88cd466b06812d2e37115048f8aa7e59132eb51a02d43cf298e50",
+  "validation.json": "b1c942dfedf8180e02e27b8e789ae45eee7fdb1cbc894d8c88b47c899cc14d0b"
+ }
+}

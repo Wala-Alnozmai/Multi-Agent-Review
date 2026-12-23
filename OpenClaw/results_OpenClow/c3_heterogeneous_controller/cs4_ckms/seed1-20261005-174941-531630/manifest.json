@@ -1,0 +1,1109 @@
+{
+  "config_name": "c3_heterogeneous_controller",
+  "config": {
+    "name": "c3_heterogeneous_controller",
+    "label": "C3 \u2014 Heterogeneous with controller",
+    "description": "Identical task-specialised model assignment to C2 (Granite 3.3 8B for requirements T1-T2, Mistral 7B for design T3-T4, DeepSeek-Coder 6.7B for implementation T5, Qwen2.5-Coder 7B Instruct for testing T6), plus a Gemma 2 9B controller agent that maintains an artifact ledger and performs cross-phase consistency checking before artifacts advance. Controller presence is the only difference from C2.\n",
+    "model_defaults": {
+      "provider": "ollama",
+      "base_url": "http://127.0.0.1:11439",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "num_ctx": 8192,
+      "max_tokens": 4096
+    },
+    "models": {
+      "T1": "granite3.3:8b",
+      "T2": "granite3.3:8b",
+      "T3": "mistral:7b",
+      "T4": "mistral:7b",
+      "T5": "deepseek-coder:6.7b",
+      "T6": "qwen2.5-coder:7b-instruct-q4_K_M"
+    },
+    "controller": {
+      "model": "gemma2:9b-instruct-q6_K",
+      "temperature": 0.0
+    },
+    "judge": null,
+    "task_set": "six_step",
+    "orchestrator_mode": true,
+    "orchestrator_policy": {
+      "max_revision_rounds": 2,
+      "enforce_handoff_contracts": true,
+      "fail_fast": false
+    },
+    "review": {
+      "max_iterations": 5,
+      "max_retries": 5,
+      "upstream_char_limit": null
+    },
+    "controller_policy": {
+      "max_consistency_rounds": 2,
+      "checks": [
+        "traceability",
+        "schema",
+        "cross_phase"
+      ]
+    }
+  },
+  "config_fingerprint": "d5874a6b4a08",
+  "case_study": "cs4_ckms",
+  "seed": 1,
+  "status": "complete",
+  "protocol": {
+    "OpenClaw_commit": "439334127f012e1ee0685acd5dba288e459af0ec",
+    "config": {
+      "name": "c3_heterogeneous_controller",
+      "label": "C3 \u2014 Heterogeneous with controller",
+      "description": "Identical task-specialised model assignment to C2 (Granite 3.3 8B for requirements T1-T2, Mistral 7B for design T3-T4, DeepSeek-Coder 6.7B for implementation T5, Qwen2.5-Coder 7B Instruct for testing T6), plus a Gemma 2 9B controller agent that maintains an artifact ledger and performs cross-phase consistency checking before artifacts advance. Controller presence is the only difference from C2.\n",
+      "models": {
+        "T1": {
+          "model": "granite3.3:8b",
+          "base_url": "http://127.0.0.1:11439",
+          "provider": "ollama",
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "seed": null,
+          "num_ctx": 8192,
+          "max_tokens": 4096
+        },
+        "T2": {
+          "model": "granite3.3:8b",
+          "base_url": "http://127.0.0.1:11439",
+          "provider": "ollama",
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "seed": null,
+          "num_ctx": 8192,
+          "max_tokens": 4096
+        },
+        "T3": {
+          "model": "mistral:7b",
+          "base_url": "http://127.0.0.1:11439",
+          "provider": "ollama",
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "seed": null,
+          "num_ctx": 8192,
+          "max_tokens": 4096
+        },
+        "T4": {
+          "model": "mistral:7b",
+          "base_url": "http://127.0.0.1:11439",
+          "provider": "ollama",
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "seed": null,
+          "num_ctx": 8192,
+          "max_tokens": 4096
+        },
+        "T5": {
+          "model": "deepseek-coder:6.7b",
+          "base_url": "http://127.0.0.1:11439",
+          "provider": "ollama",
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "seed": null,
+          "num_ctx": 8192,
+          "max_tokens": 4096
+        },
+        "T6": {
+          "model": "qwen2.5-coder:7b-instruct-q4_K_M",
+          "base_url": "http://127.0.0.1:11439",
+          "provider": "ollama",
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "seed": null,
+          "num_ctx": 8192,
+          "max_tokens": 4096
+        }
+      },
+      "controller": {
+        "model": "gemma2:9b-instruct-q6_K",
+        "base_url": "http://127.0.0.1:11439",
+        "provider": "ollama",
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": null,
+        "num_ctx": 8192,
+        "max_tokens": 4096
+      },
+      "max_iterations": 5,
+      "max_retries": 5,
+      "upstream_char_limit": null,
+      "judge": null,
+      "controller_policy": {
+        "max_consistency_rounds": 2,
+        "checks": [
+          "traceability",
+          "schema",
+          "cross_phase"
+        ]
+      },
+      "task_set": "six_step",
+      "orchestrator_mode": true,
+      "orchestrator_policy": {
+        "max_revision_rounds": 2,
+        "enforce_handoff_contracts": true,
+        "fail_fast": false
+      },
+      "raw": {
+        "name": "c3_heterogeneous_controller",
+        "label": "C3 \u2014 Heterogeneous with controller",
+        "description": "Identical task-specialised model assignment to C2 (Granite 3.3 8B for requirements T1-T2, Mistral 7B for design T3-T4, DeepSeek-Coder 6.7B for implementation T5, Qwen2.5-Coder 7B Instruct for testing T6), plus a Gemma 2 9B controller agent that maintains an artifact ledger and performs cross-phase consistency checking before artifacts advance. Controller presence is the only difference from C2.\n",
+        "model_defaults": {
+          "provider": "ollama",
+          "base_url": "http://127.0.0.1:11439",
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "num_ctx": 8192,
+          "max_tokens": 4096
+        },
+        "models": {
+          "T1": "granite3.3:8b",
+          "T2": "granite3.3:8b",
+          "T3": "mistral:7b",
+          "T4": "mistral:7b",
+          "T5": "deepseek-coder:6.7b",
+          "T6": "qwen2.5-coder:7b-instruct-q4_K_M"
+        },
+        "controller": {
+          "model": "gemma2:9b-instruct-q6_K",
+          "temperature": 0.0
+        },
+        "judge": null,
+        "task_set": "six_step",
+        "orchestrator_mode": true,
+        "orchestrator_policy": {
+          "max_revision_rounds": 2,
+          "enforce_handoff_contracts": true,
+          "fail_fast": false
+        },
+        "review": {
+          "max_iterations": 5,
+          "max_retries": 5,
+          "upstream_char_limit": null
+        },
+        "controller_policy": {
+          "max_consistency_rounds": 2,
+          "checks": [
+            "traceability",
+            "schema",
+            "cross_phase"
+          ]
+        }
+      }
+    },
+    "case": {
+      "key": "cs4_ckms",
+      "system_description": "The Cryptographic Key Management System (CKMS) enables secure key lifecycle\nmanagement for development teams in a multi-tenant cloud environment. Developers\nrequest cryptographic keys and certificates for their applications, specifying\nkey type (symmetric, asymmetric), algorithm (AES-256, RSA-4096, ECDSA-P256),\nintended use (data encryption, digital signing, authentication), and rotation\nschedule. Each request includes a business justification and the application\nidentifier that will use the key.\n\nSecurity administrators review key requests, approve or deny them based on\nthe organization's cryptographic policy, and assign keys to designated key\nvaults partitioned by environment (development, staging, production). Once\napproved, the system generates the key material using a hardware security module,\nstores it in the vault with access controls, and issues credentials to the\nrequesting developer. Keys are never transmitted in plaintext; developers\nreceive vault access tokens scoped to their application and environment.\n\nAll keys have mandatory expiration dates determined by their algorithm and use\ncase. The system enforces a minimum 90-day advance notice before expiration\nand queues automatic rotation for keys configured with rotation schedules.\nDevelopers can request early rotation or revocation through the system.\nSecurity administrators review revocation requests, approve high-risk\nrevocations immediately, and the system invalidates the key, updates the\nrevocation list, and notifies all applications currently accessing it.\n\nDevelopers access active keys only through the vault API using their scoped\ntokens; direct key export is prohibited for production keys. They can view\ntheir application's assigned keys, expiration dates, usage logs, and pending\nrequests. Security administrators manage the cryptographic policy, configure\nvault partitions, suspend developer access when a security incident is\ndetected, and approve emergency key operations. Auditors have read-only access\nto all key operations, access logs, policy changes, and administrator actions\nfor compliance reporting.\n\nThe system authenticates developers through the organization's identity provider\nand administrators through multi-factor hardware tokens. It maintains a\ntamper-evident audit log recording every key generation, access, rotation,\nrevocation, policy change, and access-control modification with cryptographic\ntimestamps. At the end of each compliance period, the system archives key\nmetadata, generates usage and compliance reports (unexpired keys per vault,\nrotation adherence rate, access-denial events), and exports audit logs for\nexternal review. Key generation, rotation, and revocation operations are\natomic so that an application never receives a key in an intermediate or\ninconsistent state.",
+      "ground_truth": {
+        "key": "cs3_ckms",
+        "name": "Cryptographic Key Management System",
+        "java_package": "ckms",
+        "actors": [
+          {
+            "name": "Developer",
+            "aliases": [
+              "developer",
+              "dev",
+              "application developer"
+            ]
+          },
+          {
+            "name": "Security Administrator",
+            "aliases": [
+              "security administrator",
+              "security admin",
+              "admin",
+              "sec admin"
+            ]
+          },
+          {
+            "name": "Auditor",
+            "aliases": [
+              "auditor",
+              "compliance auditor",
+              "security auditor"
+            ]
+          }
+        ],
+        "requirements": [
+          {
+            "id": "FR1",
+            "text": "Developers can browse the key catalog and view key metadata, expiration dates, and usage restrictions.",
+            "symbols": [
+              [
+                "browseKeys",
+                "catalog",
+                "listKeys",
+                "viewKeyMetadata"
+              ]
+            ],
+            "judge": "Does the code let a developer browse or list keys and view their metadata?"
+          },
+          {
+            "id": "FR2",
+            "text": "Developers can request a cryptographic key by specifying type, algorithm, use case, and rotation schedule.",
+            "symbols": [
+              [
+                "requestKey",
+                "createKeyRequest",
+                "KeyRequest"
+              ]
+            ],
+            "judge": "Can a developer submit a key request with the required parameters?"
+          },
+          {
+            "id": "FR3",
+            "text": "Security administrators review and approve or deny key requests based on cryptographic policy.",
+            "symbols": [
+              [
+                "reviewKeyRequest",
+                "approveRequest",
+                "denyRequest",
+                "decide"
+              ]
+            ],
+            "judge": "Can an administrator approve or deny a key request?"
+          },
+          {
+            "id": "FR4",
+            "text": "Approved keys are generated using a hardware security module and stored in a designated vault partition.",
+            "symbols": [
+              [
+                "generateKey",
+                "storeKey",
+                "Vault",
+                "hsm"
+              ]
+            ],
+            "judge": "Does key generation involve an HSM and storage in a vault partition?"
+          },
+          {
+            "id": "FR5",
+            "text": "Keys have mandatory expiration dates; the system enforces 90-day advance notice and queues automatic rotation.",
+            "symbols": [
+              [
+                "expirationDate",
+                "rotationSchedule",
+                "queueRotation",
+                "notifyExpiration"
+              ]
+            ],
+            "judge": "Does the code enforce expiration dates and queue rotation with advance notice?"
+          },
+          {
+            "id": "FR6",
+            "text": "Developers can request early key rotation or revocation through the system.",
+            "symbols": [
+              [
+                "requestRotation",
+                "requestRevocation",
+                "rotateKey",
+                "revokeKey"
+              ]
+            ],
+            "judge": "Can a developer request rotation or revocation of a key?"
+          },
+          {
+            "id": "FR7",
+            "text": "Security administrators approve revocations, invalidate keys, update revocation lists, and notify affected applications.",
+            "symbols": [
+              [
+                "approveRevocation",
+                "invalidateKey",
+                "RevocationList",
+                "notifyApplications"
+              ]
+            ],
+            "judge": "Does revocation invalidate the key, update the revocation list, and notify applications?"
+          },
+          {
+            "id": "FR8",
+            "text": "Developers access keys only through scoped vault API tokens; direct export is prohibited for production keys.",
+            "symbols": [
+              [
+                "vaultToken",
+                "scopedAccess",
+                "accessKey",
+                "exportProhibited"
+              ]
+            ],
+            "judge": "Is key access restricted to scoped tokens with export prohibition for production?"
+          },
+          {
+            "id": "FR9",
+            "text": "Developers can view their assigned keys, expiration dates, usage logs, and pending requests.",
+            "symbols": [
+              [
+                "viewAssignedKeys",
+                "usageLogs",
+                "getKeyStatus",
+                "pendingRequests"
+              ]
+            ],
+            "judge": "Can a developer view their assigned keys, logs, and request status?"
+          },
+          {
+            "id": "FR10",
+            "text": "Security administrators can suspend developer access when a security incident is detected.",
+            "symbols": [
+              [
+                "suspendAccess",
+                "suspendDeveloper",
+                "accessSuspended",
+                "securityIncident"
+              ]
+            ],
+            "judge": "Can an administrator suspend a developer's key access?"
+          },
+          {
+            "id": "FR11",
+            "text": "Security administrators manage the cryptographic policy and configure vault partitions.",
+            "symbols": [
+              [
+                "manageCryptoPolicy",
+                "CryptoPolicy",
+                "configureVault",
+                "VaultPartition"
+              ]
+            ],
+            "judge": "Can administrators define cryptographic policy and configure vault partitions?"
+          },
+          {
+            "id": "FR12",
+            "text": "Auditors have read-only access to all key operations, access logs, policy changes, and administrator actions.",
+            "symbols": [
+              [
+                "auditLog",
+                "viewAuditLog",
+                "readOnlyAccess",
+                "complianceReport"
+              ]
+            ],
+            "judge": "Can auditors view all operations and logs in read-only mode?"
+          },
+          {
+            "id": "FR13",
+            "text": "The system maintains a tamper-evident audit log of every key operation with cryptographic timestamps.",
+            "symbols": [
+              [
+                "tamperEvident",
+                "AuditLog",
+                "cryptoTimestamp",
+                "logOperation"
+              ]
+            ],
+            "judge": "Does every key operation produce a tamper-evident log entry with a cryptographic timestamp?"
+          },
+          {
+            "id": "FR14",
+            "text": "At compliance period end, the system archives metadata and generates usage and compliance reports.",
+            "symbols": [
+              [
+                "archiveMetadata",
+                "complianceReport",
+                "usageReport",
+                "generateReport"
+              ]
+            ],
+            "judge": "Does the code archive key metadata and produce compliance and usage reports?"
+          },
+          {
+            "id": "FR15",
+            "text": "Key operations (generation, rotation, revocation) are atomic so applications never see intermediate states.",
+            "symbols": [
+              [
+                "atomic",
+                "transaction",
+                "synchronized",
+                "consistentState"
+              ]
+            ],
+            "judge": "Are key operations atomic, preventing applications from observing intermediate states?"
+          },
+          {
+            "id": "NFR1",
+            "text": "Developers authenticate through the identity provider; administrators use multi-factor hardware tokens.",
+            "symbols": [
+              [
+                "authenticate",
+                "identityProvider",
+                "mfa",
+                "hardwareToken"
+              ]
+            ],
+            "judge": "Does authentication enforce identity-provider login for developers and MFA for administrators?"
+          },
+          {
+            "id": "NFR2",
+            "text": "Production keys cannot be exported in plaintext; access is vault-API-only with scoped tokens.",
+            "symbols": [
+              [
+                "exportProhibited",
+                "plaintextProhibited",
+                "vaultApiOnly",
+                "scopedToken"
+              ]
+            ],
+            "judge": "Is plaintext export prohibited for production keys, with access restricted to scoped vault tokens?"
+          }
+        ],
+        "concepts": [
+          {
+            "name": "Developer",
+            "aliases": [
+              "developer",
+              "dev"
+            ],
+            "attributes": [
+              "id",
+              "name",
+              "applications",
+              "accessStatus"
+            ]
+          },
+          {
+            "name": "KeyRequest",
+            "aliases": [
+              "keyRequest",
+              "request"
+            ],
+            "attributes": [
+              "requestId",
+              "developerId",
+              "keyType",
+              "algorithm",
+              "useCase",
+              "justification",
+              "status"
+            ]
+          },
+          {
+            "name": "CryptographicKey",
+            "aliases": [
+              "cryptographicKey",
+              "key",
+              "cryptoKey"
+            ],
+            "attributes": [
+              "keyId",
+              "algorithm",
+              "keyType",
+              "createdAt",
+              "expiresAt",
+              "vaultId",
+              "ownerId"
+            ]
+          },
+          {
+            "name": "Vault",
+            "aliases": [
+              "vault",
+              "keyVault"
+            ],
+            "attributes": [
+              "vaultId",
+              "partition",
+              "environment",
+              "keys"
+            ]
+          },
+          {
+            "name": "RotationSchedule",
+            "aliases": [
+              "rotationSchedule",
+              "rotation"
+            ],
+            "attributes": [
+              "keyId",
+              "interval",
+              "lastRotated",
+              "nextRotation"
+            ]
+          },
+          {
+            "name": "RevocationList",
+            "aliases": [
+              "revocationList",
+              "crl",
+              "revokedKeys"
+            ],
+            "attributes": [
+              "listId",
+              "revokedKeyIds",
+              "updatedAt"
+            ]
+          },
+          {
+            "name": "AccessToken",
+            "aliases": [
+              "accessToken",
+              "token",
+              "vaultToken"
+            ],
+            "attributes": [
+              "tokenId",
+              "developerId",
+              "vaultId",
+              "scope",
+              "expiresAt"
+            ]
+          },
+          {
+            "name": "AuditLog",
+            "aliases": [
+              "auditLog",
+              "audit",
+              "log"
+            ],
+            "attributes": [
+              "entryId",
+              "timestamp",
+              "actor",
+              "operation",
+              "keyId",
+              "signature"
+            ]
+          }
+        ],
+        "operations": [
+          {
+            "name": "browseKeys",
+            "aliases": [
+              "browseKeys",
+              "listKeys",
+              "viewKeyMetadata",
+              "getCatalog"
+            ],
+            "returns": "List<CryptographicKey>"
+          },
+          {
+            "name": "requestKey",
+            "aliases": [
+              "requestKey",
+              "createKeyRequest",
+              "submitKeyRequest"
+            ],
+            "returns": "String"
+          },
+          {
+            "name": "reviewKeyRequest",
+            "aliases": [
+              "reviewKeyRequest",
+              "approveRequest",
+              "denyRequest",
+              "decideRequest"
+            ],
+            "returns": "boolean"
+          },
+          {
+            "name": "generateKey",
+            "aliases": [
+              "generateKey",
+              "createKey",
+              "provisionKey"
+            ],
+            "returns": "String"
+          },
+          {
+            "name": "rotateKey",
+            "aliases": [
+              "rotateKey",
+              "requestRotation",
+              "renewKey"
+            ],
+            "returns": "boolean"
+          },
+          {
+            "name": "revokeKey",
+            "aliases": [
+              "revokeKey",
+              "requestRevocation",
+              "invalidateKey"
+            ],
+            "returns": "boolean"
+          },
+          {
+            "name": "accessKey",
+            "aliases": [
+              "accessKey",
+              "getKey",
+              "retrieveKey",
+              "useKey"
+            ],
+            "returns": "boolean"
+          },
+          {
+            "name": "suspendAccess",
+            "aliases": [
+              "suspendAccess",
+              "suspendDeveloper",
+              "blockAccess"
+            ],
+            "returns": "boolean"
+          },
+          {
+            "name": "generateComplianceReport",
+            "aliases": [
+              "generateComplianceReport",
+              "complianceReport",
+              "usageReport",
+              "auditReport"
+            ],
+            "returns": "Report"
+          }
+        ],
+        "invariants": [
+          {
+            "id": "INV1",
+            "text": "A suspended developer cannot request, access, or rotate keys until access is restored.",
+            "judge": "Does every key operation reject suspended developers?"
+          },
+          {
+            "id": "INV2",
+            "text": "A key cannot be accessed after its expiration date or after revocation.",
+            "judge": "Is key access refused when the key is expired or revoked?"
+          },
+          {
+            "id": "INV3",
+            "text": "Production keys cannot be exported in plaintext; all access must use scoped vault tokens.",
+            "judge": "Does the code prohibit plaintext export of production keys and enforce scoped token access?"
+          },
+          {
+            "id": "INV4",
+            "text": "Rotation creates a new key version and invalidates the old one atomically; no intermediate state is visible.",
+            "judge": "Is rotation atomic, with no moment when both old and new keys are in an intermediate state?"
+          },
+          {
+            "id": "INV5",
+            "text": "Every key operation produces a tamper-evident audit log entry with a cryptographic timestamp.",
+            "judge": "Does every generation, access, rotation, and revocation produce a signed audit entry?"
+          }
+        ]
+      }
+    },
+    "files": {
+      ".OpenClow-source/agent/__init__.py": "4b8495cff6ef2502e6cf2f42e384670d5da7a9cfe7d155e4b52fe971afc4c362",
+      ".OpenClow-source/agent/account_usage.py": "ee8e0c618df20293c4ee292f8c4260d2c7ce6bedadd876c24fa5c6cd4b2f7591",
+      ".OpenClow-source/agent/acp_openai_bridge.py": "707f0f37c47f530e156a86b62bba480fb7d1ebaa06d798e9468123c515458354",
+      ".OpenClow-source/agent/activity_tracking.py": "a69ca5301527abadcfc8704298ab51bb84210ceafd01441807dd83bfbc12538e",
+      ".OpenClow-source/agent/agent_init.py": "6c94abccb46c52b6e92123c01e1fda32c69f946d2923785f05106c3ca78d8195",
+      ".OpenClow-source/agent/agent_runtime_helpers.py": "735612c07ffb2d28e5d1ab555578c961e34e7e70fd53404fec574e61954e805a",
+      ".OpenClow-source/agent/anthropic_adapter.py": "5def27c410cf4b2b0a29edbd4465af4f3a5a3115ebaf2e86850290e51dd733cf",
+      ".OpenClow-source/agent/anthropic_credentials.py": "8726b54b55b2676e80497f62bf68fe98f057362fdc89d04c48199499ffd51ca8",
+      ".OpenClow-source/agent/anthropic_endpoints.py": "d1122d23504be73a09ce3e702b475165193f9b4d878fd89f5a5a8709f60a8284",
+      ".OpenClow-source/agent/anthropic_message_convert.py": "72b6928700ff9d8633139541f347331ff8c284dae9e83e49ee9079f1d8cfb981",
+      ".OpenClow-source/agent/anthropic_thinking_policy.py": "8ce8e7f3f1d60f467c0aabff8072123d2fa5985f6a012bf0b77b07e50d185bd3",
+      ".OpenClow-source/agent/anthropic_thinking_replay.py": "706dd4b58caa75e608cf45ed1cc53f6945019c35f008a48facdadf7d283cede4",
+      ".OpenClow-source/agent/api_error_summary.py": "bf0cbc5ec29a9b45ae94c81090b4b4d5f2de6bbfe6ced4989a4bffe36d131f08",
+      ".OpenClow-source/agent/api_request_hooks.py": "0f205b08a859eeca2d433dc619897c3eaba7f92a196b6e8cbae36c37633b5abd",
+      ".OpenClow-source/agent/async_utils.py": "9e2dc6964bd826c1cd0a5b756e2031761933d96da76fc4804064121925f04ee7",
+      ".OpenClow-source/agent/aux_accounting.py": "ac1f30a403f0a7eca417a65df9ef0ce8408bcf2a39a0418fd0c96613e82db615",
+      ".OpenClow-source/agent/auxiliary_async_rebuild.py": "5fbdd5527ac606678dc3fdd23637fa760393a44715516eefeb590cc0fa59d004",
+      ".OpenClow-source/agent/auxiliary_call_outcome.py": "9e35c216af17b9d9e035495fdfb8d7e2d0c5d0201147b2eb88f9d52e144448cc",
+      ".OpenClow-source/agent/auxiliary_client.py": "41d019d18574e69f64c95b8711132f08170db7c2b061e8a56578cdbd41f33cf9",
+      ".OpenClow-source/agent/auxiliary_fallback_recovery.py": "13db853807a0fcd8c4e85997bb342ae7b027068b92522e0d2c0a7ea96a1cec22",
+      ".OpenClow-source/agent/auxiliary_health.py": "2aea19b93fce61812e75f07cddf7fd161640cb8279896d46be3ed5a79039a864",
+      ".OpenClow-source/agent/auxiliary_hooks.py": "f3a8c77e8fbb4c32464255f9f8caeaa6e23f42d4acbd57266b3a41d66f575e10",
+      ".OpenClow-source/agent/auxiliary_local_runtime.py": "20293c7e402dc1baede75b613bf35216ead89a72275c58c901b2c84684de907b",
+      ".OpenClow-source/agent/auxiliary_reasoning_floor.py": "6dd152372713fa95b2687d8c4661e311a19be66ce57c4208ad3f9d1b6f980d54",
+      ".OpenClow-source/agent/auxiliary_structured_output.py": "78df064498598df0fb71c0d8742793e688df852a72b318a111c9c279d5252282",
+      ".OpenClow-source/agent/auxiliary_unavailable.py": "4a798cbb1731f75ed7946da6ff641a6bc35a505e07c1f2a3b7da7c70c8c51d76",
+      ".OpenClow-source/agent/auxiliary_wire.py": "71d44581fef4f675111c97841a8756d0a060f1dfcbc46a33cb726561bf428ad8",
+      ".OpenClow-source/agent/azure_identity_adapter.py": "3cc980bdcdba2b9ffb0f97f4ff08794aeada8f128cbb71638466f5a2dfe76cf6",
+      ".OpenClow-source/agent/backend_identity.py": "632314db21bfe41e17a5fc41a4b81401399af0920b133dddfd24d2917746a859",
+      ".OpenClow-source/agent/background_review.py": "5f6c503f54e87d3fbeb637fbd583371e1eee4c64b72a48b87755f2199360dc86",
+      ".OpenClow-source/agent/battery.py": "cedd819b5011d1b5d327484d5b05aa47ceb7ec6870d2a734f5863a695bb703ac",
+      ".OpenClow-source/agent/bedrock_adapter.py": "1b8446287678082a792cd7f291ab3549aad366cddb02021ccda4984d5baa043f",
+      ".OpenClow-source/agent/billing_links.py": "4693c79ad2c4a692ec8b95632b54c0c3efe5d12ba2304f8a8af7fcfd39e1b37c",
+      ".OpenClow-source/agent/billing_usage.py": "682bb258466966c4afd159edb17c829312fccc24c0c37bb5a811f40d26d359d1",
+      ".OpenClow-source/agent/billing_view.py": "98dba1d561647afeb60973d8624bfc3ee0bec0d10fef0ebb0c914f4b4e0f566f",
+      ".OpenClow-source/agent/bounded_response.py": "69455ccfbcd6aea75a4f652e8c5a30fcbd8e54a20ced2d5498cecb0c64abfd13",
+      ".OpenClow-source/agent/browser_provider.py": "ba4e8959bf0150870be6950669f3f1a18d6ccf7d31bd2e788683f31d4022413e",
+      ".OpenClow-source/agent/browser_registry.py": "61d9df542b2b49027b2ca54755c7dd17bc54975f3b4afc40192652c4779ee29c",
+      ".OpenClow-source/agent/chat_completion_helpers.py": "15c2aa0e7863495546ad1bbaf8ad9c67de12fdbc65f10b91c7f51a210d0a5214",
+      ".OpenClow-source/agent/chat_completion_helpers_relay.py": "8190cf5f559a692a9251a66f05da4198d8672c87808d00b377e704e98a11b7e3",
+      ".OpenClow-source/agent/chat_completion_nonstream.py": "34d4afad0a0c7228a0518eed4a2521ba1a340f509c83784c74abceb56f1becb7",
+      ".OpenClow-source/agent/chat_completion_stream_monitor.py": "8c232eb9e90335ce599b5c8d403c6e369e3fb9e01e78d4a178c517b62da420c5",
+      ".OpenClow-source/agent/chat_completion_wait_notice.py": "26aa4d603687f365729e4d8108efda7be627ea5482fa10c56f225c2a6cbc8c84",
+      ".OpenClow-source/agent/client_lifecycle.py": "5333b2dd5c96427996f060e9c01f6ca86d882cb89a59f60482e2281de8b66d5f",
+      ".OpenClow-source/agent/codex_headers.py": "e9538b41a79fba585c43288ac37a625302d4aaea8d7895f452adab2d836db454",
+      ".OpenClow-source/agent/codex_responses_adapter.py": "0e02447caa7ab5f5807718605b15723926bf5b95a635e9d789e72276e8724927",
+      ".OpenClow-source/agent/codex_runtime.py": "990f010cbb1c3e27ac206182f2ff63737ad586430616d0eee62bc07f8e1178ca",
+      ".OpenClow-source/agent/codex_runtime_history_seed.py": "7ec54e70f0f580814708e25fe18385a080a0adb02ac6c5a821fbec413ca0178e",
+      ".OpenClow-source/agent/coding_context.py": "0147aef1c72851429a5177f60f99a8700d73540fc0a83366724b1dc6b8c5b40d",
+      ".OpenClow-source/agent/command_token_source.py": "3a828b9cb1e6158382042bb2cd2dd129996a391d01f0aba986fe1fa90db52d83",
+      ".OpenClow-source/agent/compaction_display.py": "c5fa589e5db58c877e1cfa8429c592fe91c862dea78f918fe2118cd62cbc7fb8",
+      ".OpenClow-source/agent/compression_facade.py": "81455bb22aaa111d731e7dd8ad513b23cf3ee00d5c741a2872433aa9bbdd9354",
+      ".OpenClow-source/agent/compression_marker.py": "3bee18dc944e95453a42035c2cf1001269974bca0086018176d346c73507c95e",
+      ".OpenClow-source/agent/context_breakdown.py": "04895092a043c28d39301f9be3edc06b718c942aa62f1e3ea2191bb8b8d9c656",
+      ".OpenClow-source/agent/context_compressor.py": "fd1ce1d5173066b20d478c2a36d132c0ae6060d5fe88818e8b88f5ff7d7a93bc",
+      ".OpenClow-source/agent/context_compressor_summary.py": "3eeebd4d584a02147a675bdc8b446f40bef139c018783d942812dcc01407a7fe",
+      ".OpenClow-source/agent/context_engine.py": "1f5a95adf26fc79245566fa3018cf8a3f613a7c837316a4bdaaa43736a56805c",
+      ".OpenClow-source/agent/context_file_sources.py": "bf78e3876f4bca3278d7b08dc0ea86c2ed74a585c088d85be326d14e45017ca3",
+      ".OpenClow-source/agent/context_pin.py": "59163058ee35c5dab1ba2072340fdf557c1975dffdcc4db91333a6760199e9d4",
+      ".OpenClow-source/agent/context_references.py": "d1ff16c377db90fc1c4198ed272e8625dbe92259c15b6fbe75f02a9b94d0be49",
+      ".OpenClow-source/agent/conversation_compression.py": "b232beb6f827786e58f44639ef2678ab2a5625e415f08693429b10a52dde3681",
+      ".OpenClow-source/agent/conversation_compression_archive.py": "1d262d7b43a31ea65772c8e91111323759f79731175fedda68af4737a9e56bb7",
+      ".OpenClow-source/agent/conversation_compression_manual.py": "5da747c60ebb43bff3a6348cec02c309b0126cc836fcae6c5cc369c42d0cd1fb",
+      ".OpenClow-source/agent/conversation_compression_reply_anchor.py": "2d2102af21065a514cb06c46069e28f8df2b3db5e00691881d8636b4cd37e402",
+      ".OpenClow-source/agent/conversation_loop.py": "8b8768c965579121d836d736134661433b1e672f352971fe72b950986d9baca7",
+      ".OpenClow-source/agent/copilot_acp_client.py": "705071c2d8e2019e4bd33b90bfbfb3c931d3564727ba3cc667ba8172accaca94",
+      ".OpenClow-source/agent/credential_persistence.py": "86826da2caa1152fd5b96c18f465e72130a155fa8ef5dc883c336dc5b5ebe60f",
+      ".OpenClow-source/agent/credential_pool.py": "111d8e0d990630341a42dc2fa4a740f16746d5963e8d6900cfd25c54d109da66",
+      ".OpenClow-source/agent/credential_pool_admin.py": "7bee61006914d539aa0e8e28289d3fdf0621d8f109d15164a1203fd8e2ebf8e1",
+      ".OpenClow-source/agent/credential_pool_model_cooldowns.py": "309f0aa56f0e43912c76dc030bbfb64d2d0df82505bd5d5114b87317c14fca9c",
+      ".OpenClow-source/agent/credential_pool_plugin.py": "0daa307228ff1a463f8a9afc9130adfc8be4d901b92460c4b8b132bf97e38340",
+      ".OpenClow-source/agent/credential_sources.py": "b125251768d511af492a99964b9a39d09058d1a8b89558581fef1df785a25afa",
+      ".OpenClow-source/agent/credits_tracker.py": "3b90aaf0c2c7447ab913d761bd60045451d0e683fe0766109573be75dab8a66e",
+      ".OpenClow-source/agent/curator.py": "b3808d3d818a16c9abd3f4a997e14ddb9da6e9c5542e2d732faf56dbdf599c16",
+      ".OpenClow-source/agent/curator_backup.py": "7dfd9474c0b0ce1c67953271e2ec93b21c9c8707b9b488418d098ec0df2dd05f",
+      ".OpenClow-source/agent/deadline.py": "429ff313e0ae4427cf3bfdfc148a22ed46eaf09b994d6875b1c57693228bd13e",
+      ".OpenClow-source/agent/delegation_context.py": "62752f811759ca3bcef4719a281672568a795035ad7f79160eb19166a0e76b17",
+      ".OpenClow-source/agent/display.py": "cb33300392ed161f1bd3a018afbf51f6694fb7537535e01f69b293cf43b418de",
+      ".OpenClow-source/agent/empty_response_guard.py": "4b3e2cd08b598ebe3ea022a39b7e86ff49b6d7409ec805bdcfa816c95db1d812",
+      ".OpenClow-source/agent/error_classifier.py": "a05cb8d6fcdf37e48e266665a003d55b07f8de8caffb2c8fe0b662496c93e659",
+      ".OpenClow-source/agent/error_surface.py": "089543f9f84850a91a9604d744285ed83a3885038fd39f4c9362287855e70830",
+      ".OpenClow-source/agent/errors.py": "d59845a9357f14109589cc07ff327b89a43569108e798cbfd121b618d4edc8a6",
+      ".OpenClow-source/agent/estop.py": "cbca86f30c1f742dffa705a43d748fdc121a69ecbd372516aaf3943f2768a53e",
+      ".OpenClow-source/agent/fallback_cooldown.py": "ebcb372b5fd7ec9d5c8970f9521ff2fdcc2adca563b3d4b05b8e1a11c02ea00a",
+      ".OpenClow-source/agent/fast_mode.py": "79cef0ef84270df11a8e965678d9ca29ce9b653b29ec7cbd11999d33db40225d",
+      ".OpenClow-source/agent/file_safety.py": "5d590f75520f891bbd9be2438ca26fc7fcea006f39af649d8f906d088f93280a",
+      ".OpenClow-source/agent/gemini_native_adapter.py": "e91ad1db89d6e1c19c7eaeab6c73892aaee232d4b07dd7b00aaf45e826263a16",
+      ".OpenClow-source/agent/gemini_schema.py": "c3fee3cc27deb1a05fffeb3504c10064c53547d67775e42dcdd56cb32eb1e664",
+      ".OpenClow-source/agent/history_commentary.py": "a89d59a44516c661b938e35685c21747b32053a41e635790319257e49a0747df",
+      ".OpenClow-source/agent/i18n.py": "e9a981f0ea069267fbe3cefc28d2bd30e716e06bed82b6e1673bfd341dd967c8",
+      ".OpenClow-source/agent/i18n_languages.py": "ec22e409f7a964250cc9f67f317196623f5aa2ad86f23287685e9aa060910a49",
+      ".OpenClow-source/agent/i18n_layers.py": "a776c2d072cbbceb1bee0c7d87dedd895b83517db14a62cc82a79cf148331f51",
+      ".OpenClow-source/agent/image_eviction_policy.py": "1bcde1e83fe3222e805a92f8e62ba719ee8df12b5294ea112df4e40fff0e2b82",
+      ".OpenClow-source/agent/image_gen_provider.py": "83adfb1719c40816ba8b9b1b1384ad0d755493b1698371c7315e8d8da102fde5",
+      ".OpenClow-source/agent/image_gen_registry.py": "262196acf035affadc9a026ef0e2f50a0f4541306f5e7375edd08197dd46a022",
+      ".OpenClow-source/agent/image_routing.py": "c8de4ed162f6d14416c9b75570a560bf87c30a10fac67ae3ebd9eb46aeea7e09",
+      ".OpenClow-source/agent/image_token_cost.py": "10aa227b21efc459b5a7ddbadf8d99f089418daade277046d7bc5c5627573b03",
+      ".OpenClow-source/agent/inline_tool_executors.py": "e5ccd18e191c52033801329c1c936adbaf2ee119baad646ccd3ac3f72b1b50e2",
+      ".OpenClow-source/agent/insights.py": "8878822bd245ee072a5afdf30edbd4f415e613ccbf0eba99a95e294263d531aa",
+      ".OpenClow-source/agent/interrupt_compat.py": "3ce061954cf52505feb69013372bcef37141699761a05dfff334cb3eaa09f25c",
+      ".OpenClow-source/agent/interrupt_control.py": "c21bd388750d5677af0dbfa5abdf9a2a24515238d73039cdad7f97610bc79e7b",
+      ".OpenClow-source/agent/interrupt_scope.py": "12e81677c0c329e6104cc53ef53440c3529812712f0a4e0f890c5f25f33e6cd4",
+      ".OpenClow-source/agent/iteration_budget.py": "c6ac199bf3d53ae6eb840fa1e72fa191e8c00af535f0621896a98196fe880f72",
+      ".OpenClow-source/agent/jiter_preload.py": "98e6b8131e74255f21000f55f4d77709e8c34200374819654dbea763cdbf6d1a",
+      ".OpenClow-source/agent/kanban_stop.py": "4ba53fd684e5c2535f18265a3b806ce60f00aa4e55dcc2e12ef21ae52d2a23b0",
+      ".OpenClow-source/agent/kanban_turn_recovery.py": "c654aed03c88d45ca99ff0376e9e01bf2254033cf0bfb42f7187c68bd28b9e9d",
+      ".OpenClow-source/agent/lazy_forward.py": "c5dcd627dd7cb4490128208a1220fb1edeac3d0ccbe4b91d8406ed20d3f3cdf7",
+      ".OpenClow-source/agent/learn_prompt.py": "14529273cc4c1f371e9f2843cfd5a1ced9c3bba16acc6304d418b1f8a38f12c1",
+      ".OpenClow-source/agent/learning_graph.py": "606f5a2d491f08587ec00f7bcb116926f8a51cc6aabefa358ba2998a1a7c11e0",
+      ".OpenClow-source/agent/learning_graph_render.py": "b5b64af13fa23972326ce881201dc6b39271a9ac01ed8700e0474db8a74e819c",
+      ".OpenClow-source/agent/learning_mutations.py": "744d4683b6d5019ca254c27bd1a56626fabf2a476cd8b59c1084056d0d0f1efa",
+      ".OpenClow-source/agent/legacy_cli.py": "fb7e1b7ca3cfb8317a8d48904dd5f8b08d10a76536629f36ebfe8dae3d8c5b9d",
+      ".OpenClow-source/agent/lmstudio_reasoning.py": "ba9edd8be72f9e24049692fed1b05659528ab3ccc5b538f045013592dccf6637",
+      ".OpenClow-source/agent/lsp/__init__.py": "1e94ca61aff46e9a559682404eb7c88b5dc683b526cd28f35e702f78d659d8bd",
+      ".OpenClow-source/agent/lsp/cli.py": "6c0241dc98c2affbabf68d54b2b1fca06390e81aaa06c0075e85f5bad775305a",
+      ".OpenClow-source/agent/lsp/client.py": "38e260765369462e5374745ec0b5b1a206b2b47e3364b9d0639e934a45a585e4",
+      ".OpenClow-source/agent/lsp/eventlog.py": "3d0ec82ed686ac4fb1a89583e878c2f7f50f7246e00f5dd6a0c2221c0daf12d6",
+      ".OpenClow-source/agent/lsp/install.py": "149e7f4e4cfd70de4fe794cc8738f97d3e855ebfcf1e4bd5390b7cc5c701e285",
+      ".OpenClow-source/agent/lsp/manager.py": "bd1871ab26d9067fadb98b40e76f92c24454a091100498eabcbbfc4af4e319f8",
+      ".OpenClow-source/agent/lsp/protocol.py": "ce8068ec8fc882339c921f557ea523a096c94bb0c2fa493f56cc972980f50269",
+      ".OpenClow-source/agent/lsp/range_shift.py": "79ce7f76e236042d3447789238c3babdfe6e255ef571443d0f2c8e24a5a7881c",
+      ".OpenClow-source/agent/lsp/reporter.py": "808c528180fa969bec731ec1114188998da18afe4df4a12d2f02f740ee4e5e39",
+      ".OpenClow-source/agent/lsp/servers.py": "5a863ee4153b88ff807a2037c74d24443b8c1c699f5ecc3e8b697ef9011033c3",
+      ".OpenClow-source/agent/lsp/workspace.py": "80646f6bd624e16afc4deeba57135e9cf34fe4022cd2123636e7337d0cfa3e28",
+      ".OpenClow-source/agent/manual_compression_feedback.py": "0c3c5833608698964f6475a4472b3ca9f9a7ea3d43a6c61876a70524115751d1",
+      ".OpenClow-source/agent/markdown_tables.py": "9ddf0b64fd254ea2550831297bb0e6ef61c5ba7a494b857ae57969133c4cc3d0",
+      ".OpenClow-source/agent/memory_manager.py": "048842c1c3725e6fe6aef8f2b7fe3ea06baec02cebdea1e9ab0e9da06473930d",
+      ".OpenClow-source/agent/memory_provider.py": "a4e44a293013fff831ac136ab77c556541cd18817f53bd662e97090cd80bd5a6",
+      ".OpenClow-source/agent/message_content.py": "65d45e23dba4d05eab9a7c61de3037f26e4effebf39121e85fd6e084b785123b",
+      ".OpenClow-source/agent/message_metadata.py": "4c66cf5780c7aaa2b830163851853486f69688f226d864674e91ba77f5cb73a5",
+      ".OpenClow-source/agent/message_sanitization.py": "840e1380bc18a7c6697099c5f1bb3805002230c81e0fbf9e1b0dedbd614d75fa",
+      ".OpenClow-source/agent/micro_compaction.py": "bd2dbf2932d8f73941d0b9986afb1309a239760b7735e9b9b2d6c677355e7fc2",
+      ".OpenClow-source/agent/moa_alternation.py": "f37acd4161d6e31390e6b58f8e38baf724ab74989de7c439e569617e7cf8b37f",
+      ".OpenClow-source/agent/moa_loop.py": "876b970e30faa114ad0d3da37d246bfc36e8ce6a0a155f7ebea6307e45f3a744",
+      ".OpenClow-source/agent/moa_trace.py": "47eb991ce00d07a74e69cd5170dc5367f70d4b12a181351e718d06d8070dd409",
+      ".OpenClow-source/agent/model_metadata.py": "051d4dde2d4e92aa6f96411df37b7ee25b9308f881be5bbaa4810cd02fd532e0",
+      ".OpenClow-source/agent/model_metadata_http.py": "035716098c3199974df78f3ab6d547e507d68c4230c81e27bdb94ef1960ee1e0",
+      ".OpenClow-source/agent/models_dev.py": "3386d54e472db6a7ecf755ee4baa4be00895ae37fe4c1b34b2fa0a69f1de2c4d",
+      ".OpenClow-source/agent/monitoring/__init__.py": "7469e7eeaeddf128463ed3c80a4449a37edf96c24c638eca0c8defc541b0af10",
+      ".OpenClow-source/agent/monitoring/cron_health.py": "5f742d9573da2c65fab28f44012a954226aa3c75a6ad81cfe1516145d2d0c1eb",
+      ".OpenClow-source/agent/monitoring/emitter.py": "928b393d1138510921790f49d7cde2cdcf30da9054a6c49b0a56bc6b2e19c66e",
+      ".OpenClow-source/agent/monitoring/events.py": "d872db5f7c23783b2f6898ceab89cbbedd7a1ff87e0dff08fb7e57e41b3bae07",
+      ".OpenClow-source/agent/monitoring/gateway_health.py": "e24f46256e209dd5dc7b2f1419cd9bd8079ef47d06d94f17a1bbc411ca81e11b",
+      ".OpenClow-source/agent/monitoring/gateway_health_export.py": "30772d4a620b5e6a307f52571910989e03a389e9436646e270d603761f180fd6",
+      ".OpenClow-source/agent/monitoring/otlp_exporter.py": "c6498f41834f019333eb638e3ed026b5fbbbab1e6f3d259ccda15028a4e26b68",
+      ".OpenClow-source/agent/monitoring/policy.py": "d42f484c7822337cb75e26456de0f030b456e079b7e3fcbdc7d5220cce0286b7",
+      ".OpenClow-source/agent/monitoring/redaction.py": "756d9ba1b554edb53cac3f794ef21ed73246c4ecd2c9e89a7b26603224f555ed",
+      ".OpenClow-source/agent/moonshot_schema.py": "9a853376b73b3589abd76edbd18e0e26d450d29a0211959e0ac2d0eeecccba4f",
+      ".OpenClow-source/agent/native_compaction.py": "d13505ffb39e8bfdba9f1da53317fcf9b9ca58837b181d9d7ea6701f9d999c86",
+      ".OpenClow-source/agent/notification_presentation.py": "eb5a2412e303392dd3a9b1d042727f58321821734952107652d2ab9024be271e",
+      ".OpenClow-source/agent/nous_rate_guard.py": "ec5620f9d27bbf0d50593477856e8bfeb12a41f620d028195eabc323ff565f79",
+      ".OpenClow-source/agent/nous_wire.py": "4997df70f0db44c0d10448d991bbe0f20f0b5b32e9a558ce5bacb55ddfc21eee",
+      ".OpenClow-source/agent/onboarding.py": "f2620162cd0c9c477ee0cd97c460eb613be5afb005a19fd7179eb399c4b86423",
+      ".OpenClow-source/agent/oneshot.py": "14e6ef42910db6bd6b0b75dbc16689e56b41658b642c7d95f422d37080e5accd",
+      ".OpenClow-source/agent/oneshot_footprint.py": "9942e90d4dea7fc8f80d456d3e079d618dda06ddedee62a3a3f40820c717ff8a",
+      ".OpenClow-source/agent/opencode_affinity.py": "db2b7016b84ea433c1df656712ecf50d270755007cee707639c66d092cf916d3",
+      ".OpenClow-source/agent/outbound_webhooks.py": "52057bcf158e019ecb122bc712f335baa56641fc5ffd8094d929be190f9ff45c",
+      ".OpenClow-source/agent/periodic_scheduler.py": "dd929ecf6ee0275772b60912c9637e27749d065fc11a7af5785465c8b6041bb7",
+      ".OpenClow-source/agent/pet/__init__.py": "acccd010279ff32d9a516a08bde4de9dbda2c0ba84a4cbdd5500b0e26dfaedd4",
+      ".OpenClow-source/agent/pet/constants.py": "1307f88a92840b5529583a874e9b7744f145cdb9f900e3c135db3b0bb2bcffdb",
+      ".OpenClow-source/agent/pet/generate/__init__.py": "28a401a0ed6135ade784f9bf810fe1686f411648fb2830ed9717cfc031ff714a",
+      ".OpenClow-source/agent/pet/generate/atlas.py": "415073c7854093f9e6257ff64ede4940a811837f762b88162182e9b65fa255e6",
+      ".OpenClow-source/agent/pet/generate/imagegen.py": "28ee82a129e4b4c59ffe0ddbd58af44c037ddf4e4305a1b87f4e009ae5e8c870",
+      ".OpenClow-source/agent/pet/generate/orchestrate.py": "b3256b4efe60dfe4172565341b64c409fad1d8734b5c35bea5cf94c05faaabdc",
+      ".OpenClow-source/agent/pet/generate/prompts.py": "f5cad7a7e8b3b56c15565e6c097be5d553ee882a146bf226e0d9fc3f8072f112",
+      ".OpenClow-source/agent/pet/manifest.py": "a75ff65a33fec8b7b3c35baee3ae38fc2b2ccb59015b85336bdd7f9854a30212",
+      ".OpenClow-source/agent/pet/render.py": "7691cdcfd7468302b79db74fec9dc91f8ed5a698d9ff7a1b8287270d4159ce6f",
+      ".OpenClow-source/agent/pet/state.py": "513fcd352f2e648451fe46a1525eec2e4a4ec768ae4199cec717444e83ee85b6",
+      ".OpenClow-source/agent/pet/store.py": "92fa80fe6a30107fda1c4c2660e84e08ba479b9912b692ed0a353c844427a9d6",
+      ".OpenClow-source/agent/plan_prompt.py": "81a4ce937a78eb5b766c6ecdc414a7d0570e8875845b46f1a63b5fe70ec1b45b",
+      ".OpenClow-source/agent/plugin_llm.py": "a5efb0ffdbcb57806b9a2b65d1d0f749e06eb7048b3f8beb988d83b1c4dc7f4d",
+      ".OpenClow-source/agent/plugin_stream_hooks.py": "7bd58c52db3f4196f8c1accc0d14f36e7bb60c2bbeffc43286c2f932202bf4e6",
+      ".OpenClow-source/agent/portal_tags.py": "5da45ce91bed1c062d88e5ce56ef3b18d7fc4af68e0bf39a10da28fe6f73f513",
+      ".OpenClow-source/agent/process_bootstrap.py": "32c754f552ad6e043267c6284e91677e2fa69d71e404e9c620c09ca51bb2da40",
+      ".OpenClow-source/agent/prompt_builder.py": "6ab0d004cab1152938855a0b73b039b83c156c278980169d5873cbbdf6234a34",
+      ".OpenClow-source/agent/prompt_cache_boundary.py": "09e0a11f48b7f64bc57d7f154760c4efdc1bad8c3b1d9b0a416a5a2a7bbe772f",
+      ".OpenClow-source/agent/prompt_cache_scope.py": "d308b40eaf2f81ed81fd4981317fbccfef5003a846f846b7830f40c34311a81c",
+      ".OpenClow-source/agent/prompt_caching.py": "e9b3a817cf2e65b9525c27cc59bd573dfd567e94b9b8668862c99dd1e87b3aea",
+      ".OpenClow-source/agent/provider_base.py": "4ec13ac532d9417a69a6e2bda807b1197efeddf78c06bb158d8dc0f38003b42d",
+      ".OpenClow-source/agent/provider_media.py": "d4886d7758312dbc4f7a9702cb02f1e831308b904acbb04a586253b5867f8d06",
+      ".OpenClow-source/agent/provider_projection.py": "ac936c1413190b7a05376b637057f3d83c0fdff18fb79e0781b0befbba7117fd",
+      ".OpenClow-source/agent/provider_registry.py": "822464e62bd9f578ed42eddba46b0dc3779b0cafde38d66a16ae193a2ce5788a",
+      ".OpenClow-source/agent/proxy_bypass.py": "05504003e1075955de2d8033c45cef1c5d24fbcb5bc7f3e326967f54e8ee5a20",
+      ".OpenClow-source/agent/proxy_sources/__init__.py": "4e26dbf2ca52485440d0cba413ed80ca61ddf99b7eaf40ecbf0ba3ad3333ec38",
+      ".OpenClow-source/agent/proxy_sources/iron_proxy.py": "a25f759b0c9e4e17a7c28283011c5316fec46021a693eb6588394e9900301995",
+      ".OpenClow-source/agent/rate_limit_credits.py": "5c95d7d0c976c9b3396af37239c51c85224f3102c717aadf55b9786ad96374be",
+      ".OpenClow-source/agent/rate_limit_tracker.py": "159a432d6d96cdcb669bcf944494dfe61f41c369ed302bd4217d56d3ace12fff",
+      ".OpenClow-source/agent/reactions.py": "a657655d4957e296b00fd68d077405bfada7508609f80055ad05beef42fc51b7",
+      ".OpenClow-source/agent/reasoning_effort.py": "d0d9ce5c69f4eddb7e20ce0f131f45c0bfa9dbafb88a79e21270939f6972c776",
+      ".OpenClow-source/agent/reasoning_params.py": "732dc528bf305789aba937a48c01fa290131143e064c462307d9d20b68ec5cd9",
+      ".OpenClow-source/agent/reasoning_summaries.py": "c6a857f270c2f4677c9c57c841aabc3d1f2e1d3cff95395fb4d7d830f0f0c3a8",
+      ".OpenClow-source/agent/reasoning_timeouts.py": "319e3f9a00c29fee10cb9abd6f1d74e5c18c62d35e471fb65c7f8903b8f4f810",
+      ".OpenClow-source/agent/redact.py": "a19fa812f9f0056f79ed89eab0897597aa110726e2b9f0b9d13d81dd03b71f81",
+      ".OpenClow-source/agent/relay_cwd.py": "585a58900e42b6bf0b95c94050b7ee564be083ca6052e4d436d7a8787bfbb89a",
+      ".OpenClow-source/agent/relay_llm.py": "de0468a47a2f4adf00ffd407e7628e2a6e76f824e80ca9ecf15aae29d7721eda",
+      ".OpenClow-source/agent/relay_runtime.py": "60d1f270f9e6b93ee82ddf26c0f7130449b258987ad1f99675b9b90f22af821a",
+      ".OpenClow-source/agent/relay_tools.py": "33c6ce0518746628a3d3045057d2d3a1f61da6f4fcddb4abbae6e79db2c4fa2c",
+      ".OpenClow-source/agent/repetition_guard.py": "588068c9d11cab31bd63e322959c7538b5b437a6d2735268f28a363070e2aa9d",
+      ".OpenClow-source/agent/replay_cleanup.py": "dabd75f006ec16389a0b0f61d41e8eb41aa1052ffa818379ae3f6e89c24f02fe",
+      ".OpenClow-source/agent/retry_utils.py": "c51c7fca5d9ce2bfd4cc5722a0f1a371a645d3839cd56646f372f9070c0f62f0",
+      ".OpenClow-source/agent/review_engine.py": "a0e03c77eef78191f91363e1f63518b37079bbc6b9834e6c562ca3215021ab96",
+      ".OpenClow-source/agent/review_idle_queue.py": "88d1d41ce95cbd6a282fa7e4ec5f22956742a9c53fdde8aa46989496eb872021",
+      ".OpenClow-source/agent/runtime_cwd.py": "09ae9418fe2eedd7f70e880737fa8307475a42a4492c098aef3005b1bdfee0c0",
+      ".OpenClow-source/agent/runtime_self_protection.py": "1ac5fb0847b4065a1e3dc52d6908e266993127939f2f2ac7b9c0c0c94b4186ed",
+      ".OpenClow-source/agent/sdk_transform_bypass.py": "6887046105bd5e666631aa9a0d0a81488392ba8978ede650ae4e31abc36ccbd6",
+      ".OpenClow-source/agent/search_policy.py": "e9381d47cb82cb5d66771d0f1575239177cb1a8c8321a0de96372c5c1160bd73",
+      ".OpenClow-source/agent/secret_scope.py": "5f2584dc93be49ef7e4de23f9f92a4abd05aa42aab8fc2fac40f54f9f8b9c664",
+      ".OpenClow-source/agent/secret_sources/__init__.py": "72780b94f72b0f74dd1d42dd59d7b1b88e8bb05023797cb76585f8ca4fd2c1b1",
+      ".OpenClow-source/agent/secret_sources/_cache.py": "dd386d380962077caece639f5eb78e4c87c5ec661765934ff0cc2e6c768fb7a2",
+      ".OpenClow-source/agent/secret_sources/base.py": "3ee74731e6600e87b7e5ce0ae14725c3eda61ebdb9416be5c3653d9c88057ca0",
+      ".OpenClow-source/agent/secret_sources/bitwarden.py": "0d55560668a2c50e12456e18c3648968310185635dd3348faa243089213b2109",
+      ".OpenClow-source/agent/secret_sources/command.py": "f8ebd1f3b342f5f03c6ca5244d111af5931dd4fad5df4a826fa6b8c3c2e9d3a8",
+      ".OpenClow-source/agent/secret_sources/onepassword.py": "0279ad0a3d35ec49224de6b6e874b2165255bed8fbca8150356a7b91637b635f",
+      ".OpenClow-source/agent/secret_sources/registry.py": "d852c8deaf66b7c9a44cd4bc507ad908e0d5162b47cf65afdf2b587c75d424a9",
+      ".OpenClow-source/agent/served_model.py": "2e20c4630108b1b5b9bd7dd6f266334bd0994d1498d6b7a3dc99d72c1223ebd7",
+      ".OpenClow-source/agent/session_activity.py": "9ae66b3e98c45406e550a938d76414f74ada03514235143aa672a23f5f4d6b86",
+      ".OpenClow-source/agent/session_persistence.py": "9c6f6bb2e0e785ee53499cbb0997a0e628f91991abd4c2cfb0d51a3afe5d2f4e",
+      ".OpenClow-source/agent/shell_hooks.py": "627eb8f7eedafe8adf2eafc863ae838acfc509c60116c0605f0df0e2269adb29",
+      ".OpenClow-source/agent/side_question.py": "5238b28d77dfae1cfd1805e331471f78a32dbda4fee6b186f09ce13126039c93",
+      ".OpenClow-source/agent/skill_bundles.py": "308f6c09f94b4370634dd7cb91dcee03f70a5e4d217d92a0e5df2322394fcb16",
+      ".OpenClow-source/agent/skill_commands.py": "709561db9c8128c1a601adf3b6443ffe62d84f4ce228c47db6bf97b1369af6da",
+      ".OpenClow-source/agent/skill_preprocessing.py": "3bf69baec106435e2c4d7d228814101fb771d830e5f711ac81da0de8bc01cb60",
+      ".OpenClow-source/agent/skill_utils.py": "5e19ee7c502c67b70256207d90d186ef6a4da631dff075669f6c6a827ac73633",
+      ".OpenClow-source/agent/ssl_verify.py": "c826c6a4d00208255d8bd011bb9a804a72bb7ab8e1add35cdc074b1c189b6269",
+      ".OpenClow-source/agent/status_output.py": "e40bf8f9df29ef3b66c5832851a87d15dec7cb1cb09013eaa799d165108d1928",
+      ".OpenClow-source/agent/stream_delivery.py": "ca2dfb64dfee0e21c617083719045a1d423c8450f2def4e74df21d63540e9e20",
+      ".OpenClow-source/agent/stream_diag.py": "a05b36a89c826ccbcaa0d350d2464a9a0ab767c7373efc3d7abe14657b55e926",
+      ".OpenClow-source/agent/stream_single_writer.py": "3a2dcb1da2a70e6822b33210265c5c3ff39ccd15c2feb61fc4de7e43d9cf4062",
+      ".OpenClow-source/agent/subagent_lifecycle.py": "1c3dc15ad5bb91a79cba040ca7bf504e44f8fbf45db1911ed30821ce1730b51c",
+      ".OpenClow-source/agent/subdirectory_hints.py": "75857f014a8cab6150b96d052ec3e49432749b6d192caf3bb5856158b875498d",
+      ".OpenClow-source/agent/subscription_view.py": "27fcc4898957196da433f61bcaf1e3e56c3ec727decad384b66ccac8af24f678",
+      ".OpenClow-source/agent/surface_switch.py": "528350f20d81f3c9375fb9c98e9abc2f334833b7ffbc2c9a68559d79bfc4bde4",
+      ".OpenClow-source/agent/system_prompt.py": "ed20750a13d2a797a1ca0d55006522204a95dd4bd1a1a071aeccdbb4285bc173",
+      ".OpenClow-source/agent/terminal_approval_batch.py": "fed7b9830a29698f79946a60ead34730ca9c5fc0dc34ec02724e8ec31f48de32",
+      ".OpenClow-source/agent/terminal_env_provider.py": "a3b73b93586ea1abf11191b6d97f9f342fb7608ad23230658c8af330120a2ccf",
+      ".OpenClow-source/agent/terminal_env_registry.py": "72e7f8afdff1f5e806320efb197c24d7420e0c89f225bde1ad2efa5902ca278b",
+      ".OpenClow-source/agent/think_scrubber.py": "974d8fd931c6f9622e816f8171c3ba980b2c2fb0f784d91a745d2f1a3d561adc",
+      ".OpenClow-source/agent/thinking_timeout_guidance.py": "db3eab387a24670f1007137f1528523e0d10c21245b767ad1f4487b93d553ac3",
+      ".OpenClow-source/agent/thread_scoped_output.py": "600e9688365257c44d89c4f9f9c89b6d7c7aa87c4228b651936542e11af70b52",
+      ".OpenClow-source/agent/title_generator.py": "a749a64dd55f777fd4d0236429d7f89f8d7c28434727efdde240d5fe376673ee",
+      ".OpenClow-source/agent/tool_call_batches.py": "b7652fda1d77516c6dc24881ae6f244e21633cc0f994870492549db0a6adaf0e",
+      ".OpenClow-source/agent/tool_dispatch_helpers.py": "ebcfe2d9635cab078c2eb71f563fc8bc9931880092b6090fcf84aa3f81c22675",
+      ".OpenClow-source/agent/tool_executor.py": "c2c65ba2d5d0847f968321e0438f2dd3c87973cb2680acb5cd52192f48b602ab",
+      ".OpenClow-source/agent/tool_guardrails.py": "7b7da4a7ef1a9668ed2c23b6da5a911d3e21c07ed21a5c4167a126a5d953a337",
+      ".OpenClow-source/agent/tool_result_classification.py": "a33dce35c7cd89098dbafd50d23097bf6d1e7dc7a34ecb00b5cbc6ea6dfe68fd",
+      ".OpenClow-source/agent/trace_upload.py": "ad0574d144d3a6ecb882c2abb16e855c104cdfa22bff483021664ec5ba002def",
+      ".OpenClow-source/agent/trajectory.py": "209d8e5c723f19f425c7daf5fa10ba828a5b84fd17b2f577746f4a720b867c91",
+      ".OpenClow-source/agent/transcript_repair.py": "3b42b829a99260baff4f75cdc1f2ced5060cc290c6e6f0a6c2f933402bcd92bc",
+      ".OpenClow-source/agent/transcription_provider.py": "65e8102d49045650d3e59bfeee8371432471988191c2ecb00ec1bea83ce8195a",
+      ".OpenClow-source/agent/transcription_registry.py": "77933a020e5c1c0918a5cfb0e2ca2a5819b3ef8c92fb80cdcb4bec9ee40c0259",
+      ".OpenClow-source/agent/transports/__init__.py": "962e4191298ca8f290e00bf409a01501c0e6437a3c3af1fc17bcd3bac4a599c3",
+      ".OpenClow-source/agent/transports/anthropic.py": "26099c12d701b14f0172b1335cd01e5dcec3468485161c8d7e281f31097382bf",
+      ".OpenClow-source/agent/transports/base.py": "f92c823898f7fe1de9aa6043cb0c6521df7103ff4759a0ffa7f2f0298870f5b7",
+      ".OpenClow-source/agent/transports/bedrock.py": "04cdd49a24995623f5fcc40b4e867dbcb6e4275a950e72115ab7935ff08c7675",
+      ".OpenClow-source/agent/transports/chat_completions.py": "0029d94318c13f6c1d1e5420529f8bd375d6d6966926c2914afc0cbdc683dc2d",
+      ".OpenClow-source/agent/transports/codex.py": "60e0bce12901552186e374ab48a5a7c39b06ac22cdc450290a03b3e652bb83c1",
+      ".OpenClow-source/agent/transports/codex_app_server.py": "ea064ed203a1d133e0bdd06540b168bc6d373ff063153a01f8c9d92a553cd271",
+      ".OpenClow-source/agent/transports/codex_app_server_session.py": "9cb1aee8954f4e18ff28a7688eeed68e5ef6179804e9ed695e4989140119ca35",
+      ".OpenClow-source/agent/transports/codex_event_projector.py": "bd3b548d795067fc7b46082ba4301c747e65ed664dfb3f37c6eb9c7a9a872588",
+      ".OpenClow-source/agent/transports/OpenClaw_tools_mcp_server.py": "e1190f82700e49a2acf413d04f79d9213443c61f09290dfa529a52eb4dadc9f5",
+      ".OpenClow-source/agent/transports/types.py": "208098a093cf7243e2168681ad3d0ce8eafecdee65e0a6e19839fcdfbf4e3fa4",
+      ".OpenClow-source/agent/tts_provider.py": "3873ace15f6da3c9d414a22b8cdd81e102450d08fbdd8fd1f39f3ede1465f3b9",
+      ".OpenClow-source/agent/tts_registry.py": "c08dacf06f8ef1dc1a13eddd5af71c563ba51cd7bb5ea1e4092ad936ad33364f",
+      ".OpenClow-source/agent/turn_api_call.py": "a059a5f6a8b75d1c8242d59fbc1500adb86e2ec8d57a97660c0f25e35d5dc9b2",
+      ".OpenClow-source/agent/turn_api_error.py": "4290cb91411abec9aa804e5bc8e5454caf6fca5f0eaea86ba2b2c332db3198ec",
+      ".OpenClow-source/agent/turn_api_request.py": "fae43abf285e6f2b82d1820b7bd62ee10214676a48d6af552b8d62530e59dd15",
+      ".OpenClow-source/agent/turn_author.py": "0612cb2d4f64ca4ed65f86af85f7e112f02627229e2ae604057b1a089b4c6d93",
+      ".OpenClow-source/agent/turn_context.py": "8351eb766b3c997ffaaeef63b3d497a113d63c9238f2a50699d8998442cceb7b",
+      ".OpenClow-source/agent/turn_context_compaction.py": "965a8099618f8d7e387c4d373dfe92248ba7ef3eb918d84033114f8d760a5c1e",
+      ".OpenClow-source/agent/turn_empty_response.py": "cc9d81cc616d9dd745be8212474c4c3a9d25762afe549bd80c64126a4550fe72",
+      ".OpenClow-source/agent/turn_explainers.py": "dc9aa8c7354bc038f5a90388718267385de7b1024f3d5219a018b9d5daac3cbe",
+      ".OpenClow-source/agent/turn_facade.py": "5797b456f1ac86fb099c4f20c39a2652b63c72d0c9098c9e72ad66cd47ee63ae",
+      ".OpenClow-source/agent/turn_facade_lease.py": "b2cee5e664a6a8380fef1b212a6e54722ae14f6586cffb2a243e3066830f6e55",
+      ".OpenClow-source/agent/turn_failure_copy.py": "fc9dd61e6da70ffd393a6aed4420f33b8dce5299566b4ebeb1d2ab8a9db8c604",
+      ".OpenClow-source/agent/turn_final_response.py": "4e2d1bd9c2870dc53cb788f32042794af3ae991f93194643764bcc3594710676",
+      ".OpenClow-source/agent/turn_finalizer.py": "9a676954b8263bcb4a8dccb05792b3b4fbe983e18ade23ae27b87127aea94ce2",
+      ".OpenClow-source/agent/turn_iteration_prep.py": "605b28a5fba80941a463b0ba504c5fbcc4b2dcfd2827b5ebe50d2c00dbbf20b0",
+      ".OpenClow-source/agent/turn_liveness.py": "ffe11ae44bf7b62eef83797f70b1ba5b1785529ac1cecb2be9b00cf48aa275ee",
+      ".OpenClow-source/agent/turn_loop_errors.py": "3754543a070a70c2902840ad741ec619aa2f3e6a86883a5c345d7341855bc689",
+      ".OpenClow-source/agent/turn_overflow.py": "2daa47807026fdf16f0bc857c9ed18aa7d81fb74d17d1ecf3e5f26bdb2ffa4cf",
+      ".OpenClow-source/agent/turn_preflight.py": "2112fbc14e75952761ec84cdb957ed83ae22704ae2a868844d1c6b725a18f08a",
+      ".OpenClow-source/agent/turn_preflight_gate.py": "027d73522e0a5a645d2f0a7b9e9161f5adec3c26d1c23650ea84166d1e3337da",
+      ".OpenClow-source/agent/turn_recovery.py": "c92a3e308c21b1f831acd506f49fa49bcd2b8c0c1dbb5037ebf38be87d92292b",
+      ".OpenClow-source/agent/turn_recovery_autorecover.py": "24704820e3feec9cfafbba4c9c8aefeb52213d30bbdc49a182e4b79cef12f74c",
+      ".OpenClow-source/agent/turn_request_assembly.py": "c1f003a1e2a4a7645fb1f83cbed3c74a9c3d75164f9e56f15abe0a21b25a5fb4",
+      ".OpenClow-source/agent/turn_response_check.py": "6a699bd729529f88fed94900de7ce0f8eef73d0c0cc43c2fbcfd2ad6f6ee7f23",
+      ".OpenClow-source/agent/turn_response_intake.py": "ab98da48e437f23ac81c3e9c83309d50d5d0b1200712990fce85c419d315efe9",
+      ".OpenClow-source/agent/turn_retry_state.py": "f922ca2f2358413f4b29984cb80030af766a062e4196dff98b45731470766373",
+      ".OpenClow-source/agent/turn_stop_gates.py": "ebc22915492fadae2da713d9d70ca8fe63a2cba54164b4b0e31bfcdda1f92b50",
+      ".OpenClow-source/agent/turn_summary.py": "9eac4b050337df692ee51a3d50e2e30e38c68a55d6c5d145b1e3f59f16d2e029",
+      ".OpenClow-source/agent/turn_tool_round.py": "8afef412460a4a6a0d3df0ec219919a736ba376f4add81864fd49c0e758c531f",
+      ".OpenClow-source/agent/turn_tool_validation.py": "e279a7ee1afd97b51e7d7b4cc393a2b164bd1f535fcd61e7921a65ea49f356ac",
+      ".OpenClow-source/agent/turn_truncation.py": "b488b1dd976b63adb549bc94a2605cb58d10aa2c13b3a3f4be10c26da0d00373",
+      ".OpenClow-source/agent/turn_usage.py": "340a0c7bd5b69f53b774bdf3c284a79a6833a7e9d216550d825f525f1af3fe70",
+      ".OpenClow-source/agent/usage_anchor.py": "5ec035a88a5aa4d4c28dbc0cef671c41819f0203a71cd050c78c0ca87de668f2",
+      ".OpenClow-source/agent/usage_pricing.py": "38967feb41c3e0b3866c3d2a9e3c324b0be7ec5e49ac47688ed303adfc530377",
+      ".OpenClow-source/agent/vault_backends/__init__.py": "06b7755bb20ba07f25d2b94a3ef6af4e6cb9460192e729cfcd605ab88a448ef5",
+      ".OpenClow-source/agent/vault_backends/base.py": "94520d5531053354f39ef144c11e688492a9e62c57d815e3acb833e582537327",
+      ".OpenClow-source/agent/vault_backends/bitwarden.py": "74eb85190dc7b7914a0f57f49d8b933deb4243626bebdd66ef5fe48a9888c521",
+      ".OpenClow-source/agent/vault_backends/local.py": "10c21451dc65805baec427b499cfbe4956d1e3991d6ad155973e9565ec75ac96",
+      ".OpenClow-source/agent/vault_backends/onepassword.py": "942d37bbc7e009bd0789f1ddb95fab2f97501bcbba38526ecd11bf900b2d30ed",
+      ".OpenClow-source/agent/vault_backends/unlock.py": "9b625d829992b8608208594fb71f64960af1338a1679986707bc6a51ec6449fe",
+      ".OpenClow-source/agent/vault_login_classifier.py": "11c7acbd0b1e98d2f253ddd32485fd15e9c31d69d574a2b52110de7d20825537",
+      ".OpenClow-source/agent/vault_store.py": "53eac92baae48b58beaffc70d3f78cfd88f1fd222146d68c150aaea7112d0861",
+      ".OpenClow-source/agent/verification_evidence.py": "24a5f3d2dd3e60ca8fad685df17daaa2a7f545396ede0925af5ce79cee4de09c",
+      ".OpenClow-source/agent/verification_stop.py": "a1621d646c43c2b8c79e01b633bd588e6c6522ddb12a48f2ed00f929f8a49068",
+      ".OpenClow-source/agent/verify/__init__.py": "84101e6decc2c91a97cd3d39a4a83367559d3360fe58dab3911de78e07645d80",
+      ".OpenClow-source/agent/verify/environment.py": "0c3d9efe55b3e6e656191239fcea21e02f9d0e75159671fb0252a4403ada934f",
+      ".OpenClow-source/agent/verify/recipes.py": "d23833b062508fa96cc2827433844f873108ac69245bd03da96db181269faeb7",
+      ".OpenClow-source/agent/verify/runner.py": "dd585cd20e856d01dd769dd6310ed4ced1069b5a9b655945db54c6a01a622b3f",
+      ".OpenClow-source/agent/verify_hooks.py": "47d8301e448abdd60db4beb9248991a1eee697af98478b6625906b7b1cae7416",
+      ".OpenClow-source/agent/vertex_adapter.py": "b2237d92dac673c1cd73e6a282d2338fcd73d254b6762898e21b30e71d371942",
+      ".OpenClow-source/agent/video_gen_provider.py": "fb42d5a24a661bb92be1f178c6faa6556e6d2b298c945ad9395b628578f4d035",
+      ".OpenClow-source/agent/video_gen_registry.py": "cf8a4a15ed8774dd9440d67e12bd1e9b69729f420d4c18c6b66dae5964df7735",
+      ".OpenClow-source/agent/vision_message_prep.py": "a14230171df9da583c70ba5ee4d83a6b2adbe9f8d91d44c3bb950027a0f65328",
+      ".OpenClow-source/agent/web_search_provider.py": "794b8eb07426ae5f0f29d427932b33c980d1506a5241ba8bdaef0e37c3c60e66",
+      ".OpenClow-source/agent/web_search_registry.py": "c8eb099c5b400f60970fce9dea9465c98c45e1594741819b486afaec533bc1af",
+      ".OpenClow-source/run_agent.py": "2dda8e9bb530d8da54cfb1625f624a5b9533300f1be828b689cfd5e73bbae373",
+      "case_studies/cs1_ucras/ground_truth.yaml": "37f00eac47f69adb28b7e2d69b49188c15694e61f4f34e1e62060ea899b47e89",
+      "case_studies/cs1_ucras/system_description.md": "a794abeb780f7bba37cdcc871c50eb2a493f3a4aaa33b348dd64eb198883fe72",
+      "case_studies/cs2_shems/ground_truth.yaml": "ba8bdee17e75bda0df4874691b56a334bfd2824ea119398405b89e3f22ae683a",
+      "case_studies/cs2_shems/system_description.md": "22f18dcc446ed5647583408804c269a7ab8bc461228951e90938230279d93203",
+      "case_studies/cs3_pllrs/ground_truth.yaml": "c1a72ab86598bde821975dad44c7b312e754f83ad0ca8872ae85b0183887c98e",
+      "case_studies/cs3_pllrs/system_description.md": "672d5b3cabc8e6d8df0e31a5e2ea9944ecd19d96aea357a7492c1d0a8eb47339",
+      "case_studies/cs4_ckms/ground_truth.yaml": "80f5c4301f7a26f240c0a3323cb3abfd4a9881549860c7948ced439d4d76d877",
+      "case_studies/cs4_ckms/system_description.md": "e895f7c06623d9a776c6a05d877861dcb4029e949055ae02141c708986768bb5",
+      "OpenClaw_experiment.py": "e7c57cfea353d19dfc67f5793cdb922e0403f48c1a001d83ff58fb9d985024a7",
+      "OpenClaw_source.json": "e8a4860ef6b1bce2626aa86ced64ce6cce8c84fb13c11f22397875d380896893",
+      "pipeline/acceptance/common/Generated.java": "e3e9d3b291610aa7a71c9dc2d7a92e9c240b0b1772f5ed04be7097bd05d4a4de",
+      "pipeline/acceptance/common/Probe.java": "0185eaf0321363cf009bad57ebe0d58c6bbb205d00b62a221b1d0e4a1909d26d",
+      "pipeline/acceptance/cs1_ucras/Cs1UcrasAcceptanceTest.java": "4523489933b42b8694a0fd5e2e9d049bf310448f1964a9512ba99ee058ebbe25",
+      "pipeline/acceptance/cs2_shems/Cs2ShemsAcceptanceTest.java": "c6996295f5a88777b4f9f48aa565a9a34fb6027dabdba1c8e880b246ac7021a3",
+      "pipeline/acceptance/cs3_pllrs/Cs3PllrsAcceptanceTest.java": "f73e4d849f97911b457bf22e3d00d46e82e164666655c49eb8b6e0f20ff172dd",
+      "pipeline/acceptance/cs4_ckms/Cs4CkmsAcceptanceTest.java": "abfbf7da29f3d2652768b6dce3ced785bee53f97d76dea2ad11c09c6e344b8e3",
+      "pipeline/configs/c1_homogeneous.yaml": "3cf4783f6b30794089860691b12c796916d0fe225130f817334f0984252e5647",
+      "pipeline/configs/c2_heterogeneous.yaml": "e642c073be3ce22827435fd4632185d08a29343301b3ab6514a4838aa0d4d0de",
+      "pipeline/configs/c3_heterogeneous_controller.yaml": "80ca891aa6c08bae854d41b8f47908408524347dba68ca4f7b70f1aa0084bf77",
+      "pipeline/configs/c4_homogeneous_controller.yaml": "cad3544550d95b9727f0ddd8ea326af175829e5a3f0429ef8e82843e5865a7a9",
+      "pipeline/OpenClawpipe/__init__.py": "b10a59013897422b9aae5f61ffeb4ee44fd65a1844bfe8b0f4239cd37b8be08b",
+      "pipeline/OpenClawpipe/config.py": "576a99f1e8caefea223373caea437099fff044cfbe6ad7be44c44c57ced4d171",
+      "pipeline/OpenClawpipe/controller.py": "c5a7da2b04628d30076f7ae415f9e8021d11f0cf0d8fa3801d329a8036b513d0",
+      "pipeline/OpenClawpipe/evaluate.py": "a12283b53c1ac98f2e79673a07e45616f0b0cd2c384c69c59aea659dac6b90f4",
+      "pipeline/OpenClawpipe/handoff_contracts.py": "43d6c137150b0f5fb367a6bbce334a98092863c804b77d0e7bed5792918106a6",
+      "pipeline/OpenClawpipe/javabuild.py": "ee2e6b25b03aac4aeccdf3a9b382517fe2d1ce348cb08969f822989be53dddff",
+      "pipeline/OpenClawpipe/orchestrator.py": "828d049345c776de20f5091ce9b4013a2e90e782dc7b19697894ab926353d2ab",
+      "pipeline/OpenClawpipe/pipeline.py": "d9449dc428042345c99f22ec8ab57e84839035097740b92744a4dfff500136c4",
+      "pipeline/OpenClawpipe/report.py": "38de0cfd9b02cba91d46e9c4698cd92b2b2d72d57928d9ab103bbaba45fcc2c7",
+      "pipeline/OpenClawpipe/runtime.py": "d94855703c6be8db35ad9899bb5df8ea44cf5f3743281eeb0b99ce7cc8a6e2d7",
+      "pipeline/OpenClawpipe/tasks.py": "e619c1ad7d06a7defc25040a2f2c53e8adfb66101b67b80901c0ec6129b1fca1",
+      "pipeline/OpenClawpipe/validators.py": "e5c5a40b35423c66e997690b640e96b43d62733d925c5f22641ce4fee0917bec",
+      "pipeline/OpenClawpipe/verdicts.py": "a5da47b35e2e9cb9961f2b99a558a62b1ad13dba5152b06a6449884773551f39",
+      "requirements-OpenClow.lock.txt": "3c5ce6f72b487976bd1bb7bd8a69f3231cda03140b92653a1a8dc1865acef1ef",
+      "run_all_experiments.sh": "0d5ab4de8188294653ab44f06a560cc649882a8b711651967f3e9cc6f2f7bbb0",
+      "run_OpenClaw.sh": "fd273e7765b412158bccad2397093252daeb0f5db41996546d1a11a9fec037b3"
+    },
+    "fingerprint": "044ddc330174291a590bc197fe7e2b45945f87500ed2318640f6fbe1bfcd0981"
+  },
+  "started_at": "2026-10-05T17:49:41.544868-04:00",
+  "OpenClaw_commit_verified": "439334127f012e1ee0685acd5dba288e459af0ec",
+  "preflight": {
+    "endpoint": "http://127.0.0.1:11439",
+    "required_models": [
+      "deepseek-coder:6.7b",
+      "gemma2:9b-instruct-q6_K",
+      "granite3.3:8b",
+      "llama3:8b",
+      "mistral:7b",
+      "qwen2.5-coder:7b-instruct-q4_K_M"
+    ],
+    "available_models": [
+      "codegemma:7b-instruct",
+      "deepseek-coder:6.7b",
+      "deepseek-coder:6.7b-ctx8k",
+      "gemma2:9b-instruct-q6_K",
+      "gemma2:9b-instruct-q6_K-ctx8k",
+      "granite-code:8b-instruct",
+      "granite3.3:8b",
+      "llama3.2:3b",
+      "llama3:8b",
+      "llama3:8b-ctx8k",
+      "mistral:7b",
+      "mistral:7b-ctx8k",
+      "qwen2.5-coder:7b-instruct",
+      "qwen2.5-coder:7b-instruct-ctx8k",
+      "qwen2.5-coder:7b-instruct-q4_K_M",
+      "qwen2.5:7b",
+      "qwen2.5:7b-ctx8k",
+      "starcoder2:7b",
+      "starcoder2:7b-ctx8k"
+    ]
+  },
+  "environment": {
+    "timestamp": "2026-10-05T17:49:41.698102-04:00",
+    "python": "3.14.3 (main, Feb  3 2026, 15:32:20) [Clang 17.0.0 (clang-1700.6.3.2)]",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "java": "openjdk 21.0.8 2025-07-15 LTS\nOpenJDK Runtime Environment Zulu21.44+17-CA (build 21.0.8+9-LTS)\nOpenJDK 64-Bit Server VM Zulu21.44+17-CA (build 21.0.8+9-LTS, mixed mode, sharing)",
+    "maven": "Apache Maven 3.9.12 (848fbb4bf2d427b72bdb2471c22fced7ebd9a7a1)",
+    "ollama_models": [
+      "codegemma:7b-instruct",
+      "deepseek-coder:6.7b",
+      "deepseek-coder:6.7b-ctx8k",
+      "gemma2:9b-instruct-q6_K",
+      "gemma2:9b-instruct-q6_K-ctx8k",
+      "granite-code:8b-instruct",
+      "granite3.3:8b",
+      "llama3.2:3b",
+      "llama3:8b",
+      "llama3:8b-ctx8k",
+      "mistral:7b",
+      "mistral:7b-ctx8k",
+      "qwen2.5-coder:7b-instruct",
+      "qwen2.5-coder:7b-instruct-ctx8k",
+      "qwen2.5-coder:7b-instruct-q4_K_M",
+      "qwen2.5:7b",
+      "qwen2.5:7b-ctx8k",
+      "starcoder2:7b",
+      "starcoder2:7b-ctx8k"
+    ]
+  },
+  "finished_at": "2026-10-05T17:58:32.824201-04:00"
+}

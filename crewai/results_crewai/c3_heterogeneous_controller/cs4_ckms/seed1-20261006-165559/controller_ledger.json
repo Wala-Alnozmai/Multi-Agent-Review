@@ -1,0 +1,182 @@
+{
+  "controller_model": "ollama/gemma2:9b-instruct-q6_K",
+  "max_consistency_rounds": 2,
+  "checks": [
+    "cross_phase",
+    "schema",
+    "traceability"
+  ],
+  "interventions": [
+    {
+      "task_id": "T1",
+      "round_index": 1,
+      "passed": true,
+      "findings": [],
+      "deterministic_findings": [],
+      "semantic_findings": [],
+      "revised": false,
+      "seconds": 0.0001709461212158203
+    },
+    {
+      "task_id": "T2",
+      "round_index": 1,
+      "passed": false,
+      "findings": [
+        "30 element(s) from T1 are absent here: FR1, FR10, FR11, FR12, FR13, FR14, FR15, FR16, FR17, FR18, FR19, FR2 \u2026"
+      ],
+      "deterministic_findings": [
+        "30 element(s) from T1 are absent here: FR1, FR10, FR11, FR12, FR13, FR14, FR15, FR16, FR17, FR18, FR19, FR2 \u2026"
+      ],
+      "semantic_findings": [],
+      "revised": true,
+      "seconds": 36.25122690200806
+    },
+    {
+      "task_id": "T2",
+      "round_index": 2,
+      "passed": false,
+      "findings": [
+        "30 element(s) from T1 are absent here: FR1, FR10, FR11, FR12, FR13, FR14, FR15, FR16, FR17, FR18, FR19, FR2 \u2026"
+      ],
+      "deterministic_findings": [
+        "30 element(s) from T1 are absent here: FR1, FR10, FR11, FR12, FR13, FR14, FR15, FR16, FR17, FR18, FR19, FR2 \u2026"
+      ],
+      "semantic_findings": [],
+      "revised": true,
+      "seconds": 32.601556062698364
+    },
+    {
+      "task_id": "T3",
+      "round_index": 1,
+      "passed": false,
+      "findings": [
+        "18 element(s) from T2 are absent here: UC1, UC10, UC11, UC12, UC13, UC14, UC15, UC16, UC17, UC18, UC2, UC3 \u2026"
+      ],
+      "deterministic_findings": [
+        "18 element(s) from T2 are absent here: UC1, UC10, UC11, UC12, UC13, UC14, UC15, UC16, UC17, UC18, UC2, UC3 \u2026"
+      ],
+      "semantic_findings": [],
+      "revised": true,
+      "seconds": 10.543180227279663
+    },
+    {
+      "task_id": "T3",
+      "round_index": 2,
+      "passed": false,
+      "findings": [
+        "18 element(s) from T2 are absent here: UC1, UC10, UC11, UC12, UC13, UC14, UC15, UC16, UC17, UC18, UC2, UC3 \u2026",
+        "Key -- Course : develops (1, 0..*)",
+        "Developer -- Vault : assigned (1, 0..*)",
+        "SecurityAdministrator -- KeyMaterial : reviews (1, 0..*)"
+      ],
+      "deterministic_findings": [
+        "18 element(s) from T2 are absent here: UC1, UC10, UC11, UC12, UC13, UC14, UC15, UC16, UC17, UC18, UC2, UC3 \u2026"
+      ],
+      "semantic_findings": [
+        "Key -- Course : develops (1, 0..*)",
+        "Developer -- Vault : assigned (1, 0..*)",
+        "SecurityAdministrator -- KeyMaterial : reviews (1, 0..*)"
+      ],
+      "revised": true,
+      "seconds": 11.999415159225464
+    },
+    {
+      "task_id": "T4",
+      "round_index": 1,
+      "passed": false,
+      "findings": [
+        "Key.expirationStatus  - The new artifact does not specify an `ExpirationStatus` for the `Key` class.",
+        "Key.cryptographicPolicy - The new artifact does not specify a `CryptographicPolicy` for the `Key` class."
+      ],
+      "deterministic_findings": [],
+      "semantic_findings": [
+        "Key.expirationStatus  - The new artifact does not specify an `ExpirationStatus` for the `Key` class.",
+        "Key.cryptographicPolicy - The new artifact does not specify a `CryptographicPolicy` for the `Key` class."
+      ],
+      "revised": true,
+      "seconds": 34.310598850250244
+    },
+    {
+      "task_id": "T4",
+      "round_index": 2,
+      "passed": false,
+      "findings": [
+        "Key.expirationStatus  - The new artifact does not specify an `ExpirationStatus` for the `Key` class.",
+        "Key.cryptographicPolicy - The new artifact does not specify a `CryptographicPolicy` for the `Key` class."
+      ],
+      "deterministic_findings": [],
+      "semantic_findings": [
+        "Key.expirationStatus  - The new artifact does not specify an `ExpirationStatus` for the `Key` class.",
+        "Key.cryptographicPolicy - The new artifact does not specify a `CryptographicPolicy` for the `Key` class."
+      ],
+      "revised": true,
+      "seconds": 34.121147871017456
+    },
+    {
+      "task_id": "T5",
+      "round_index": 1,
+      "passed": false,
+      "findings": [
+        "Key.develop()  - The `develop()` method in the new artifact does not take a `vaultId` parameter, while the UML diagram specifies that the `Key` object should be assigned to a `Vault`.",
+        "Key.associate() - The `associate()` method in the new artifact does not take a `KeyRequest` parameter, while the UML diagram specifies that the `Key` object should be associated with a `KeyRequest`."
+      ],
+      "deterministic_findings": [],
+      "semantic_findings": [
+        "Key.develop()  - The `develop()` method in the new artifact does not take a `vaultId` parameter, while the UML diagram specifies that the `Key` object should be assigned to a `Vault`.",
+        "Key.associate() - The `associate()` method in the new artifact does not take a `KeyRequest` parameter, while the UML diagram specifies that the `Key` object should be associated with a `KeyRequest`."
+      ],
+      "revised": true,
+      "seconds": 35.76684093475342
+    },
+    {
+      "task_id": "T5",
+      "round_index": 2,
+      "passed": false,
+      "findings": [
+        "Key.develop()  - The `develop()` method in the new artifact does not take a `vaultId` parameter, while the UML diagram specifies that the `Key` object should be assigned to a `Vault`.",
+        "Key.associate() - The `associate()` method in the new artifact does not take a `KeyRequest` parameter, while the UML diagram specifies that the `Key` object should be associated with a `KeyRequest`."
+      ],
+      "deterministic_findings": [],
+      "semantic_findings": [
+        "Key.develop()  - The `develop()` method in the new artifact does not take a `vaultId` parameter, while the UML diagram specifies that the `Key` object should be assigned to a `Vault`.",
+        "Key.associate() - The `associate()` method in the new artifact does not take a `KeyRequest` parameter, while the UML diagram specifies that the `Key` object should be associated with a `KeyRequest`."
+      ],
+      "revised": true,
+      "seconds": 36.74708127975464
+    },
+    {
+      "task_id": "T6",
+      "round_index": 1,
+      "passed": false,
+      "findings": [
+        "Code is not emitted inside fenced java code blocks."
+      ],
+      "deterministic_findings": [
+        "Code is not emitted inside fenced java code blocks."
+      ],
+      "semantic_findings": [],
+      "revised": true,
+      "seconds": 32.34423303604126
+    },
+    {
+      "task_id": "T6",
+      "round_index": 2,
+      "passed": false,
+      "findings": [
+        "Code is not emitted inside fenced java code blocks."
+      ],
+      "deterministic_findings": [
+        "Code is not emitted inside fenced java code blocks."
+      ],
+      "semantic_findings": [],
+      "revised": false,
+      "seconds": 30.01803493499756
+    }
+  ],
+  "summary": {
+    "tasks_gated": 6,
+    "tasks_passed_first_check": 1,
+    "revisions_forced": 9,
+    "total_findings": 17
+  }
+}

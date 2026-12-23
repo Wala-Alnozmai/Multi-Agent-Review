@@ -1,0 +1,1796 @@
+{
+  "scope": {
+    "root": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review",
+    "read_only_originals": true,
+    "no_model_calls": true,
+    "method": "Static executable-source audit plus complete manifest and stored model-call inventory; offline parser probes. Current source may postdate recorded runs; historical parser behavior is not reconstructed solely from current files."
+  },
+  "findings": [
+    {
+      "id": "architecture",
+      "finding": "Both runners implement the same application-level serial producer/reviewer chain, followed by a consistency hook and optional deterministic handoff orchestrator. CrewAI creates single-agent/single-task Crews, not a native hierarchical manager. Hermes runs the real AIAgent loop but with toolsets, memory, persistence, compression and fallback disabled and empty conversation history. Delegation is a Python call to run_single_task, not model-selected tool delegation.",
+      "evidence": [
+        {
+          "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/pipeline/maspipe/pipeline.py",
+          "start_line": 153,
+          "end_line": 163,
+          "excerpt": "def _run_single(agent: Agent, description: str, expected_output: str) -> tuple[str, int, int]:\n    \"\"\"Run one agent on one task and return (raw output, prompt tok, completion tok).\"\"\"\n    task = Task(description=description, agent=agent, expected_output=expected_output)\n    crew = Crew(agents=[agent], tasks=[task], verbose=False)\n    result = crew.kickoff()\n    raw = result.tasks_output[0].raw if result.tasks_output else \"\"\n    p, c = _usage(result)\n    return raw or \"\", p, c\n\n\nclass Pipeline:"
+        },
+        {
+          "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/pipeline/maspipe/orchestrator.py",
+          "start_line": 216,
+          "end_line": 229,
+          "excerpt": "        task_spec = self.tasks_map[task_id]\n        self.log(f\"   \u2192 Delegating to Producer-Reviewer pair...\")\n        self.log(f\"      Task: {task_spec.name}\")\n        self.log(f\"      Upstream: {task_spec.upstream}\")\n        \n        try:\n            # Call pipeline's single-task execution\n            result = pipeline.run_single_task(task_id, self.artifacts)\n            \n            if result and result.artifact:\n                self.log(f\"   \u2713 Received artifact ({len(result.artifact)} chars)\")\n                self.log(f\"      Iterations: {result.iterations_used}\")\n                self.log(f\"      Approved: {result.approved}\")\n                return result.artifact"
+        },
+        {
+          "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/pipeline/hermespipe/runtime.py",
+          "start_line": 125,
+          "end_line": 156,
+          "excerpt": "    # Hermes' 64K admission floor is for tool calling. This frozen experiment\n    # has no tools and requires 8192; suppress only that admission check.\n    # This does not change the served window: NativeCompletions sends num_ctx.\n    with patch('agent.agent_init._enforce_minimum_context', lambda _: None):\n        ai = cls(model=spec.model, base_url=spec.base_url + '/v1', api_key='ollama',\n             provider='custom', api_mode='chat_completions', enabled_toolsets=[],\n             skip_context_files=True, load_soul_identity=False, skip_memory=True,\n             skip_background_review=True, fallback_model=[], quiet_mode=True,\n             max_iterations=1, max_tokens=spec.max_tokens, reasoning_config={'enabled': False},\n             request_overrides={'temperature': spec.temperature, 'top_p': spec.top_p},\n             side_agent=True, checkpoints_enabled=False)\n    native = NativeCompletions(agent, description, expected_output)\n    # Keep the real loop, but exclude general-purpose Hermes identity/instructions.\n    ai._build_system_prompt = lambda *args, **kwargs: agent.system_prompt\n    ai.compression_enabled = False\n    ai._persist_disabled = True\n    ai._skip_mcp_refresh = True\n    ai._disable_streaming = True\n    ai._api_max_retries = 1\n    ai._auto_recovery_cycles = 0\n    ai._fallback_chain = []\n    ai._fallback_model = None\n    ai.tools = []\n    # Hermes uses per-request clients, so replace its request-client factory,\n    # not only the constructor's pooled client.\n    bridge = SimpleNamespace(chat=SimpleNamespace(completions=native), close=lambda: None)\n    ai._create_request_openai_client = lambda **kwargs: bridge\n    ai.client.chat.completions = native\n    try:\n        result = ai.run_conversation(user_message=description + '\\n\\nExpected output:\\n' + expected_output,\n                                     system_message=agent.system_prompt, conversation_history=[],\n                                     task_id=agent.task_id or agent.name)"
+        }
+      ]
+    },
+    {
+      "id": "prompt_transport",
+      "finding": "Current CrewAI native adapter ignores framework-built messages and reconstructs role/goal/backstory + description/expected output, matching Hermes native chat. Generic CrewAI ReAct scaffolding is not evidence of the current run treatment.",
+      "evidence": [
+        {
+          "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/pipeline/maspipe/native_llm.py",
+          "start_line": 36,
+          "end_line": 41,
+          "excerpt": "def hermes_system_prompt(role: str, goal: str, backstory: str) -> str:\n    return f\"{role}\\nGoal: {goal}\\nBackstory: {backstory}\"\n\n\ndef hermes_user_message(description: str, expected_output: str) -> str:\n    return description + \"\\n\\nExpected output:\\n\" + expected_output"
+        },
+        {
+          "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/pipeline/maspipe/native_llm.py",
+          "start_line": 67,
+          "end_line": 91,
+          "excerpt": "    def payload(self, role: str, goal: str, backstory: str,\n                description: str, expected_output: str) -> dict[str, Any]:\n        return {\n            \"model\": self.model,\n            \"messages\": [\n                {\"role\": \"system\", \"content\": hermes_system_prompt(role, goal, backstory)},\n                {\"role\": \"user\", \"content\": hermes_user_message(description, expected_output)},\n            ],\n            \"stream\": False,\n            \"options\": self.options(),\n        }\n\n    def call(self, messages: Any, tools: Any = None, callbacks: Any = None,\n             available_functions: Any = None, from_task: Any = None,\n             from_agent: Any = None, response_model: Any = None, **_: Any) -> str:\n        if tools:\n            raise ValueError(\"experiment transport forbids tools\")\n        if from_task is None or from_agent is None:\n            raise RuntimeError(\"OllamaNativeLLM needs CrewAI's task/agent context\")\n        if (self.base_url or \"\").rstrip(\"/\") != EXPERIMENT_ENDPOINT:\n            raise ValueError(f\"experiment requires Ollama at {EXPERIMENT_ENDPOINT}\")\n        body = self.payload(from_agent.role, from_agent.goal, from_agent.backstory,\n                            from_task.description, from_task.expected_output)\n        with httpx.Client(timeout=self.timeout_s) as client:\n            resp = client.post(EXPERIMENT_ENDPOINT + \"/api/chat\", json=body)"
+        },
+        {
+          "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/pipeline/hermespipe/runtime.py",
+          "start_line": 51,
+          "end_line": 53,
+          "excerpt": "    @property\n    def system_prompt(self):\n        return f'{self.role}\\nGoal: {self.goal}\\nBackstory: {self.backstory}'"
+        },
+        {
+          "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/pipeline/hermespipe/runtime.py",
+          "start_line": 72,
+          "end_line": 90,
+          "excerpt": "        options = {'temperature': spec.temperature, 'top_p': spec.top_p}\n        for key, value in [('seed', spec.seed), ('num_ctx', spec.num_ctx), ('num_predict', spec.max_tokens)]:\n            if value is not None:\n                options[key] = value\n        messages = kwargs['messages']\n        payload = {'model': spec.model, 'messages': messages, 'stream': False, 'options': options}\n        row = {'engine': 'run_agent.AIAgent.run_conversation', 'task_id': self.agent.task_id,\n               'actor': self.agent.phase or ('reviewer' if 'reviewer' in self.agent.name.lower() else 'producer'),\n               'prompt': self.description, 'seed': spec.seed, 'temperature': spec.temperature,\n               'top_p': spec.top_p, 'num_ctx': spec.num_ctx, 'max_tokens': spec.max_tokens,\n               'phase': self.agent.phase or self.agent.name, 'role': self.agent.role,\n               'system_prompt': self.agent.system_prompt, 'description': self.description,\n               'expected_output': self.expected_output, 'messages': messages,\n               'model': spec.model, 'base_url': spec.base_url, 'settings': options,\n               'request': payload, 'raw_response': '', 'response': None, 'error': None,\n               'tokens': {'prompt_tokens': 0, 'completion_tokens': 0}}\n        start = time.time()\n        try:\n            result = _post_json(spec.base_url.rstrip('/') + '/api/chat', payload)"
+        }
+      ]
+    },
+    {
+      "id": "registry",
+      "finding": "Actual six-step T3 is Domain Modeling, a conceptual class diagram; T4 combines sequence and design-class modelling. Dependencies are immediate predecessor only, not the whole approved ledger.",
+      "evidence": [
+        {
+          "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/pipeline/maspipe/tasks.py",
+          "start_line": 815,
+          "end_line": 823,
+          "excerpt": "S3 = TaskSpec(\n    task_id=\"T3\",\n    name=\"Domain Modeling\",\n    artifact_filename=\"T3_domain_model.md\",\n    producer_role=\"Domain Modeling Expert\",\n    producer_goal=(\n        \"Identify domain classes, attributes, associations, and multiplicities from the \"\n        \"use case specifications without introducing any implementation-level details. \"\n        \"Produce a conceptual UML class diagram.\""
+        },
+        {
+          "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/pipeline/maspipe/tasks.py",
+          "start_line": 881,
+          "end_line": 898,
+          "excerpt": "    review_reject_hint=(\n        \"REJECTED: Invalid or incomplete domain model. Must be a conceptual UML class diagram \"\n        \"with classes, attributes, and associations \u2014 no implementation details.\"\n    ),\n    upstream=(\"T2\",),\n    validator_key=\"six_T3\",\n)\n\nS4 = TaskSpec(\n    task_id=\"T4\",\n    name=\"Design Modeling\",\n    artifact_filename=\"T4_design_model.md\",\n    producer_role=\"Design Modeling Expert\",\n    producer_goal=(\n        \"Model object lifelines, method calls, message order, and return flows for each \"\n        \"system operation as UML sequence diagrams, then transform the domain model into \"\n        \"an implementation-oriented design class diagram with typed attributes, operations, \"\n        \"visibility modifiers, relationships, and navigability.\""
+        },
+        {
+          "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/pipeline/maspipe/tasks.py",
+          "start_line": 952,
+          "end_line": 959,
+          "excerpt": "    ),\n    review_reject_hint=(\n        \"REJECTED: Incomplete or invalid design model. Must include sequence diagrams for \"\n        \"all system operations and a complete design class diagram with visibility and methods.\"\n    ),\n    upstream=(\"T3\",),\n    validator_key=\"six_T4\",\n)"
+        },
+        {
+          "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/pipeline/maspipe/tasks.py",
+          "start_line": 1098,
+          "end_line": 1105,
+          "excerpt": "    upstream=(\"T5\",),\n    validator_key=\"six_T6\",\n)\n\nSIX_STEP_TASKS: dict[str, TaskSpec] = {\n    t.task_id: t for t in (S1, S2, S3, S4, S5, S6)\n}\nSIX_STEP_ORDER = [\"T1\", \"T2\", \"T3\", \"T4\", \"T5\", \"T6\"]"
+        }
+      ]
+    },
+    {
+      "id": "id_contract_mismatch",
+      "finding": "T1 demands FR/NFR and UC IDs, but T2 does not explicitly require retaining FR/NFR labels. Controller requires every FR/NFR from T1 in T2 and every UC from T2 in conceptual T3. T3 prompt asks classes/attributes/associations, not an explicit UC traceability section. Controller ID_PATTERNS[T3] also incorrectly models domain identifiers as UC IDs. This can force stylistic label revisions rather than improve semantics.",
+      "evidence": [
+        {
+          "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/pipeline/maspipe/controller.py",
+          "start_line": 43,
+          "end_line": 47,
+          "excerpt": "ID_PATTERNS = {\n    \"T1\": re.compile(r\"\\b((?:FR|NFR)\\d+)\\b\"),\n    \"T2\": re.compile(r\"\\b(UC\\d+)\\b\"),\n    \"T3\": re.compile(r\"\\b(UC\\d+)\\b\"),\n}"
+        },
+        {
+          "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/pipeline/maspipe/controller.py",
+          "start_line": 135,
+          "end_line": 154,
+          "excerpt": "    def _traceability_findings(self, task_id: str, artifact: str,\n                               artifacts: dict[str, str]) -> list[str]:\n        \"\"\"Upstream identifiers that vanished downstream, computed exactly.\"\"\"\n        findings: list[str] = []\n        spec = self.tasks_map[task_id]\n        for dep in spec.upstream:\n            pattern = ID_PATTERNS.get(dep)\n            if pattern is None:\n                continue\n            upstream_ids = set(pattern.findall(artifacts.get(dep, \"\")))\n            if not upstream_ids:\n                continue\n            present = {i for i in upstream_ids if re.search(rf\"\\b{i}\\b\", artifact)}\n            missing = sorted(upstream_ids - present)\n            if missing:\n                findings.append(\n                    f\"{len(missing)} element(s) from {dep} are absent here: \"\n                    f\"{', '.join(missing[:12])}\"\n                    + (\" \u2026\" if len(missing) > 12 else \"\")\n                )"
+        },
+        {
+          "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/pipeline/maspipe/tasks.py",
+          "start_line": 776,
+          "end_line": 791,
+          "excerpt": "    instructions=(\n        \"Using the use case model from the previous task (provided below), write a detailed \"\n        \"specification for every use case identified in that model.\\n\\n\"\n        \"For each use case include:\\n\"\n        \"1. Use Case ID and Name (matching the model)\\n\"\n        \"2. Actors involved\\n\"\n        \"3. Preconditions (system state before execution)\\n\"\n        \"4. Postconditions (system state after successful execution)\\n\"\n        \"5. Main Flow (numbered steps)\\n\"\n        \"6. Alternative Flows (referencing the step they branch from, e.g. '3a: If...')\\n\"\n        \"7. System Operations derived from the flows \u2014 format: \"\n        \"operationName(param1: Type, ...): ReturnType\\n\\n\"\n        \"Guidelines:\\n\"\n        \"- Every use case from the model must have a complete specification.\\n\"\n        \"- System operations capture only user-initiated actions, not system responses.\\n\"\n        \"- Use clear, consistent terminology throughout.\\n\""
+        },
+        {
+          "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/pipeline/maspipe/tasks.py",
+          "start_line": 840,
+          "end_line": 879,
+          "excerpt": "    instructions=(\n        \"Based on the use case specifications from the previous task (provided below), \"\n        \"create a conceptual UML class diagram representing the domain model.\\n\\n\"\n        \"Steps:\\n\"\n        \"1. Identify domain classes from nouns in the use case specifications \"\n        \"(e.g., Student, Course, Registration).\\n\"\n        \"2. List attributes for each class using simple names only \u2014 no data types, \"\n        \"no visibility modifiers, no methods.\\n\"\n        \"3. Identify associations between classes and specify multiplicities \"\n        \"(e.g., 1, 0..1, 1..*, 0..*).\\n\"\n        \"4. Use association names or role names where helpful.\\n\"\n        \"5. Represent the domain model as a UML class diagram (PlantUML is acceptable).\\n\\n\"\n        \"Guidelines:\\n\"\n        \"- Do NOT include methods, constructors, visibility modifiers, or getters/setters.\\n\"\n        \"- Do NOT introduce implementation classes (List, Map, database tables, etc.).\\n\"\n        \"- Use composition or aggregation only when semantically justified.\\n\\n\"\n        \"Output format:\\n\"\n        \"  Domain Classes:\\n\"\n        \"    - ClassName: attribute1, attribute2\\n\"\n        \"  Associations:\\n\"\n        \"    - ClassA association-name ClassB (multiplicity)\\n\"\n        \"  UML Domain Model (PlantUML):\\n\"\n        \"    @startuml\\n\"\n        \"    class Student\\n\"\n        \"    class Course\\n\"\n        \"    Student -- Course : enrolls in\\n\"\n        \"    @enduml\\n\"\n    ),\n    expected_output=(\n        \"A conceptual domain model with domain classes and their attributes (no types, no \"\n        \"methods), associations with multiplicities, and a UML class diagram in PlantUML \"\n        \"notation \u2014 no implementation details.\"\n    ),\n    review_criteria=(\n        \"- All domain classes are identified from the use case specifications.\\n\"\n        \"- Attributes are listed as simple names with no types, visibility, or methods.\\n\"\n        \"- Associations and multiplicities are correct and semantically meaningful.\\n\"\n        \"- No methods, constructors, or visibility modifiers are present.\\n\"\n        \"- PlantUML notation is correct.\\n\"\n        \"- The model is traceable to the use case specifications.\\n\""
+        }
+      ]
+    },
+    {
+      "id": "template_contamination",
+      "finding": "Shared T1 and T3 examples hard-code Student/Course/Registration, which match UCRAS but need not match other case domains. This is a contamination risk, not proof every model copied examples. T4 structural validator is sequence-diagram validator although its task also requires a design class diagram.",
+      "evidence": [
+        {
+          "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/pipeline/maspipe/tasks.py",
+          "start_line": 724,
+          "end_line": 730,
+          "excerpt": "        \"  UML Use Case Diagram (PlantUML):\\n\"\n        \"    @startuml\\n\"\n        \"    left to right direction\\n\"\n        \"    actor Student\\n\"\n        \"    rectangle System\\n\"\n        \"    Student --> (Register for Course)\\n\"\n        \"    @enduml\\n\""
+        },
+        {
+          "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/pipeline/maspipe/tasks.py",
+          "start_line": 840,
+          "end_line": 866,
+          "excerpt": "    instructions=(\n        \"Based on the use case specifications from the previous task (provided below), \"\n        \"create a conceptual UML class diagram representing the domain model.\\n\\n\"\n        \"Steps:\\n\"\n        \"1. Identify domain classes from nouns in the use case specifications \"\n        \"(e.g., Student, Course, Registration).\\n\"\n        \"2. List attributes for each class using simple names only \u2014 no data types, \"\n        \"no visibility modifiers, no methods.\\n\"\n        \"3. Identify associations between classes and specify multiplicities \"\n        \"(e.g., 1, 0..1, 1..*, 0..*).\\n\"\n        \"4. Use association names or role names where helpful.\\n\"\n        \"5. Represent the domain model as a UML class diagram (PlantUML is acceptable).\\n\\n\"\n        \"Guidelines:\\n\"\n        \"- Do NOT include methods, constructors, visibility modifiers, or getters/setters.\\n\"\n        \"- Do NOT introduce implementation classes (List, Map, database tables, etc.).\\n\"\n        \"- Use composition or aggregation only when semantically justified.\\n\\n\"\n        \"Output format:\\n\"\n        \"  Domain Classes:\\n\"\n        \"    - ClassName: attribute1, attribute2\\n\"\n        \"  Associations:\\n\"\n        \"    - ClassA association-name ClassB (multiplicity)\\n\"\n        \"  UML Domain Model (PlantUML):\\n\"\n        \"    @startuml\\n\"\n        \"    class Student\\n\"\n        \"    class Course\\n\"\n        \"    Student -- Course : enrolls in\\n\"\n        \"    @enduml\\n\""
+        },
+        {
+          "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/pipeline/maspipe/validators.py",
+          "start_line": 187,
+          "end_line": 192,
+          "excerpt": "    \"six_T1\": valid_use_case_model,       # T1 = Use Case Modeling\n    \"six_T2\": valid_use_case_spec,        # T2 = Use Case Specification\n    \"six_T3\": valid_domain_model,         # T3 = Domain Modeling\n    \"six_T4\": valid_sequence_diagram,     # T4 = Design Modeling (has seq diagrams)\n    \"six_T5\": valid_implementation,       # T5 = Java Implementation\n    \"six_T6\": valid_test_suite,           # T6 = JUnit 5 Testing"
+        }
+      ]
+    },
+    {
+      "id": "pass_parsing",
+      "finding": "Current reviewer parser requires first cleaned line exactly APPROVED and excludes later unfenced explicit REJECTED verdicts; it is not the historical arbitrary substring parser. Controller parser remains permissive: blank/error response returns no findings; CONSISTENT in first 40 chars before INCONSISTENT passes; unrecognized nonempty prose yields no findings. It selects case-insensitively but splits case-sensitively on INCONSISTENT:, so lowercase inconsistency can raise IndexError.",
+      "evidence": [
+        {
+          "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/pipeline/maspipe/verdicts.py",
+          "start_line": 5,
+          "end_line": 24,
+          "excerpt": "_REJECTION = re.compile(r'^REJECTED(?:[ \\t]*:[ \\t]*[^\\n]*|[ \\t]*)$', re.I)\n\ndef reviewer_approved(output):\n    text = strip_thought_block(output)\n    lines = text.splitlines()\n    if not lines or lines[0].strip().upper() != 'APPROVED':\n        return False\n    # Only an explicit line-leading, unfenced rejection conflicts. Quoted\n    # strings, rubric occurrences and negations are not verdicts.\n    fence = None\n    for line in lines[1:]:\n        stripped = line.strip()\n        marker = re.match(r'^(```|~~~)', stripped)\n        if marker:\n            if fence is None: fence = marker.group(1)\n            elif fence == marker.group(1): fence = None\n            continue\n        if fence is None and _REJECTION.fullmatch(stripped):\n            return False\n    return True"
+        },
+        {
+          "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/pipeline/maspipe/controller.py",
+          "start_line": 239,
+          "end_line": 255,
+          "excerpt": "        try:\n            from .call_audit import audit_context\n            with audit_context(task_id, \"controller\"):\n                result = Crew(agents=[self.agent], tasks=[task], verbose=False).kickoff()\n            raw = strip_thought_block(\n                result.tasks_output[0].raw if result.tasks_output else \"\"\n            )\n        except Exception as exc:\n            self.log(f\"  controller: semantic check failed ({friendly_llm_error(exc, self.spec)}); skipping\")\n            return []\n        if not raw or \"CONSISTENT\" in raw.upper().split(\"INCONSISTENT\")[0][:40]:\n            return []\n        return [\n            line.split(\"INCONSISTENT:\", 1)[1].strip()\n            for line in raw.splitlines()\n            if \"INCONSISTENT:\" in line.upper()\n        ][:3]"
+        },
+        {
+          "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/pipeline/hermespipe/controller.py",
+          "start_line": 227,
+          "end_line": 239,
+          "excerpt": "        try:\n            output, _, _ = run_single(self.agent, prompt, \"CONSISTENT, or up to three 'INCONSISTENT: ...' lines\")\n            raw = strip_thought_block(output)\n        except Exception as exc:\n            self.log(f\"  controller: semantic check failed ({friendly_llm_error(exc, self.spec)}); skipping\")\n            return []\n        if not raw or \"CONSISTENT\" in raw.upper().split(\"INCONSISTENT\")[0][:40]:\n            return []\n        return [\n            line.split(\"INCONSISTENT:\", 1)[1].strip()\n            for line in raw.splitlines()\n            if \"INCONSISTENT:\" in line.upper()\n        ][:3]"
+        }
+      ]
+    },
+    {
+      "id": "truncation",
+      "finding": "Configured upstream_char_limit is null, so producer input keeps full predecessor text, but semantic controller always silently clips each upstream artifact to 6000 characters and candidate to 8000; revision prompt clips current artifact to 8000. Character clipping is independent of configured 8192-token context/4096-token completion limits.",
+      "evidence": [
+        {
+          "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/pipeline/maspipe/pipeline.py",
+          "start_line": 259,
+          "end_line": 271,
+          "excerpt": "    def _upstream_block(self, spec: TaskSpec) -> str:\n        \"\"\"Render the approved upstream artifacts this task depends on.\"\"\"\n        limit = self.config.upstream_char_limit\n        chunks: list[str] = []\n        for dep in spec.upstream:\n            artifact = self.artifacts.get(dep, \"\")\n            if not artifact:\n                continue\n            dep_name = self.tasks_map[dep].name\n            body = artifact if limit is None else artifact[:limit]\n            if limit is not None and len(artifact) > limit:\n                body += \"\\n...[truncated]\"\n            chunks.append(f\"### Upstream artifact \u2014 {dep} {dep_name}\\n{body}\\n\")"
+        },
+        {
+          "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/pipeline/maspipe/controller.py",
+          "start_line": 216,
+          "end_line": 227,
+          "excerpt": "        context = \"\\n\\n\".join(\n            f\"### {dep} {self.tasks_map[dep].name}\\n{artifacts.get(dep, '')[:6000]}\"\n            for dep in spec.upstream if artifacts.get(dep)\n        )\n        if not context:\n            return []\n        prompt = (\n            \"You are checking one software artifact against the artifacts approved \"\n            \"before it. Report ONLY contradictions: elements the upstream artifacts \"\n            \"specify that this artifact contradicts, renames, or silently drops.\\n\\n\"\n            f\"{context}\\n\\n\"\n            f\"### Newly produced {spec.name}\\n{artifact[:8000]}\\n\\n\""
+        },
+        {
+          "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/pipeline/maspipe/pipeline.py",
+          "start_line": 423,
+          "end_line": 429,
+          "excerpt": "        spec = self.tasks_map[task_id]\n        producer = self._producer(spec)\n        prompt = self._producer_prompt(spec, feedback)\n        prompt += (\n            \"\\n\\n### Current artifact to correct\\n\"\n            f\"{current[:8000]}\\n\\n\"\n            \"Return the complete corrected artifact, not a diff or commentary.\""
+        }
+      ]
+    },
+    {
+      "id": "revision_acceptance",
+      "finding": "Controller runs after reviewer approval or rejected fallback. Revisions receive structural validation only, no reviewer re-review; approved flag remains from pre-controller candidate. With two rounds, final round revision is returned without another consistency check. No-change revisions are accepted even with findings. Revision attempt accounting can miss calls because task result is stored only after controller hook.",
+      "evidence": [
+        {
+          "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/pipeline/maspipe/pipeline.py",
+          "start_line": 378,
+          "end_line": 410,
+          "excerpt": "        fallback_used = False\n        if final is None:\n            # Baseline fallback: keep the best rejected artifact rather than nothing,\n            # so downstream tasks still receive an input (and the run stays scorable).\n            final = best_valid or last_attempt or \"\"\n            fallback_used = bool(final)\n            self.log(\n                \"  \u26a0 no approval within N iterations; \"\n                f\"{'using best rejected artifact' if fallback_used else 'no artifact produced'}\"\n            )\n\n        # Controller hook (Configuration 3 only; None for C1/C2).\n        if self.controller is not None:\n            revised = self.controller.on_artifact(\n                task_id=task_id, artifact=final, artifacts=self.artifacts, pipeline=self\n            )\n            if revised is not None:\n                final = revised\n\n        result = TaskResult(\n            task_id=task_id,\n            name=spec.name,\n            model=model_name,\n            artifact=final,\n            approved=approved,\n            fallback_used=fallback_used,\n            iterations_used=iterations_used,\n            attempts=attempts,\n            reviews=reviews,\n            seconds=time.time() - t_task,\n        )\n        self.artifacts[task_id] = final\n        self.results[task_id] = result"
+        },
+        {
+          "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/pipeline/maspipe/pipeline.py",
+          "start_line": 439,
+          "end_line": 449,
+          "excerpt": "        candidate = strip_thought_block(raw)\n        ok = spec.validator(raw)\n\n        result = self.results.get(task_id)\n        if result is not None:\n            result.attempts.append(\n                Attempt(0, 0, ok, len(candidate), time.time() - t0, ptok, ctok, err)\n            )\n        if not ok or not candidate:\n            return current\n        return candidate"
+        },
+        {
+          "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/pipeline/maspipe/controller.py",
+          "start_line": 269,
+          "end_line": 311,
+          "excerpt": "        current = artifact\n        for round_index in range(1, self.max_rounds + 1):\n            t0 = time.time()\n            deterministic: list[str] = []\n            if \"traceability\" in self.checks:\n                deterministic += self._traceability_findings(task_id, current, artifacts)\n            if \"schema\" in self.checks:\n                deterministic += self._schema_findings(task_id, current)\n            semantic: list[str] = []\n            if \"cross_phase\" in self.checks and current:\n                semantic = self._semantic_findings(task_id, current, artifacts)\n\n            findings = deterministic + semantic\n            if not findings:\n                self.ledger.append(LedgerEntry(\n                    task_id, round_index, True, [], deterministic, semantic,\n                    False, time.time() - t0,\n                ))\n                self.log(f\"  controller: {task_id} consistent\")\n                return None if current == artifact else current\n\n            self.log(f\"  controller: {task_id} round {round_index} \u2014 \"\n                     f\"{len(findings)} finding(s), requesting revision\")\n            for f in findings[:4]:\n                self.log(f\"    \u00b7 {f[:150]}\")\n\n            feedback = (\n                \"A cross-phase consistency check found the following problems. \"\n                \"Fix every one of them and return the complete corrected artifact:\\n\"\n                + \"\\n\".join(f\"- {f}\" for f in findings)\n            )\n            revised = pipeline.revise_artifact(task_id, current, feedback)\n            improved = bool(revised) and revised != current\n            self.ledger.append(LedgerEntry(\n                task_id, round_index, False, findings, deterministic, semantic,\n                improved, time.time() - t0,\n            ))\n            if not improved:\n                self.log(f\"  controller: {task_id} revision produced no change; accepting\")\n                return None if current == artifact else current\n            current = revised\n\n        return None if current == artifact else current"
+        }
+      ]
+    },
+    {
+      "id": "orchestrator",
+      "finding": "C3/C4 enable both semantic controller and deterministic orchestrator, whereas C1/C2 enable neither. Therefore treatment is a controller+handoff-validation bundle, not only one model. fail_fast=false lets failed nonempty handoffs advance. max_revision_rounds is stored/reported but orchestration loop makes no revision call; reported orchestrator model does not imply an orchestrator LLM invocation.",
+      "evidence": [
+        {
+          "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/pipeline/maspipe/orchestrator.py",
+          "start_line": 100,
+          "end_line": 117,
+          "excerpt": "        self.log = log\n        \n        # Policy settings\n        policy = policy or {}\n        self.max_revision_rounds = int(policy.get(\"max_revision_rounds\", 2))\n        self.enforce_contracts = policy.get(\"enforce_handoff_contracts\", True)\n        self.fail_fast = policy.get(\"fail_fast\", True)\n        \n        # State\n        self.artifacts: Dict[str, str] = {}\n        self.validations: List[HandoffValidation] = []\n        self.current_phase: str = \"\"\n        \n        # Log orchestrator initialization\n        self.log(f\"\\n\ud83c\udfaf Orchestrator initialized: {self.spec.litellm_model}\")\n        self.log(f\"   Policy: max_revisions={self.max_revision_rounds}, \"\n                 f\"enforce_contracts={self.enforce_contracts}, \"\n                 f\"fail_fast={self.fail_fast}\")"
+        },
+        {
+          "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/pipeline/maspipe/orchestrator.py",
+          "start_line": 151,
+          "end_line": 200,
+          "excerpt": "        for task_id in self.task_order:\n            self.current_phase = task_id\n            task_spec = self.tasks_map[task_id]\n            \n            self.log(f\"\\n{'=' * 80}\")\n            self.log(f\"\ud83d\udccd Phase: {task_id} \u2014 {task_spec.name}\")\n            self.log(f\"{'=' * 80}\")\n            \n            # Delegate to Producer-Reviewer pair\n            artifact = self._delegate_phase(task_id, pipeline)\n            \n            if not artifact:\n                self.log(f\"\u274c {task_id} failed to produce artifact\")\n                failed_task = task_id\n                break\n            \n            # Validate handoff contract\n            validation = self._validate_handoff(task_id, artifact)\n            self.validations.append(validation)\n            \n            # Check if validation passed\n            if validation.status == \"failed\":\n                self.log(f\"\u26a0\ufe0f  {task_id} failed handoff validation:\")\n                for v in validation.violations[:5]:\n                    self.log(f\"     \u00b7 {v}\")\n                \n                if self.enforce_contracts and self.fail_fast:\n                    self.log(f\"\u274c Stopping orchestration (fail-fast mode)\")\n                    failed_task = task_id\n                    break\n                else:\n                    self.log(f\"\u26a0\ufe0f  Accepting with warnings (enforce_contracts=False)\")\n            \n            # Accept artifact\n            self.artifacts[task_id] = artifact\n            completed_tasks.append(task_id)\n            \n            status_icon = \"\u2705\" if validation.status == \"passed\" else \"\u26a0\ufe0f\"\n            self.log(f\"{status_icon} {task_id} accepted ({validation.status})\")\n        \n        # Generate integration report\n        elapsed = time.time() - start_time\n        report = self._generate_integration_report(\n            system_description, \n            elapsed, \n            completed_tasks,\n            failed_task\n        )\n        \n        return report"
+        },
+        {
+          "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/pipeline/maspipe/orchestrator.py",
+          "start_line": 242,
+          "end_line": 300,
+          "excerpt": "    def _validate_handoff(self, task_id: str, artifact: str) -> HandoffValidation:\n        \"\"\"Validate artifact against its handoff contract.\n        \n        Args:\n            task_id: Task that produced the artifact\n            artifact: The artifact to validate\n            \n        Returns:\n            HandoffValidation result\n        \"\"\"\n        t0 = time.time()\n        \n        contract = HANDOFF_CONTRACTS.get(task_id)\n        if not contract:\n            # No contract defined, accept by default\n            self.log(f\"   \u2139\ufe0f  No handoff contract defined for {task_id}\")\n            return HandoffValidation(\n                task_id=task_id,\n                status=\"passed\",\n                violations=[],\n                revisions_attempted=0,\n                revisions_successful=0,\n                seconds=time.time() - t0\n            )\n        \n        self.log(f\"   \ud83d\udd0d Validating handoff contract...\")\n        self.log(f\"      Upstream deps: {contract.upstream_dependencies}\")\n        \n        # Run validation function\n        violations = validate_handoff(task_id, artifact, self.artifacts)\n        \n        if not violations:\n            self.log(f\"   \u2713 Handoff contract satisfied\")\n            return HandoffValidation(\n                task_id=task_id,\n                status=\"passed\",\n                violations=[],\n                revisions_attempted=0,\n                revisions_successful=0,\n                seconds=time.time() - t0\n            )\n        \n        # Violations found\n        self.log(f\"   \u26a0\ufe0f  Handoff contract violations ({len(violations)}):\")\n        for v in violations[:5]:\n            self.log(f\"      \u00b7 {v}\")\n        if len(violations) > 5:\n            self.log(f\"      ... and {len(violations) - 5} more\")\n        \n        # TODO: Implement revision loop if needed\n        # For now, report violations but accept\n        \n        return HandoffValidation(\n            task_id=task_id,\n            status=\"failed\",\n            violations=violations,\n            revisions_attempted=0,\n            revisions_successful=0,\n            seconds=time.time() - t0"
+        }
+      ]
+    },
+    {
+      "id": "config_comment_mismatch",
+      "finding": "C4 opening comment says Gemma controller, but executable YAML assigns llama3:8b; active C3 assigns Gemma, confirmed by manifests and recorded model calls, not inferred from a later version.",
+      "evidence": [
+        {
+          "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/pipeline/configs/c4_homogeneous_controller.yaml",
+          "start_line": 1,
+          "end_line": 14,
+          "excerpt": "# Configuration 4 \u2014 Homogeneous with controller.\n#\n# This configuration uses the same model (Llama 3 8B Instruct) for all producer\n# and reviewer agents across T1-T6, with a Gemma 2 9B controller agent. This\n# tests whether controller mediation improves quality in a homogeneous setting,\n# providing a comparison to C1 (homogeneous without controller) and C3\n# (heterogeneous with controller).\nname: c4_homogeneous_controller\nlabel: \"C4 \u2014 Homogeneous with controller\"\ndescription: >\n  Every producer, reviewer, and controller agent across the six-task lifecycle\n  (T1-T6) uses Llama 3 8B Instruct (Q4_0) served through Ollama. This is a\n  fully homogeneous configuration that tests whether controller mediation\n  improves quality even when all agents use the same model."
+        },
+        {
+          "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/pipeline/configs/c4_homogeneous_controller.yaml",
+          "start_line": 29,
+          "end_line": 38,
+          "excerpt": "# homogeneous configuration. This tests whether controller mediation helps\n# even when the controller uses the same model as the workers.\ncontroller:\n  model: llama3:8b\n  temperature: 0.0\n\n# Semantic scoring model. Disabled: scoring is fully deterministic\n# (symbol evidence, compilation, JUnit results), so no LLM sits in the\n# measuring instrument.\njudge: null"
+        },
+        {
+          "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/pipeline/configs/c3_heterogeneous_controller.yaml",
+          "start_line": 30,
+          "end_line": 58,
+          "excerpt": "  T2: granite3.3:8b     # Use Case Specification + system operations\n\n  # --- Design modelling: Mistral 7B ---\n  T3: mistral:7b        # Domain Modeling\n  T4: mistral:7b        # Design Modeling\n\n  # --- Implementation: DeepSeek-Coder 6.7B ---\n  T5: deepseek-coder:6.7b\n\n  # --- Testing: Qwen2.5 Coder 7B ---\n  T6: qwen2.5-coder:7b-instruct-q4_K_M\n\n# THE independent variable for the C2-vs-C3 comparison.\n#\n# Gemma 2 9B is deliberately a different family from every producer/reviewer, so\n# the controller cannot simply agree with its own upstream output. It is the\n# largest checkpoint in the preregistered band; the controller mediates rather\n# than produces artifacts, so its capacity does not enter the producer\n# comparison against C1.\ncontroller:\n  model: gemma2:9b-instruct-q6_K\n  temperature: 0.0\n\n# Held identical to C1 and C2 \u2014 the measuring instrument is never a variable.\njudge: null\n\n# Use the 6-task consolidated pipeline\ntask_set: six_step\n"
+        }
+      ]
+    }
+  ],
+  "model_assignments": {
+    "C1": {
+      "workers": "llama3:8b",
+      "controller": null
+    },
+    "C2": {
+      "T1_T2": "granite3.3:8b",
+      "T3_T4": "mistral:7b",
+      "T5": "deepseek-coder:6.7b",
+      "T6": "qwen2.5-coder:7b-instruct-q4_K_M",
+      "controller": null
+    },
+    "C3": "C2 workers + gemma2:9b-instruct-q6_K controller",
+    "C4": {
+      "workers": "llama3:8b",
+      "controller": "llama3:8b"
+    },
+    "producer_reviewer": "same model within each task"
+  },
+  "manifest_count": 25,
+  "manifests": [
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c1_homogeneous/cs1_ucras/seed1-20261006-162146/manifest.json",
+      "runner": "controlleragent",
+      "config": "c1_homogeneous",
+      "models": {
+        "all": "llama3:8b"
+      },
+      "controller": null,
+      "task_set": "six_step",
+      "seed": 1,
+      "status": "not_declared",
+      "evidence_lines": [
+        14,
+        17,
+        19
+      ]
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c1_homogeneous/cs2_shems/seed1-20261006-162300/manifest.json",
+      "runner": "controlleragent",
+      "config": "c1_homogeneous",
+      "models": {
+        "all": "llama3:8b"
+      },
+      "controller": null,
+      "task_set": "six_step",
+      "seed": 1,
+      "status": "not_declared",
+      "evidence_lines": [
+        14,
+        17,
+        19
+      ]
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c1_homogeneous/cs4_ckms/seed1-20261006-162526/manifest.json",
+      "runner": "controlleragent",
+      "config": "c1_homogeneous",
+      "models": {
+        "all": "llama3:8b"
+      },
+      "controller": null,
+      "task_set": "six_step",
+      "seed": 1,
+      "status": "not_declared",
+      "evidence_lines": [
+        14,
+        17,
+        19
+      ]
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs1_ucras/seed1-20261006-162637/manifest.json",
+      "runner": "controlleragent",
+      "config": "c2_heterogeneous",
+      "models": {
+        "T1": "granite3.3:8b",
+        "T2": "granite3.3:8b",
+        "T3": "mistral:7b",
+        "T4": "mistral:7b",
+        "T5": "deepseek-coder:6.7b",
+        "T6": "qwen2.5-coder:7b-instruct-q4_K_M"
+      },
+      "controller": null,
+      "task_set": "six_step",
+      "seed": 1,
+      "status": "not_declared",
+      "evidence_lines": [
+        14,
+        22,
+        24
+      ]
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs2_shems/seed1-20261006-163019/manifest.json",
+      "runner": "controlleragent",
+      "config": "c2_heterogeneous",
+      "models": {
+        "T1": "granite3.3:8b",
+        "T2": "granite3.3:8b",
+        "T3": "mistral:7b",
+        "T4": "mistral:7b",
+        "T5": "deepseek-coder:6.7b",
+        "T6": "qwen2.5-coder:7b-instruct-q4_K_M"
+      },
+      "controller": null,
+      "task_set": "six_step",
+      "seed": 1,
+      "status": "not_declared",
+      "evidence_lines": [
+        14,
+        22,
+        24
+      ]
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs4_ckms/seed1-20261006-163618/manifest.json",
+      "runner": "controlleragent",
+      "config": "c2_heterogeneous",
+      "models": {
+        "T1": "granite3.3:8b",
+        "T2": "granite3.3:8b",
+        "T3": "mistral:7b",
+        "T4": "mistral:7b",
+        "T5": "deepseek-coder:6.7b",
+        "T6": "qwen2.5-coder:7b-instruct-q4_K_M"
+      },
+      "controller": null,
+      "task_set": "six_step",
+      "seed": 1,
+      "status": "not_declared",
+      "evidence_lines": [
+        14,
+        22,
+        24
+      ]
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs1_ucras/seed1-20261006-164000/manifest.json",
+      "runner": "controlleragent",
+      "config": "c3_heterogeneous_controller",
+      "models": {
+        "T1": "granite3.3:8b",
+        "T2": "granite3.3:8b",
+        "T3": "mistral:7b",
+        "T4": "mistral:7b",
+        "T5": "deepseek-coder:6.7b",
+        "T6": "qwen2.5-coder:7b-instruct-q4_K_M"
+      },
+      "controller": {
+        "model": "gemma2:9b-instruct-q6_K",
+        "temperature": 0.0
+      },
+      "task_set": "six_step",
+      "seed": 1,
+      "status": "not_declared",
+      "evidence_lines": [
+        14,
+        22,
+        27
+      ]
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs2_shems/seed1-20261006-164514/manifest.json",
+      "runner": "controlleragent",
+      "config": "c3_heterogeneous_controller",
+      "models": {
+        "T1": "granite3.3:8b",
+        "T2": "granite3.3:8b",
+        "T3": "mistral:7b",
+        "T4": "mistral:7b",
+        "T5": "deepseek-coder:6.7b",
+        "T6": "qwen2.5-coder:7b-instruct-q4_K_M"
+      },
+      "controller": {
+        "model": "gemma2:9b-instruct-q6_K",
+        "temperature": 0.0
+      },
+      "task_set": "six_step",
+      "seed": 1,
+      "status": "not_declared",
+      "evidence_lines": [
+        14,
+        22,
+        27
+      ]
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs4_ckms/seed1-20261006-165559/manifest.json",
+      "runner": "controlleragent",
+      "config": "c3_heterogeneous_controller",
+      "models": {
+        "T1": "granite3.3:8b",
+        "T2": "granite3.3:8b",
+        "T3": "mistral:7b",
+        "T4": "mistral:7b",
+        "T5": "deepseek-coder:6.7b",
+        "T6": "qwen2.5-coder:7b-instruct-q4_K_M"
+      },
+      "controller": {
+        "model": "gemma2:9b-instruct-q6_K",
+        "temperature": 0.0
+      },
+      "task_set": "six_step",
+      "seed": 1,
+      "status": "not_declared",
+      "evidence_lines": [
+        14,
+        22,
+        27
+      ]
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs1_ucras/seed1-20261006-170453/manifest.json",
+      "runner": "controlleragent",
+      "config": "c4_homogeneous_controller",
+      "models": {
+        "all": "llama3:8b"
+      },
+      "controller": {
+        "model": "llama3:8b",
+        "temperature": 0.0
+      },
+      "task_set": "six_step",
+      "seed": 1,
+      "status": "not_declared",
+      "evidence_lines": [
+        14,
+        17,
+        22
+      ]
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs2_shems/seed1-20261006-170657/manifest.json",
+      "runner": "controlleragent",
+      "config": "c4_homogeneous_controller",
+      "models": {
+        "all": "llama3:8b"
+      },
+      "controller": {
+        "model": "llama3:8b",
+        "temperature": 0.0
+      },
+      "task_set": "six_step",
+      "seed": 1,
+      "status": "not_declared",
+      "evidence_lines": [
+        14,
+        17,
+        22
+      ]
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs4_ckms/seed1-20261006-171349/manifest.json",
+      "runner": "controlleragent",
+      "config": "c4_homogeneous_controller",
+      "models": {
+        "all": "llama3:8b"
+      },
+      "controller": {
+        "model": "llama3:8b",
+        "temperature": 0.0
+      },
+      "task_set": "six_step",
+      "seed": 1,
+      "status": "not_declared",
+      "evidence_lines": [
+        14,
+        17,
+        22
+      ]
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c1_homogeneous/cs1_ucras/seed1-20261005-162112-476092/manifest.json",
+      "runner": "controlleragent-hermes",
+      "config": "c1_homogeneous",
+      "models": {
+        "all": "llama3:8b"
+      },
+      "controller": null,
+      "task_set": "six_step",
+      "seed": 1,
+      "status": "complete",
+      "evidence_lines": [
+        15,
+        18,
+        20,
+        37,
+        99,
+        105,
+        120,
+        123,
+        125
+      ]
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c1_homogeneous/cs1_ucras/seed1-20261005-162759-041871/manifest.json",
+      "runner": "controlleragent-hermes",
+      "config": "c1_homogeneous",
+      "models": {
+        "all": "llama3:8b"
+      },
+      "controller": null,
+      "task_set": "six_step",
+      "seed": 1,
+      "status": "complete",
+      "evidence_lines": [
+        15,
+        18,
+        20,
+        37,
+        99,
+        105,
+        120,
+        123,
+        125
+      ]
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c1_homogeneous/cs2_shems/seed1-20261005-171601-648507/manifest.json",
+      "runner": "controlleragent-hermes",
+      "config": "c1_homogeneous",
+      "models": {
+        "all": "llama3:8b"
+      },
+      "controller": null,
+      "task_set": "six_step",
+      "seed": 1,
+      "status": "complete",
+      "evidence_lines": [
+        15,
+        18,
+        20,
+        37,
+        99,
+        105,
+        120,
+        123,
+        125
+      ]
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c1_homogeneous/cs4_ckms/seed1-20261005-171908-559520/manifest.json",
+      "runner": "controlleragent-hermes",
+      "config": "c1_homogeneous",
+      "models": {
+        "all": "llama3:8b"
+      },
+      "controller": null,
+      "task_set": "six_step",
+      "seed": 1,
+      "status": "complete",
+      "evidence_lines": [
+        15,
+        18,
+        20,
+        37,
+        99,
+        105,
+        120,
+        123,
+        125
+      ]
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c2_heterogeneous/cs1_ucras/seed1-20261005-172018-658038/manifest.json",
+      "runner": "controlleragent-hermes",
+      "config": "c2_heterogeneous",
+      "models": {
+        "T1": "granite3.3:8b",
+        "T2": "granite3.3:8b",
+        "T3": "mistral:7b",
+        "T4": "mistral:7b",
+        "T5": "deepseek-coder:6.7b",
+        "T6": "qwen2.5-coder:7b-instruct-q4_K_M"
+      },
+      "controller": null,
+      "task_set": "six_step",
+      "seed": 1,
+      "status": "complete",
+      "evidence_lines": [
+        15,
+        23,
+        25,
+        42,
+        104,
+        110,
+        125,
+        133,
+        135
+      ]
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c2_heterogeneous/cs2_shems/seed1-20261005-172402-734720/manifest.json",
+      "runner": "controlleragent-hermes",
+      "config": "c2_heterogeneous",
+      "models": {
+        "T1": "granite3.3:8b",
+        "T2": "granite3.3:8b",
+        "T3": "mistral:7b",
+        "T4": "mistral:7b",
+        "T5": "deepseek-coder:6.7b",
+        "T6": "qwen2.5-coder:7b-instruct-q4_K_M"
+      },
+      "controller": null,
+      "task_set": "six_step",
+      "seed": 1,
+      "status": "complete",
+      "evidence_lines": [
+        15,
+        23,
+        25,
+        42,
+        104,
+        110,
+        125,
+        133,
+        135
+      ]
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c2_heterogeneous/cs4_ckms/seed1-20261005-173000-698735/manifest.json",
+      "runner": "controlleragent-hermes",
+      "config": "c2_heterogeneous",
+      "models": {
+        "T1": "granite3.3:8b",
+        "T2": "granite3.3:8b",
+        "T3": "mistral:7b",
+        "T4": "mistral:7b",
+        "T5": "deepseek-coder:6.7b",
+        "T6": "qwen2.5-coder:7b-instruct-q4_K_M"
+      },
+      "controller": null,
+      "task_set": "six_step",
+      "seed": 1,
+      "status": "complete",
+      "evidence_lines": [
+        15,
+        23,
+        25,
+        42,
+        104,
+        110,
+        125,
+        133,
+        135
+      ]
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c3_heterogeneous_controller/cs1_ucras/seed1-20261005-173342-120512/manifest.json",
+      "runner": "controlleragent-hermes",
+      "config": "c3_heterogeneous_controller",
+      "models": {
+        "T1": "granite3.3:8b",
+        "T2": "granite3.3:8b",
+        "T3": "mistral:7b",
+        "T4": "mistral:7b",
+        "T5": "deepseek-coder:6.7b",
+        "T6": "qwen2.5-coder:7b-instruct-q4_K_M"
+      },
+      "controller": {
+        "model": "gemma2:9b-instruct-q6_K",
+        "temperature": 0.0
+      },
+      "task_set": "six_step",
+      "seed": 1,
+      "status": "complete",
+      "evidence_lines": [
+        15,
+        23,
+        28,
+        59,
+        121,
+        143,
+        162,
+        170,
+        175
+      ]
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c3_heterogeneous_controller/cs2_shems/seed1-20261005-173858-614150/manifest.json",
+      "runner": "controlleragent-hermes",
+      "config": "c3_heterogeneous_controller",
+      "models": {
+        "T1": "granite3.3:8b",
+        "T2": "granite3.3:8b",
+        "T3": "mistral:7b",
+        "T4": "mistral:7b",
+        "T5": "deepseek-coder:6.7b",
+        "T6": "qwen2.5-coder:7b-instruct-q4_K_M"
+      },
+      "controller": {
+        "model": "gemma2:9b-instruct-q6_K",
+        "temperature": 0.0
+      },
+      "task_set": "six_step",
+      "seed": 1,
+      "status": "complete",
+      "evidence_lines": [
+        15,
+        23,
+        28,
+        59,
+        121,
+        143,
+        162,
+        170,
+        175
+      ]
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c3_heterogeneous_controller/cs4_ckms/seed1-20261005-174941-531630/manifest.json",
+      "runner": "controlleragent-hermes",
+      "config": "c3_heterogeneous_controller",
+      "models": {
+        "T1": "granite3.3:8b",
+        "T2": "granite3.3:8b",
+        "T3": "mistral:7b",
+        "T4": "mistral:7b",
+        "T5": "deepseek-coder:6.7b",
+        "T6": "qwen2.5-coder:7b-instruct-q4_K_M"
+      },
+      "controller": {
+        "model": "gemma2:9b-instruct-q6_K",
+        "temperature": 0.0
+      },
+      "task_set": "six_step",
+      "seed": 1,
+      "status": "complete",
+      "evidence_lines": [
+        15,
+        23,
+        28,
+        59,
+        121,
+        143,
+        162,
+        170,
+        175
+      ]
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c4_homogeneous_controller/cs1_ucras/seed1-20261005-175832-885026/manifest.json",
+      "runner": "controlleragent-hermes",
+      "config": "c4_homogeneous_controller",
+      "models": {
+        "all": "llama3:8b"
+      },
+      "controller": {
+        "model": "llama3:8b",
+        "temperature": 0.0
+      },
+      "task_set": "six_step",
+      "seed": 1,
+      "status": "complete",
+      "evidence_lines": [
+        15,
+        18,
+        23,
+        54,
+        116,
+        138,
+        157,
+        160,
+        165
+      ]
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c4_homogeneous_controller/cs2_shems/seed1-20261005-180035-554900/manifest.json",
+      "runner": "controlleragent-hermes",
+      "config": "c4_homogeneous_controller",
+      "models": {
+        "all": "llama3:8b"
+      },
+      "controller": {
+        "model": "llama3:8b",
+        "temperature": 0.0
+      },
+      "task_set": "six_step",
+      "seed": 1,
+      "status": "complete",
+      "evidence_lines": [
+        15,
+        18,
+        23,
+        54,
+        116,
+        138,
+        157,
+        160,
+        165
+      ]
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c4_homogeneous_controller/cs4_ckms/seed1-20261005-180725-061892/manifest.json",
+      "runner": "controlleragent-hermes",
+      "config": "c4_homogeneous_controller",
+      "models": {
+        "all": "llama3:8b"
+      },
+      "controller": {
+        "model": "llama3:8b",
+        "temperature": 0.0
+      },
+      "task_set": "six_step",
+      "seed": 1,
+      "status": "complete",
+      "evidence_lines": [
+        15,
+        18,
+        23,
+        54,
+        116,
+        138,
+        157,
+        160,
+        165
+      ]
+    }
+  ],
+  "recorded_calls": [
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c1_homogeneous/cs1_ucras/seed1-20261006-162146/model_calls.jsonl",
+      "calls": 12,
+      "models": [
+        "llama3:8b"
+      ],
+      "controller_calls": []
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c1_homogeneous/cs2_shems/seed1-20261006-162300/model_calls.jsonl",
+      "calls": 12,
+      "models": [
+        "llama3:8b"
+      ],
+      "controller_calls": []
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c1_homogeneous/cs4_ckms/seed1-20261006-162526/model_calls.jsonl",
+      "calls": 12,
+      "models": [
+        "llama3:8b"
+      ],
+      "controller_calls": []
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs1_ucras/seed1-20261006-162637/model_calls.jsonl",
+      "calls": 20,
+      "models": [
+        "deepseek-coder:6.7b",
+        "granite3.3:8b",
+        "mistral:7b",
+        "qwen2.5-coder:7b-instruct-q4_K_M"
+      ],
+      "controller_calls": []
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs2_shems/seed1-20261006-163019/model_calls.jsonl",
+      "calls": 20,
+      "models": [
+        "deepseek-coder:6.7b",
+        "granite3.3:8b",
+        "mistral:7b",
+        "qwen2.5-coder:7b-instruct-q4_K_M"
+      ],
+      "controller_calls": []
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs4_ckms/seed1-20261006-163618/model_calls.jsonl",
+      "calls": 20,
+      "models": [
+        "deepseek-coder:6.7b",
+        "granite3.3:8b",
+        "mistral:7b",
+        "qwen2.5-coder:7b-instruct-q4_K_M"
+      ],
+      "controller_calls": []
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs1_ucras/seed1-20261006-164000/model_calls.jsonl",
+      "calls": 38,
+      "models": [
+        "deepseek-coder:6.7b",
+        "gemma2:9b-instruct-q6_K",
+        "granite3.3:8b",
+        "mistral:7b",
+        "qwen2.5-coder:7b-instruct-q4_K_M"
+      ],
+      "controller_calls": [
+        {
+          "line": 5,
+          "task_id": "T2",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "CONSISTENT \n\n\n"
+        },
+        {
+          "line": 7,
+          "task_id": "T2",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "CONSISTENT \n\n\n"
+        },
+        {
+          "line": 12,
+          "task_id": "T3",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "CONSISTENT \n"
+        },
+        {
+          "line": 14,
+          "task_id": "T3",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "CONSISTENT \n"
+        },
+        {
+          "line": 18,
+          "task_id": "T4",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "INCONSISTENT: Course.enrollments  - The new artifact does not specify the association between Course and Registration. \nINCONSISTENT: Course.waitlists - The new artifact does not specify the associati"
+        },
+        {
+          "line": 20,
+          "task_id": "T4",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "INCONSISTENT: Course.enrollments  - The new artifact does not include a list of enrollments for the Course class. \nINCONSISTENT: Course.waitlists - The new artifact does not include a list of waitlist"
+        },
+        {
+          "line": 32,
+          "task_id": "T5",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "INCONSISTENT: Student.registerForCourse() -  Missing implementation.\nINCONSISTENT: Student.dropFromCourse() - Missing implementation. \n\n\n"
+        },
+        {
+          "line": 34,
+          "task_id": "T5",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "INCONSISTENT: Student.registerForCourse() - Missing implementation\nINCONSISTENT: Student.dropFromCourse() - Missing implementation \n\n\n"
+        },
+        {
+          "line": 38,
+          "task_id": "T6",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "CONSISTENT \n"
+        }
+      ]
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs2_shems/seed1-20261006-164514/model_calls.jsonl",
+      "calls": 37,
+      "models": [
+        "deepseek-coder:6.7b",
+        "gemma2:9b-instruct-q6_K",
+        "granite3.3:8b",
+        "mistral:7b",
+        "qwen2.5-coder:7b-instruct-q4_K_M"
+      ],
+      "controller_calls": [
+        {
+          "line": 5,
+          "task_id": "T2",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "CONSISTENT \n"
+        },
+        {
+          "line": 7,
+          "task_id": "T2",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "CONSISTENT \n"
+        },
+        {
+          "line": 11,
+          "task_id": "T3",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "INCONSISTENT:  OperationType.  The `scheduleOverride` operation type is missing from the list. \nINCONSISTENT:  AffectedElements. The `AffectedElements` class is missing a field to represent the specif"
+        },
+        {
+          "line": 13,
+          "task_id": "T3",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "INCONSISTENT:  OperationType.  The `scheduleOverride` operation type is missing from the list. \nINCONSISTENT:  AffectedElements. The `affectedScheduleId` element is missing from the list. \n\n\n"
+        },
+        {
+          "line": 17,
+          "task_id": "T4",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "INCONSISTENT:  RealTimeData.generation,  The new artifact does not specify a generation attribute for RealTimeData. \nINCONSISTENT:  RealTimeData.consumption,  The new artifact does not specify a consu"
+        },
+        {
+          "line": 19,
+          "task_id": "T4",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "INCONSISTENT:  RealTimeData.generation,  The new artifact does not specify a generation attribute for RealTimeData. \nINCONSISTENT:  RealTimeData.consumption,  The new artifact does not specify a consu"
+        },
+        {
+          "line": 31,
+          "task_id": "T5",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "INCONSISTENT: OperationType.affectedElements,  missing from Java implementation\nINCONSISTENT: AffectedElements, missing from Java implementation \n\n\n"
+        },
+        {
+          "line": 33,
+          "task_id": "T5",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "CONSISTENT \n\n\n"
+        },
+        {
+          "line": 37,
+          "task_id": "T6",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "CONSISTENT \n"
+        }
+      ]
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs4_ckms/seed1-20261006-165559/model_calls.jsonl",
+      "calls": 40,
+      "models": [
+        "deepseek-coder:6.7b",
+        "gemma2:9b-instruct-q6_K",
+        "granite3.3:8b",
+        "mistral:7b",
+        "qwen2.5-coder:7b-instruct-q4_K_M"
+      ],
+      "controller_calls": [
+        {
+          "line": 5,
+          "task_id": "T2",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "CONSISTENT \n\n\n"
+        },
+        {
+          "line": 7,
+          "task_id": "T2",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "CONSISTENT \n\n\n"
+        },
+        {
+          "line": 11,
+          "task_id": "T3",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "CONSISTENT \n"
+        },
+        {
+          "line": 13,
+          "task_id": "T3",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "INCONSISTENT: Key -- Course : develops (1, 0..*) \nINCONSISTENT: Developer -- Vault : assigned (1, 0..*) \nINCONSISTENT: SecurityAdministrator -- KeyMaterial : reviews (1, 0..*) \n\n\n"
+        },
+        {
+          "line": 17,
+          "task_id": "T4",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "INCONSISTENT: Key.expirationStatus  - The new artifact does not specify an `ExpirationStatus` for the `Key` class. \nINCONSISTENT: Key.cryptographicPolicy - The new artifact does not specify a `Cryptog"
+        },
+        {
+          "line": 19,
+          "task_id": "T4",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "INCONSISTENT: Key.expirationStatus  - The new artifact does not specify an `ExpirationStatus` for the `Key` class. \nINCONSISTENT: Key.cryptographicPolicy - The new artifact does not specify a `Cryptog"
+        },
+        {
+          "line": 31,
+          "task_id": "T5",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "INCONSISTENT: Key.develop()  - The `develop()` method in the new artifact does not take a `vaultId` parameter, while the UML diagram specifies that the `Key` object should be assigned to a `Vault`. \nI"
+        },
+        {
+          "line": 33,
+          "task_id": "T5",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "INCONSISTENT: Key.develop()  - The `develop()` method in the new artifact does not take a `vaultId` parameter, while the UML diagram specifies that the `Key` object should be assigned to a `Vault`. \nI"
+        },
+        {
+          "line": 37,
+          "task_id": "T6",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "CONSISTENT \n"
+        },
+        {
+          "line": 39,
+          "task_id": "T6",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "CONSISTENT \n"
+        }
+      ]
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs1_ucras/seed1-20261006-170453/model_calls.jsonl",
+      "calls": 25,
+      "models": [
+        "llama3:8b"
+      ],
+      "controller_calls": [
+        {
+          "line": 5,
+          "task_id": "T2",
+          "model": "llama3:8b",
+          "response_excerpt": "CONSISTENT"
+        },
+        {
+          "line": 7,
+          "task_id": "T2",
+          "model": "llama3:8b",
+          "response_excerpt": "CONSISTENT"
+        },
+        {
+          "line": 11,
+          "task_id": "T3",
+          "model": "llama3:8b",
+          "response_excerpt": "CONSISTENT"
+        },
+        {
+          "line": 13,
+          "task_id": "T3",
+          "model": "llama3:8b",
+          "response_excerpt": "CONSISTENT"
+        },
+        {
+          "line": 17,
+          "task_id": "T4",
+          "model": "llama3:8b",
+          "response_excerpt": "CONSISTENT"
+        },
+        {
+          "line": 20,
+          "task_id": "T5",
+          "model": "llama3:8b",
+          "response_excerpt": "CONSISTENT"
+        },
+        {
+          "line": 23,
+          "task_id": "T6",
+          "model": "llama3:8b",
+          "response_excerpt": "CONSISTENT"
+        },
+        {
+          "line": 25,
+          "task_id": "T6",
+          "model": "llama3:8b",
+          "response_excerpt": "CONSISTENT"
+        }
+      ]
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs2_shems/seed1-20261006-170657/model_calls.jsonl",
+      "calls": 25,
+      "models": [
+        "llama3:8b"
+      ],
+      "controller_calls": [
+        {
+          "line": 5,
+          "task_id": "T2",
+          "model": "llama3:8b",
+          "response_excerpt": "CONSISTENT"
+        },
+        {
+          "line": 7,
+          "task_id": "T2",
+          "model": "llama3:8b",
+          "response_excerpt": "CONSISTENT"
+        },
+        {
+          "line": 11,
+          "task_id": "T3",
+          "model": "llama3:8b",
+          "response_excerpt": "CONSISTENT"
+        },
+        {
+          "line": 13,
+          "task_id": "T3",
+          "model": "llama3:8b",
+          "response_excerpt": "CONSISTENT"
+        },
+        {
+          "line": 17,
+          "task_id": "T4",
+          "model": "llama3:8b",
+          "response_excerpt": "CONSISTENT"
+        },
+        {
+          "line": 20,
+          "task_id": "T5",
+          "model": "llama3:8b",
+          "response_excerpt": "CONSISTENT"
+        },
+        {
+          "line": 23,
+          "task_id": "T6",
+          "model": "llama3:8b",
+          "response_excerpt": "INCONSISTENT: Resident's account is specified as \"account\" in the Resident class, but in the ResidentTest, it is set to \"newAccount\" in the testSetAccount method.\nINCONSISTENT: The Range class has a s"
+        },
+        {
+          "line": 25,
+          "task_id": "T6",
+          "model": "llama3:8b",
+          "response_excerpt": "CONSISTENT"
+        }
+      ]
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c4_homogeneous_controller/cs4_ckms/seed1-20261006-171349/model_calls.jsonl",
+      "calls": 23,
+      "models": [
+        "llama3:8b"
+      ],
+      "controller_calls": [
+        {
+          "line": 5,
+          "task_id": "T2",
+          "model": "llama3:8b",
+          "response_excerpt": "CONSISTENT"
+        },
+        {
+          "line": 7,
+          "task_id": "T2",
+          "model": "llama3:8b",
+          "response_excerpt": "INCONSISTENT: UC1: Request Key - The system generates a key request and stores it in the vault, but UC4: Store Key Material does not mention storing the key material in the vault.\n\nINCONSISTENT: UC3: "
+        },
+        {
+          "line": 11,
+          "task_id": "T3",
+          "model": "llama3:8b",
+          "response_excerpt": "CONSISTENT"
+        },
+        {
+          "line": 13,
+          "task_id": "T3",
+          "model": "llama3:8b",
+          "response_excerpt": "CONSISTENT"
+        },
+        {
+          "line": 17,
+          "task_id": "T4",
+          "model": "llama3:8b",
+          "response_excerpt": "CONSISTENT"
+        },
+        {
+          "line": 20,
+          "task_id": "T5",
+          "model": "llama3:8b",
+          "response_excerpt": "CONSISTENT"
+        },
+        {
+          "line": 23,
+          "task_id": "T6",
+          "model": "llama3:8b",
+          "response_excerpt": "CONSISTENT"
+        }
+      ]
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c1_homogeneous/cs1_ucras/seed1-20261005-162112-476092/model_calls.jsonl",
+      "calls": 12,
+      "models": [
+        "llama3:8b"
+      ],
+      "controller_calls": []
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c1_homogeneous/cs1_ucras/seed1-20261005-162759-041871/model_calls.jsonl",
+      "calls": 12,
+      "models": [
+        "llama3:8b"
+      ],
+      "controller_calls": []
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c1_homogeneous/cs2_shems/seed1-20261005-171601-648507/model_calls.jsonl",
+      "calls": 12,
+      "models": [
+        "llama3:8b"
+      ],
+      "controller_calls": []
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c1_homogeneous/cs4_ckms/seed1-20261005-171908-559520/model_calls.jsonl",
+      "calls": 12,
+      "models": [
+        "llama3:8b"
+      ],
+      "controller_calls": []
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c2_heterogeneous/cs1_ucras/seed1-20261005-172018-658038/model_calls.jsonl",
+      "calls": 20,
+      "models": [
+        "deepseek-coder:6.7b",
+        "granite3.3:8b",
+        "mistral:7b",
+        "qwen2.5-coder:7b-instruct-q4_K_M"
+      ],
+      "controller_calls": []
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c2_heterogeneous/cs2_shems/seed1-20261005-172402-734720/model_calls.jsonl",
+      "calls": 20,
+      "models": [
+        "deepseek-coder:6.7b",
+        "granite3.3:8b",
+        "mistral:7b",
+        "qwen2.5-coder:7b-instruct-q4_K_M"
+      ],
+      "controller_calls": []
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c2_heterogeneous/cs4_ckms/seed1-20261005-173000-698735/model_calls.jsonl",
+      "calls": 20,
+      "models": [
+        "deepseek-coder:6.7b",
+        "granite3.3:8b",
+        "mistral:7b",
+        "qwen2.5-coder:7b-instruct-q4_K_M"
+      ],
+      "controller_calls": []
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c3_heterogeneous_controller/cs1_ucras/seed1-20261005-173342-120512/model_calls.jsonl",
+      "calls": 38,
+      "models": [
+        "deepseek-coder:6.7b",
+        "gemma2:9b-instruct-q6_K",
+        "granite3.3:8b",
+        "mistral:7b",
+        "qwen2.5-coder:7b-instruct-q4_K_M"
+      ],
+      "controller_calls": [
+        {
+          "line": 5,
+          "task_id": "T2",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "CONSISTENT \n\n\n"
+        },
+        {
+          "line": 7,
+          "task_id": "T2",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "CONSISTENT \n\n\n"
+        },
+        {
+          "line": 12,
+          "task_id": "T3",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "CONSISTENT \n"
+        },
+        {
+          "line": 14,
+          "task_id": "T3",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "CONSISTENT \n"
+        },
+        {
+          "line": 18,
+          "task_id": "T4",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "INCONSISTENT: Course.enrollments  - The new artifact does not specify the association between Course and Registration. \nINCONSISTENT: Course.waitlists - The new artifact does not specify the associati"
+        },
+        {
+          "line": 20,
+          "task_id": "T4",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "INCONSISTENT: Course.enrollments  - The new artifact does not include a list of enrollments for the Course class. \nINCONSISTENT: Course.waitlists - The new artifact does not include a list of waitlist"
+        },
+        {
+          "line": 32,
+          "task_id": "T5",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "INCONSISTENT: Student.registerForCourse() -  Missing implementation.\nINCONSISTENT: Student.dropFromCourse() - Missing implementation. \n\n\n"
+        },
+        {
+          "line": 34,
+          "task_id": "T5",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "INCONSISTENT: Student.registerForCourse() - Missing implementation\nINCONSISTENT: Student.dropFromCourse() - Missing implementation \n\n\n"
+        },
+        {
+          "line": 38,
+          "task_id": "T6",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "CONSISTENT \n"
+        }
+      ]
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c3_heterogeneous_controller/cs2_shems/seed1-20261005-173858-614150/model_calls.jsonl",
+      "calls": 37,
+      "models": [
+        "deepseek-coder:6.7b",
+        "gemma2:9b-instruct-q6_K",
+        "granite3.3:8b",
+        "mistral:7b",
+        "qwen2.5-coder:7b-instruct-q4_K_M"
+      ],
+      "controller_calls": [
+        {
+          "line": 5,
+          "task_id": "T2",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "CONSISTENT \n"
+        },
+        {
+          "line": 7,
+          "task_id": "T2",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "CONSISTENT \n"
+        },
+        {
+          "line": 11,
+          "task_id": "T3",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "INCONSISTENT:  OperationType.  The `scheduleOverride` operation type is missing from the list. \nINCONSISTENT:  AffectedElements. The `AffectedElements` class is missing a field to represent the specif"
+        },
+        {
+          "line": 13,
+          "task_id": "T3",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "INCONSISTENT:  OperationType.  The `scheduleOverride` operation type is missing from the list. \nINCONSISTENT:  AffectedElements. The `affectedScheduleId` element is missing from the list. \n\n\n"
+        },
+        {
+          "line": 17,
+          "task_id": "T4",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "INCONSISTENT:  RealTimeData.generation,  The new artifact does not specify a generation attribute for RealTimeData. \nINCONSISTENT:  RealTimeData.consumption,  The new artifact does not specify a consu"
+        },
+        {
+          "line": 19,
+          "task_id": "T4",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "INCONSISTENT:  RealTimeData.generation,  The new artifact does not specify a generation attribute for RealTimeData. \nINCONSISTENT:  RealTimeData.consumption,  The new artifact does not specify a consu"
+        },
+        {
+          "line": 31,
+          "task_id": "T5",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "INCONSISTENT: OperationType.affectedElements,  missing from Java implementation\nINCONSISTENT: AffectedElements, missing from Java implementation \n\n\n"
+        },
+        {
+          "line": 33,
+          "task_id": "T5",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "CONSISTENT \n\n\n"
+        },
+        {
+          "line": 37,
+          "task_id": "T6",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "CONSISTENT \n"
+        }
+      ]
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c3_heterogeneous_controller/cs4_ckms/seed1-20261005-174941-531630/model_calls.jsonl",
+      "calls": 40,
+      "models": [
+        "deepseek-coder:6.7b",
+        "gemma2:9b-instruct-q6_K",
+        "granite3.3:8b",
+        "mistral:7b",
+        "qwen2.5-coder:7b-instruct-q4_K_M"
+      ],
+      "controller_calls": [
+        {
+          "line": 5,
+          "task_id": "T2",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "CONSISTENT \n\n\n"
+        },
+        {
+          "line": 7,
+          "task_id": "T2",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "CONSISTENT \n\n\n"
+        },
+        {
+          "line": 11,
+          "task_id": "T3",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "CONSISTENT \n"
+        },
+        {
+          "line": 13,
+          "task_id": "T3",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "INCONSISTENT: Key -- Course : develops (1, 0..*) \nINCONSISTENT: Developer -- Vault : assigned (1, 0..*) \nINCONSISTENT: SecurityAdministrator -- KeyMaterial : reviews (1, 0..*) \n\n\n"
+        },
+        {
+          "line": 17,
+          "task_id": "T4",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "INCONSISTENT: Key.expirationStatus  - The new artifact does not specify an `ExpirationStatus` for the `Key` class. \nINCONSISTENT: Key.cryptographicPolicy - The new artifact does not specify a `Cryptog"
+        },
+        {
+          "line": 19,
+          "task_id": "T4",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "INCONSISTENT: Key.expirationStatus  - The new artifact does not specify an `ExpirationStatus` for the `Key` class. \nINCONSISTENT: Key.cryptographicPolicy - The new artifact does not specify a `Cryptog"
+        },
+        {
+          "line": 31,
+          "task_id": "T5",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "INCONSISTENT: Key.develop()  - The `develop()` method in the new artifact does not take a `vaultId` parameter, while the UML diagram specifies that the `Key` object should be assigned to a `Vault`. \nI"
+        },
+        {
+          "line": 33,
+          "task_id": "T5",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "INCONSISTENT: Key.develop()  - The `develop()` method in the new artifact does not take a `vaultId` parameter, while the UML diagram specifies that the `Key` object should be assigned to a `Vault`. \nI"
+        },
+        {
+          "line": 37,
+          "task_id": "T6",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "CONSISTENT \n"
+        },
+        {
+          "line": 39,
+          "task_id": "T6",
+          "model": "gemma2:9b-instruct-q6_K",
+          "response_excerpt": "CONSISTENT \n"
+        }
+      ]
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c4_homogeneous_controller/cs1_ucras/seed1-20261005-175832-885026/model_calls.jsonl",
+      "calls": 25,
+      "models": [
+        "llama3:8b"
+      ],
+      "controller_calls": [
+        {
+          "line": 5,
+          "task_id": "T2",
+          "model": "llama3:8b",
+          "response_excerpt": "CONSISTENT"
+        },
+        {
+          "line": 7,
+          "task_id": "T2",
+          "model": "llama3:8b",
+          "response_excerpt": "CONSISTENT"
+        },
+        {
+          "line": 11,
+          "task_id": "T3",
+          "model": "llama3:8b",
+          "response_excerpt": "CONSISTENT"
+        },
+        {
+          "line": 13,
+          "task_id": "T3",
+          "model": "llama3:8b",
+          "response_excerpt": "CONSISTENT"
+        },
+        {
+          "line": 17,
+          "task_id": "T4",
+          "model": "llama3:8b",
+          "response_excerpt": "CONSISTENT"
+        },
+        {
+          "line": 20,
+          "task_id": "T5",
+          "model": "llama3:8b",
+          "response_excerpt": "CONSISTENT"
+        },
+        {
+          "line": 23,
+          "task_id": "T6",
+          "model": "llama3:8b",
+          "response_excerpt": "CONSISTENT"
+        },
+        {
+          "line": 25,
+          "task_id": "T6",
+          "model": "llama3:8b",
+          "response_excerpt": "CONSISTENT"
+        }
+      ]
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c4_homogeneous_controller/cs2_shems/seed1-20261005-180035-554900/model_calls.jsonl",
+      "calls": 25,
+      "models": [
+        "llama3:8b"
+      ],
+      "controller_calls": [
+        {
+          "line": 5,
+          "task_id": "T2",
+          "model": "llama3:8b",
+          "response_excerpt": "CONSISTENT"
+        },
+        {
+          "line": 7,
+          "task_id": "T2",
+          "model": "llama3:8b",
+          "response_excerpt": "CONSISTENT"
+        },
+        {
+          "line": 11,
+          "task_id": "T3",
+          "model": "llama3:8b",
+          "response_excerpt": "CONSISTENT"
+        },
+        {
+          "line": 13,
+          "task_id": "T3",
+          "model": "llama3:8b",
+          "response_excerpt": "CONSISTENT"
+        },
+        {
+          "line": 17,
+          "task_id": "T4",
+          "model": "llama3:8b",
+          "response_excerpt": "CONSISTENT"
+        },
+        {
+          "line": 20,
+          "task_id": "T5",
+          "model": "llama3:8b",
+          "response_excerpt": "CONSISTENT"
+        },
+        {
+          "line": 23,
+          "task_id": "T6",
+          "model": "llama3:8b",
+          "response_excerpt": "INCONSISTENT: Resident's account is specified as \"account\" in the Resident class, but in the ResidentTest, it is set to \"newAccount\" in the testSetAccount method.\nINCONSISTENT: The Range class has a s"
+        },
+        {
+          "line": 25,
+          "task_id": "T6",
+          "model": "llama3:8b",
+          "response_excerpt": "CONSISTENT"
+        }
+      ]
+    },
+    {
+      "path": "/Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent-hermes/results_hermes/c4_homogeneous_controller/cs4_ckms/seed1-20261005-180725-061892/model_calls.jsonl",
+      "calls": 23,
+      "models": [
+        "llama3:8b"
+      ],
+      "controller_calls": [
+        {
+          "line": 5,
+          "task_id": "T2",
+          "model": "llama3:8b",
+          "response_excerpt": "CONSISTENT"
+        },
+        {
+          "line": 7,
+          "task_id": "T2",
+          "model": "llama3:8b",
+          "response_excerpt": "INCONSISTENT: UC1: Request Key - The system generates a key request and stores it in the vault, but UC4: Store Key Material does not mention storing the key material in the vault.\n\nINCONSISTENT: UC3: "
+        },
+        {
+          "line": 11,
+          "task_id": "T3",
+          "model": "llama3:8b",
+          "response_excerpt": "CONSISTENT"
+        },
+        {
+          "line": 13,
+          "task_id": "T3",
+          "model": "llama3:8b",
+          "response_excerpt": "CONSISTENT"
+        },
+        {
+          "line": 17,
+          "task_id": "T4",
+          "model": "llama3:8b",
+          "response_excerpt": "CONSISTENT"
+        },
+        {
+          "line": 20,
+          "task_id": "T5",
+          "model": "llama3:8b",
+          "response_excerpt": "CONSISTENT"
+        },
+        {
+          "line": 23,
+          "task_id": "T6",
+          "model": "llama3:8b",
+          "response_excerpt": "CONSISTENT"
+        }
+      ]
+    }
+  ],
+  "offline_controller_parser_probes": [
+    {
+      "raw": "",
+      "result": []
+    },
+    {
+      "raw": "The artifact is CONSISTENT but drops X",
+      "result": []
+    },
+    {
+      "raw": "I cannot assess this artifact",
+      "result": []
+    },
+    {
+      "raw": "INCONSISTENT: missing X",
+      "result": [
+        "missing X"
+      ]
+    },
+    {
+      "raw": "inconsistent: missing X",
+      "error": "IndexError"
+    }
+  ],
+  "interpretation": "Homogeneous+controller is not guaranteed strongest: extra calls and feedback can degrade approved artifacts; heterogeneous workers may fit phases better; C3 vs C4 changes both worker mix and controller model. Parameter band does not establish equal capability. Framework labels do not prove hierarchy or memory.",
+  "controlled_tests": [
+    {
+      "test": "ID contract and template cleanup",
+      "design": "New version only; align retained FR/UC traceability requirements with conceptual domain outputs and remove case-specific exemplars. Keep models, artifacts/seeds, decoding and budgets fixed; separate contract and exemplar ablations."
+    },
+    {
+      "test": "Full artifact plus post-revision re-review",
+      "design": "New version only; retain complete context/current artifact with explicit token-budget handling; re-review and final consistency check after every revision. Factor clipping and re-review independently, record approval changes and cost."
+    },
+    {
+      "test": "Paired shared pre-controller artifact seeds",
+      "design": "Freeze identical pre-controller candidate/predecessor artifacts and review results; branch into no-controller vs each controller using matched seeds and revision budgets. Hold workers fixed when comparing controller models; score final artifacts blind with independent fixed acceptance tests."
+    }
+  ]
+}

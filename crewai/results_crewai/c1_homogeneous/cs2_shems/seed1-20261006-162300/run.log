@@ -1,0 +1,55 @@
+config      : c1_homogeneous (C1 — Homogeneous baseline)
+fingerprint : d0a2e298a251
+case study  : cs2_shems — Smart Home Energy Management System
+seed        : 1
+homogeneous : True
+output      : /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c1_homogeneous/cs2_shems/seed1-20261006-162300
+ollama      : http://127.0.0.1:11439
+model calls : /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c1_homogeneous/cs2_shems/seed1-20261006-162300/model_calls.jsonl
+model: bare tag llama3:8b; num_ctx=8192 sent per request
+
+=== T1 Use Case Modeling  [model: ollama/llama3:8b] ===
+  iter 1 try 1: valid (3478 chars, 6.4s)
+  review 1: APPROVED
+
+=== T2 Use Case Specification  [model: ollama/llama3:8b] ===
+  iter 1 try 1: valid (4817 chars, 9.9s)
+  review 1: APPROVED
+
+=== T3 Domain Modeling  [model: ollama/llama3:8b] ===
+  iter 1 try 1: valid (720 chars, 2.7s)
+  review 1: APPROVED
+
+=== T4 Design Modeling  [model: ollama/llama3:8b] ===
+  iter 1 try 1: valid (2054 chars, 5.0s)
+  review 1: APPROVED
+
+=== T5 Java Implementation  [model: ollama/llama3:8b] ===
+  iter 1 try 1: valid (3657 chars, 6.8s)
+  review 1: APPROVED
+
+=== T6 JUnit 5 Testing  [model: ollama/llama3:8b] ===
+  iter 1 try 1: valid (5192 chars, 9.7s)
+  review 1: APPROVED
+
+generation finished in 0.9 min
+
+=== building and testing generated Java ===
+  main files : ['Appliance.java', 'AuditLogEntry.java', 'ControlDecision.java', 'DailySummary.java', 'EnergyFlow.java', 'Preferences.java', 'Resident.java', 'SHEMS.java', 'Schedule.java', 'TariffSignal.java']
+  test files : ['ApplianceTest.java', 'AuditLogEntryTest.java', 'ControlDecisionTest.java', 'DailySummaryTest.java', 'EnergyFlowTest.java', 'PreferencesTest.java', 'ResidentTest.java', 'ScheduleTest.java', 'TariffSignalTest.java']
+  compiles   : True (0 error lines)
+  tests      : 19 run, 0 failed, 0 errored  (model-written, not scored)
+  acceptance : 2/8 passed (fixed ground-truth suite)
+    ✗ inv1SocBounds: no battery type | Appliance[2 methods], AuditLogEntry[0 methods], ControlDecision[0 methods], DailySummary[0 methods], EnergyFlow[0 methods], Preferences[4 methods], Resident[6 methods], SHEMS[4 methods], Schedule[0 meth
+    ✗ inv4OverrideLifecycle: overrides exist but nothing records a time or expiry, so INV4's timestamp-and-expire requirement is unimplemented ==> expected: <true> but was: <false>
+    ✗ inv6TokenScoping: no authentication concept for third-party access | Appliance[2 methods], AuditLogEntry[0 methods], ControlDecision[0 methods], DailySummary[0 methods], EnergyFlow[0 methods], Preferences[4 methods], Resident[6 methods], 
+    ✗ declaresCoreTypes: core domain types absent: [[battery, storage]] | found: Appliance[2 methods], AuditLogEntry[0 methods], ControlDecision[0 methods], DailySummary[0 methods], EnergyFlow[0 methods], Preferences[4 methods], Resident[6 metho
+    ✗ inv2EvDeadline: no electric-vehicle concept | Appliance[2 methods], AuditLogEntry[0 methods], ControlDecision[0 methods], DailySummary[0 methods], EnergyFlow[0 methods], Preferences[4 methods], Resident[6 methods], SHEMS[4 methods], Sch
+    ✗ inv5ConstraintValidation: validation exists ([SHEMS.validateCourseAvailability]) but no grid/export limit is represented, so INV5 is only partially enforceable ==> expected: <true> but was: <false>
+
+=== evaluating final output ===
+  completeness : 0.438
+  consistency  : 0.574
+  baseline V   : {'T1': 1.0, 'T2': 1.0, 'T3': 1.0, 'T4': 1.0, 'T5': 1.0, 'T6': 1.0}
+
+total wall time 0.9 min

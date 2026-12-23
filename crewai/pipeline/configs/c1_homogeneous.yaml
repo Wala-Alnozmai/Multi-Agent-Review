@@ -1,0 +1,43 @@
+# Configuration 1 — Homogeneous baseline.
+#
+# Replicates the baseline repository (hanbyul1/interactive_agents): one model
+# for every producer and reviewer across T1-T6, no controller. The baseline
+# notebooks instantiate model="ollama/llama3"; the pinned tag below resolves
+# that floating name to the 8B instruct Q4_0 build actually served, so the run
+# is reproducible.
+name: c1_homogeneous
+label: "C1 — Homogeneous baseline"
+description: >
+  Every producer and reviewer across the six-task lifecycle uses the baseline
+  repository's Llama 3 8B Instruct (Q4_0) served through Ollama. No controller
+  agent. This is the replication arm against which C2 (heterogeneous) and C3
+  (heterogeneous + controller) are compared.
+
+model_defaults:
+  provider: ollama
+  base_url: http://127.0.0.1:11439  # HPC tunnel endpoint (matches OLLAMA_HOST)
+  temperature: 0.0      # deterministic decoding; baseline left this at default
+  top_p: 1.0
+  num_ctx: 8192         # fits upstream artifacts without silent truncation
+  max_tokens: 4096
+
+models:
+  all: llama3:8b
+
+# No controller in C1 (and none in C2); only C3 sets this.
+controller: null
+
+# Semantic scoring model for the evaluator. Disabled: scoring is fully
+# deterministic (symbol evidence, compilation, JUnit results), so no LLM sits in
+# the measuring instrument and no configuration is graded by its own model.
+# Set this to a model and drop --no-judge to re-enable behavioral-invariant
+# checking; runs can be re-scored either way without regenerating artifacts.
+judge: null
+
+# Use the 6-task consolidated pipeline
+task_set: six_step
+
+review:
+  max_iterations: 5       # N — reviewer rounds, matching the baseline
+  max_retries: 5          # M — regeneration attempts per round, matching the baseline
+  upstream_char_limit: null   # pass full upstream artifacts (baseline truncated at 500)

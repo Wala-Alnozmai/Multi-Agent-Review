@@ -1,0 +1,44 @@
+{
+  "tasks": [
+    {
+      "task_id": "T1",
+      "upstream": {},
+      "artifact_sha256": "60b18b174528bbabdd2342913a4d8f999f1bbfefee90555ccdc0823a392ee8d4"
+    },
+    {
+      "task_id": "T2",
+      "upstream": {
+        "T1": "60b18b174528bbabdd2342913a4d8f999f1bbfefee90555ccdc0823a392ee8d4"
+      },
+      "artifact_sha256": "aceef5b97a2c98fb5bf13bcfb98e7c79af0b5464653dda3e9e1f293a6277faf2"
+    },
+    {
+      "task_id": "T3",
+      "upstream": {
+        "T2": "aceef5b97a2c98fb5bf13bcfb98e7c79af0b5464653dda3e9e1f293a6277faf2"
+      },
+      "artifact_sha256": "1eeac8b1dace1214caf7a1c4ce2eb1932cae68188ebf5658952f2846fef8e5f6"
+    },
+    {
+      "task_id": "T4",
+      "upstream": {
+        "T3": "1eeac8b1dace1214caf7a1c4ce2eb1932cae68188ebf5658952f2846fef8e5f6"
+      },
+      "artifact_sha256": "4b61c5dd048da01a605da66d20287fa97e9edadb142ae2893b2bdce2ca62778b"
+    },
+    {
+      "task_id": "T5",
+      "upstream": {
+        "T4": "4b61c5dd048da01a605da66d20287fa97e9edadb142ae2893b2bdce2ca62778b"
+      },
+      "artifact_sha256": "c8ff29c88ada643a8fd48f770a6bcb2e13708e6de2eac62cff915fd527032019"
+    },
+    {
+      "task_id": "T6",
+      "upstream": {
+        "T5": "c8ff29c88ada643a8fd48f770a6bcb2e13708e6de2eac62cff915fd527032019"
+      },
+      "artifact_sha256": "00633daa07138206affab84216d4373e657fc85c5d625f465a2a0821e76b5600"
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "controller_model": "ollama/gemma2:9b-instruct-q6_K",
+  "max_consistency_rounds": 2,
+  "checks": [
+    "cross_phase",
+    "schema",
+    "traceability"
+  ],
+  "interventions": [
+    {
+      "task_id": "T1",
+      "round_index": 1,
+      "passed": true,
+      "findings": [],
+      "deterministic_findings": [],
+      "semantic_findings": [],
+      "revised": false,
+      "seconds": 0.00010800361633300781
+    },
+    {
+      "task_id": "T2",
+      "round_index": 1,
+      "passed": false,
+      "findings": [
+        "18 element(s) from T1 are absent here: FR1, FR10, FR11, FR2, FR3, FR4, FR5, FR6, FR7, FR8, FR9, NFR1 \u2026"
+      ],
+      "deterministic_findings": [
+        "18 element(s) from T1 are absent here: FR1, FR10, FR11, FR2, FR3, FR4, FR5, FR6, FR7, FR8, FR9, NFR1 \u2026"
+      ],
+      "semantic_findings": [],
+      "revised": true,
+      "seconds": 31.849143743515015
+    },
+    {
+      "task_id": "T2",
+      "round_index": 2,
+      "passed": false,
+      "findings": [
+        "18 element(s) from T1 are absent here: FR1, FR10, FR11, FR2, FR3, FR4, FR5, FR6, FR7, FR8, FR9, NFR1 \u2026"
+      ],
+      "deterministic_findings": [
+        "18 element(s) from T1 are absent here: FR1, FR10, FR11, FR2, FR3, FR4, FR5, FR6, FR7, FR8, FR9, NFR1 \u2026"
+      ],
+      "semantic_findings": [],
+      "revised": false,
+      "seconds": 23.24507164955139
+    },
+    {
+      "task_id": "T3",
+      "round_index": 1,
+      "passed": false,
+      "findings": [
+        "11 element(s) from T2 are absent here: UC1, UC10, UC11, UC2, UC3, UC4, UC5, UC6, UC7, UC8, UC9"
+      ],
+      "deterministic_findings": [
+        "11 element(s) from T2 are absent here: UC1, UC10, UC11, UC2, UC3, UC4, UC5, UC6, UC7, UC8, UC9"
+      ],
+      "semantic_findings": [],
+      "revised": true,
+      "seconds": 7.41525673866272
+    },
+    {
+      "task_id": "T3",
+      "round_index": 2,
+      "passed": false,
+      "findings": [
+        "11 element(s) from T2 are absent here: UC1, UC10, UC11, UC2, UC3, UC4, UC5, UC6, UC7, UC8, UC9"
+      ],
+      "deterministic_findings": [
+        "11 element(s) from T2 are absent here: UC1, UC10, UC11, UC2, UC3, UC4, UC5, UC6, UC7, UC8, UC9"
+      ],
+      "semantic_findings": [],
+      "revised": true,
+      "seconds": 5.243760824203491
+    },
+    {
+      "task_id": "T4",
+      "round_index": 1,
+      "passed": false,
+      "findings": [
+        "Course.enrollments  - The new artifact does not specify the association between Course and Registration.",
+        "Course.waitlists - The new artifact does not specify the association between Course and Waitlist.",
+        "Registration.overrideRequest - The new artifact does not specify the association between Registration and OverrideRequest."
+      ],
+      "deterministic_findings": [],
+      "semantic_findings": [
+        "Course.enrollments  - The new artifact does not specify the association between Course and Registration.",
+        "Course.waitlists - The new artifact does not specify the association between Course and Waitlist.",
+        "Registration.overrideRequest - The new artifact does not specify the association between Registration and OverrideRequest."
+      ],
+      "revised": true,
+      "seconds": 18.333103895187378
+    },
+    {
+      "task_id": "T4",
+      "round_index": 2,
+      "passed": false,
+      "findings": [
+        "Course.enrollments  - The new artifact does not include a list of enrollments for the Course class.",
+        "Course.waitlists - The new artifact does not include a list of waitlists for the Course class.",
+        "Registration.overrideRequest - The new artifact does not include an overrideRequest field for the Registration class."
+      ],
+      "deterministic_findings": [],
+      "semantic_findings": [
+        "Course.enrollments  - The new artifact does not include a list of enrollments for the Course class.",
+        "Course.waitlists - The new artifact does not include a list of waitlists for the Course class.",
+        "Registration.overrideRequest - The new artifact does not include an overrideRequest field for the Registration class."
+      ],
+      "revised": true,
+      "seconds": 19.665487051010132
+    },
+    {
+      "task_id": "T5",
+      "round_index": 1,
+      "passed": false,
+      "findings": [
+        "Student.registerForCourse() -  Missing implementation.",
+        "Student.dropFromCourse() - Missing implementation."
+      ],
+      "deterministic_findings": [],
+      "semantic_findings": [
+        "Student.registerForCourse() -  Missing implementation.",
+        "Student.dropFromCourse() - Missing implementation."
+      ],
+      "revised": true,
+      "seconds": 16.07249689102173
+    },
+    {
+      "task_id": "T5",
+      "round_index": 2,
+      "passed": false,
+      "findings": [
+        "Student.registerForCourse() - Missing implementation",
+        "Student.dropFromCourse() - Missing implementation"
+      ],
+      "deterministic_findings": [],
+      "semantic_findings": [
+        "Student.registerForCourse() - Missing implementation",
+        "Student.dropFromCourse() - Missing implementation"
+      ],
+      "revised": true,
+      "seconds": 14.08193564414978
+    },
+    {
+      "task_id": "T6",
+      "round_index": 1,
+      "passed": true,
+      "findings": [],
+      "deterministic_findings": [],
+      "semantic_findings": [],
+      "revised": false,
+      "seconds": 3.502568244934082
+    }
+  ],
+  "summary": {
+    "tasks_gated": 6,
+    "tasks_passed_first_check": 2,
+    "revisions_forced": 7,
+    "total_findings": 14
+  }
+}

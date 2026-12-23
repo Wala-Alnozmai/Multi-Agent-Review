@@ -1,0 +1,249 @@
+{
+  "case_study": "cs4_ckms",
+  "config": "c2_heterogeneous",
+  "seed": 1,
+  "completeness": 0.2941,
+  "consistency": 0.7315,
+  "completeness_items": [
+    {
+      "id": "FR1",
+      "text": "Developers can browse the key catalog and view key metadata, expiration dates, and usage restrictions.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR2",
+      "text": "Developers can request a cryptographic key by specifying type, algorithm, use case, and rotation schedule.",
+      "symbol_hit": true,
+      "judge_hit": false,
+      "score": 1.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR3",
+      "text": "Security administrators review and approve or deny key requests based on cryptographic policy.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR4",
+      "text": "Approved keys are generated using a hardware security module and stored in a designated vault partition.",
+      "symbol_hit": true,
+      "judge_hit": false,
+      "score": 1.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR5",
+      "text": "Keys have mandatory expiration dates; the system enforces 90-day advance notice and queues automatic rotation.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR6",
+      "text": "Developers can request early key rotation or revocation through the system.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR7",
+      "text": "Security administrators approve revocations, invalidate keys, update revocation lists, and notify affected applications.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR8",
+      "text": "Developers access keys only through scoped vault API tokens; direct export is prohibited for production keys.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR9",
+      "text": "Developers can view their assigned keys, expiration dates, usage logs, and pending requests.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR10",
+      "text": "Security administrators can suspend developer access when a security incident is detected.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR11",
+      "text": "Security administrators manage the cryptographic policy and configure vault partitions.",
+      "symbol_hit": true,
+      "judge_hit": false,
+      "score": 1.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR12",
+      "text": "Auditors have read-only access to all key operations, access logs, policy changes, and administrator actions.",
+      "symbol_hit": true,
+      "judge_hit": false,
+      "score": 1.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR13",
+      "text": "The system maintains a tamper-evident audit log of every key operation with cryptographic timestamps.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR14",
+      "text": "At compliance period end, the system archives metadata and generates usage and compliance reports.",
+      "symbol_hit": true,
+      "judge_hit": false,
+      "score": 1.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR15",
+      "text": "Key operations (generation, rotation, revocation) are atomic so applications never see intermediate states.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "NFR1",
+      "text": "Developers authenticate through the identity provider; administrators use multi-factor hardware tokens.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "NFR2",
+      "text": "Production keys cannot be exported in plaintext; access is vault-API-only with scoped tokens.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    }
+  ],
+  "consistency_detail": {
+    "concepts_total": 8,
+    "concepts_in_code": [
+      "Developer",
+      "KeyRequest",
+      "CryptographicKey",
+      "Vault",
+      "AccessToken",
+      "AuditLog"
+    ],
+    "concepts_missing": [
+      "RotationSchedule",
+      "RevocationList"
+    ],
+    "operations_total": 9,
+    "operations_in_code": [
+      "requestKey",
+      "generateKey",
+      "accessKey",
+      "generateComplianceReport"
+    ],
+    "operations_missing": [
+      "browseKeys",
+      "reviewKeyRequest",
+      "rotateKey",
+      "revokeKey",
+      "suspendAccess"
+    ],
+    "design_classes_total": 13,
+    "design_classes_in_code": [
+      "AuditRecord",
+      "Byte",
+      "ComplianceReport",
+      "CryptographicPolicy",
+      "Developer",
+      "ExportFormat",
+      "Key",
+      "KeyMaterial",
+      "KeyOperation",
+      "KeyRequest",
+      "SecurityAdministrator",
+      "Vault",
+      "VaultAccessToken"
+    ],
+    "design_classes_missing": [],
+    "concept_trace": 0.75,
+    "operation_trace": 0.4444,
+    "design_trace": 1.0
+  },
+  "task_validity": {
+    "T1": 1.0,
+    "T2": 1.0,
+    "T3": 1.0,
+    "T4": 1.0,
+    "T5": 0.5,
+    "T6": 1.0
+  },
+  "build": {
+    "main_files": [
+      "AuditRecord.java",
+      "Byte.java",
+      "ComplianceReport.java",
+      "CryptographicPolicy.java",
+      "Developer.java",
+      "ExportFormat.java",
+      "Key.java",
+      "KeyMaterial.java",
+      "KeyOperation.java",
+      "KeyRequest.java",
+      "SecurityAdministrator.java",
+      "Vault.java",
+      "VaultAccessToken.java"
+    ],
+    "test_files": [
+      "AuditRecordTest.java",
+      "ByteTest.java",
+      "ComplianceReportTest.java",
+      "CryptographicPolicyTest.java",
+      "DeveloperTest.java",
+      "ExportFormatTest.java",
+      "KeyMaterialTest.java",
+      "KeyOperationTest.java",
+      "KeyRequestTest.java",
+      "KeyTest.java",
+      "SecurityAdministratorTest.java",
+      "VaultAccessTokenTest.java",
+      "VaultTest.java"
+    ],
+    "compile_ok": false,
+    "compile_errors": 10,
+    "compile_log": "[ERROR] COMPILATION ERROR : \n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs4_ckms/seed1-20261006-163618/java/src/main/java/ckms/Key.java:[9,13] cannot find symbol\n  symbol:   class ExpirationStatus\n  location: class ckms.Key\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs4_ckms/seed1-20261006-163618/java/src/main/java/ckms/Key.java:[16,55] cannot find symbol\n  symbol:   class ExpirationStatus\n  location: class ckms.Key\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs4_ckms/seed1-20261006-163618/java/src/main/java/ckms/Developer.java:[24,48] incompatible types: ckms.Key cannot be converted to ckms.Developer\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs4_ckms/seed1-20261006-163618/java/src/main/java/ckms/SecurityAdministrator.java:[50,16] constructor KeyRequest in class ckms.KeyRequest cannot be applied to given types;\n  required: ckms.Developer,ckms.Key\n  found:    no arguments\n  reason: actual and formal argument lists differ in length\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs4_ckms/seed1-20261006-163618/java/src/main/java/ckms/SecurityAdministrator.java:[59,16] constructor ComplianceReport in class ckms.ComplianceReport cannot be applied to given types;\n  required: java.lang.String\n  found:    no arguments\n  reason: actual and formal argument lists differ in length\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.13.0:compile (default-compile) on project ckms: Compilation failure: Compilation failure: \n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs4_ckms/seed1-20261006-163618/java/src/main/java/ckms/Key.java:[9,13] cannot find symbol\n[ERROR]   symbol:   class ExpirationStatus\n[ERROR]   location: class ckms.Key\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs4_ckms/seed1-20261006-163618/java/src/main/java/ckms/Key.java:[16,55] cannot find symbol\n[ERROR]   symbol:   class ExpirationStatus\n[ERROR]   location: class ckms.Key\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs4_ckms/seed1-20261006-163618/java/src/main/java/ckms/Developer.java:[24,48] incompatible types: ckms.Key cannot be converted to ckms.Developer\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs4_ckms/seed1-20261006-163618/java/src/main/java/ckms/SecurityAdministrator.java:[50,16] constructor KeyRequest in class ckms.KeyRequest cannot be applied to given types;\n[ERROR]   required: ckms.Developer,ckms.Key\n[ERROR]   found:    no arguments\n[ERROR]   reason: actual and formal argument lists differ in length\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c2_heterogeneous/cs4_ckms/seed1-20261006-163618/java/src/main/java/ckms/SecurityAdministrator.java:[59,16] constructor ComplianceReport in class ckms.ComplianceReport cannot be applied to given types;\n[ERROR]   required: java.lang.String\n[ERROR]   found:    no arguments\n[ERROR]   reason: actual and formal argument lists differ in length\n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+    "tests_ran": false,
+    "tests_total": 0,
+    "tests_failed": 0,
+    "tests_errors": 0,
+    "tests_skipped": 0,
+    "test_log": "",
+    "acceptance_ran": false,
+    "acceptance_total": 0,
+    "acceptance_failed": 0,
+    "acceptance_errors": 0,
+    "acceptance_log": "main sources did not compile; acceptance suite could not run",
+    "acceptance_failures": []
+  }
+}

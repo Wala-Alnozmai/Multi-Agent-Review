@@ -1,0 +1,223 @@
+config      : c3_heterogeneous_controller (C3 — Heterogeneous with controller)
+fingerprint : d5874a6b4a08
+case study  : cs4_ckms — Cryptographic Key Management System
+seed        : 1
+homogeneous : False
+output      : /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs4_ckms/seed1-20261006-165559
+ollama      : http://127.0.0.1:11439
+model calls : /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs4_ckms/seed1-20261006-165559/model_calls.jsonl
+controller   : gemma2:9b-instruct-q6_K (max 2 consistency rounds/task)
+model: bare tag granite3.3:8b; num_ctx=8192 sent per request
+model: bare tag mistral:7b; num_ctx=8192 sent per request
+model: bare tag deepseek-coder:6.7b; num_ctx=8192 sent per request
+model: bare tag qwen2.5-coder:7b-instruct-q4_K_M; num_ctx=8192 sent per request
+
+🎯 Orchestrator initialized: ollama/gemma2:9b-instruct-q6_K
+   Policy: max_revisions=2, enforce_contracts=True, fail_fast=False
+
+🎯 Running in ORCHESTRATOR mode
+
+================================================================================
+🎯 ORCHESTRATOR MODE: Coordinating SDLC phases
+================================================================================
+   Case Study: Cryptographic Key Management System
+   Task Sequence: T1 → T2 → T3 → T4 → T5 → T6
+   Orchestrator Model: gemma2:9b-instruct-q6_K
+   Handoff Enforcement: ON
+   Fail-Fast: OFF
+================================================================================
+
+================================================================================
+📍 Phase: T1 — Use Case Modeling
+================================================================================
+   → Delegating to Producer-Reviewer pair...
+      Task: Use Case Modeling
+      Upstream: ()
+
+=== T1 Use Case Modeling  [model: ollama/granite3.3:8b] ===
+  iter 1 try 1: valid (7267 chars, 17.6s)
+  review 1: APPROVED
+  controller: T1 consistent
+   ✓ Received artifact (7267 chars)
+      Iterations: 1
+      Approved: True
+   🔍 Validating handoff contract...
+      Upstream deps: []
+   ✓ Handoff contract satisfied
+✅ T1 accepted (passed)
+
+================================================================================
+📍 Phase: T2 — Use Case Specification
+================================================================================
+   → Delegating to Producer-Reviewer pair...
+      Task: Use Case Specification
+      Upstream: ('T1',)
+
+=== T2 Use Case Specification  [model: ollama/granite3.3:8b] ===
+  iter 1 try 1: valid (12080 chars, 31.9s)
+  review 1: APPROVED
+  controller: T2 round 1 — 1 finding(s), requesting revision
+    · 30 element(s) from T1 are absent here: FR1, FR10, FR11, FR12, FR13, FR14, FR15, FR16, FR17, FR18, FR19, FR2 …
+  controller: T2 round 2 — 1 finding(s), requesting revision
+    · 30 element(s) from T1 are absent here: FR1, FR10, FR11, FR12, FR13, FR14, FR15, FR16, FR17, FR18, FR19, FR2 …
+   ✓ Received artifact (11929 chars)
+      Iterations: 1
+      Approved: True
+   🔍 Validating handoff contract...
+      Upstream deps: ['T1']
+   ✓ Handoff contract satisfied
+✅ T2 accepted (passed)
+
+================================================================================
+📍 Phase: T3 — Domain Modeling
+================================================================================
+   → Delegating to Producer-Reviewer pair...
+      Task: Domain Modeling
+      Upstream: ('T2',)
+
+=== T3 Domain Modeling  [model: ollama/mistral:7b] ===
+  iter 1 try 1: valid (2031 chars, 6.5s)
+  review 1: APPROVED
+  controller: T3 round 1 — 1 finding(s), requesting revision
+    · 18 element(s) from T2 are absent here: UC1, UC10, UC11, UC12, UC13, UC14, UC15, UC16, UC17, UC18, UC2, UC3 …
+  controller: T3 round 2 — 4 finding(s), requesting revision
+    · 18 element(s) from T2 are absent here: UC1, UC10, UC11, UC12, UC13, UC14, UC15, UC16, UC17, UC18, UC2, UC3 …
+    · Key -- Course : develops (1, 0..*)
+    · Developer -- Vault : assigned (1, 0..*)
+    · SecurityAdministrator -- KeyMaterial : reviews (1, 0..*)
+   ✓ Received artifact (3174 chars)
+      Iterations: 1
+      Approved: True
+   🔍 Validating handoff contract...
+      Upstream deps: ['T1', 'T2']
+   ⚠️  Handoff contract violations (2):
+      · Missing class attributes
+      · No use case traceability (UC IDs from T1/T2 not referenced)
+⚠️  T3 failed handoff validation:
+     · Missing class attributes
+     · No use case traceability (UC IDs from T1/T2 not referenced)
+⚠️  Accepting with warnings (enforce_contracts=False)
+⚠️ T3 accepted (failed)
+
+================================================================================
+📍 Phase: T4 — Design Modeling
+================================================================================
+   → Delegating to Producer-Reviewer pair...
+      Task: Design Modeling
+      Upstream: ('T3',)
+
+=== T4 Design Modeling  [model: ollama/mistral:7b] ===
+  iter 1 try 1: valid (9697 chars, 27.9s)
+  review 1: APPROVED
+  controller: T4 round 1 — 2 finding(s), requesting revision
+    · Key.expirationStatus  - The new artifact does not specify an `ExpirationStatus` for the `Key` class.
+    · Key.cryptographicPolicy - The new artifact does not specify a `CryptographicPolicy` for the `Key` class.
+  controller: T4 round 2 — 2 finding(s), requesting revision
+    · Key.expirationStatus  - The new artifact does not specify an `ExpirationStatus` for the `Key` class.
+    · Key.cryptographicPolicy - The new artifact does not specify a `CryptographicPolicy` for the `Key` class.
+   ✓ Received artifact (9736 chars)
+      Iterations: 1
+      Approved: True
+   🔍 Validating handoff contract...
+      Upstream deps: ['T3']
+   ⚠️  Handoff contract violations (3):
+      · Missing design-level visibility specifications
+      · Missing method or operation signatures
+      · System operations from T2 not reflected in design
+⚠️  T4 failed handoff validation:
+     · Missing design-level visibility specifications
+     · Missing method or operation signatures
+     · System operations from T2 not reflected in design
+⚠️  Accepting with warnings (enforce_contracts=False)
+⚠️ T4 accepted (failed)
+
+================================================================================
+📍 Phase: T5 — Java Implementation
+================================================================================
+   → Delegating to Producer-Reviewer pair...
+      Task: Java Implementation
+      Upstream: ('T4',)
+
+=== T5 Java Implementation  [model: ollama/deepseek-coder:6.7b] ===
+  iter 1 try 1: valid (2692 chars, 11.6s)
+  review 1: REJECTED
+  iter 2 try 1: valid (4519 chars, 12.7s)
+  review 2: REJECTED
+  iter 3 try 1: valid (2628 chars, 8.0s)
+  review 3: REJECTED
+  iter 4 try 1: valid (3777 chars, 11.2s)
+  review 4: REJECTED
+  iter 5 try 1: valid (9778 chars, 29.3s)
+  review 5: REJECTED
+  ⚠ no approval within N iterations; using best rejected artifact
+  controller: T5 round 1 — 2 finding(s), requesting revision
+    · Key.develop()  - The `develop()` method in the new artifact does not take a `vaultId` parameter, while the UML diagram specifies that the `Key` object
+    · Key.associate() - The `associate()` method in the new artifact does not take a `KeyRequest` parameter, while the UML diagram specifies that the `Key` 
+  controller: T5 round 2 — 2 finding(s), requesting revision
+    · Key.develop()  - The `develop()` method in the new artifact does not take a `vaultId` parameter, while the UML diagram specifies that the `Key` object
+    · Key.associate() - The `associate()` method in the new artifact does not take a `KeyRequest` parameter, while the UML diagram specifies that the `Key` 
+   ✓ Received artifact (8573 chars)
+      Iterations: 5
+      Approved: False
+   🔍 Validating handoff contract...
+      Upstream deps: ['T4']
+   ✓ Handoff contract satisfied
+✅ T5 accepted (passed)
+
+================================================================================
+📍 Phase: T6 — JUnit 5 Testing
+================================================================================
+   → Delegating to Producer-Reviewer pair...
+      Task: JUnit 5 Testing
+      Upstream: ('T5',)
+
+=== T6 JUnit 5 Testing  [model: ollama/qwen2.5-coder:7b-instruct-q4_K_M] ===
+  iter 1 try 1: valid (13488 chars, 31.9s)
+  review 1: APPROVED
+  controller: T6 round 1 — 1 finding(s), requesting revision
+    · Code is not emitted inside fenced java code blocks.
+  controller: T6 round 2 — 1 finding(s), requesting revision
+    · Code is not emitted inside fenced java code blocks.
+  controller: T6 revision produced no change; accepting
+   ✓ Received artifact (13693 chars)
+      Iterations: 1
+      Approved: True
+   🔍 Validating handoff contract...
+      Upstream deps: ['T5']
+   ⚠️  Handoff contract violations (1):
+      · No fenced Java code blocks found
+⚠️  T6 failed handoff validation:
+     · No fenced Java code blocks found
+⚠️  Accepting with warnings (enforce_contracts=False)
+⚠️ T6 accepted (failed)
+
+================================================================================
+📊 ORCHESTRATION COMPLETE
+================================================================================
+   Completed phases: 6/6
+   ✅ All phases completed
+   Successful validations: 3
+   Failed validations: 3
+   Total violations: 6
+   Total time: 526.9s
+================================================================================
+   📝 Integration report written to /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c3_heterogeneous_controller/cs4_ckms/seed1-20261006-165559/orchestrator_report.json
+
+generation finished in 8.8 min
+
+=== building and testing generated Java ===
+  main files : ['AuditData.java', 'AuditLogExport.java', 'ComplianceReport.java', 'CryptographicPolicy.java', 'Developer.java', 'ExpirationStatus.java', 'Key.java', 'KeyEvent.java', 'KeyMaterial.java', 'KeyRequest.java', 'SecurityAdministrator.java', 'Vault.java', 'VaultPartitionConfig.java']
+  test files : ['AuditDataTest.java', 'AuditLogExportTest.java', 'ComplianceReportTest.java', 'CryptographicPolicyTest.java', 'DeveloperTest.java', 'ExpirationStatusTest.java', 'KeyEventTest.java', 'KeyMaterialTest.java', 'KeyRequestTest.java', 'KeyTest.java', 'SecurityAdministratorTest.java', 'VaultPartitionConfigTest.java', 'VaultTest.java']
+  compiles   : True (0 error lines)
+  tests      : 0 run, 0 failed, 0 errored  (model-written, not scored)
+  acceptance : 4/7 passed (fixed ground-truth suite)
+    ✗ inv3ScopedTokenAccess: no scoped-token concept found; INV3 requires vault-API access via scoped tokens | AuditData[1 methods], AuditLogExport[1 methods], ComplianceReport[1 methods], CryptographicPolicy[0 methods], Developer[1 methods], Expira
+    ✗ inv4RotationInvalidatesOld: no rotation operation | AuditData[1 methods], AuditLogExport[1 methods], ComplianceReport[1 methods], CryptographicPolicy[0 methods], Developer[1 methods], ExpirationStatus[0 methods], Key[10 methods], KeyEvent[2 methods
+    ✗ inv2ExpiredRevokedKeyRejected: no key-access operation | AuditData[1 methods], AuditLogExport[1 methods], ComplianceReport[1 methods], CryptographicPolicy[0 methods], Developer[1 methods], ExpirationStatus[0 methods], Key[10 methods], KeyEvent[2 metho
+
+=== evaluating final output ===
+  completeness : 0.412
+  consistency  : 0.558
+  baseline V   : {'T1': 1.0, 'T2': 1.0, 'T3': 1.0, 'T4': 1.0, 'T5': 0.5, 'T6': 1.0}
+
+total wall time 8.8 min

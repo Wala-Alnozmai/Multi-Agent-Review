@@ -1,0 +1,44 @@
+{
+  "main_files": [
+    "AuditLog.java",
+    "Auditor.java",
+    "Credential.java",
+    "CryptographicPolicy.java",
+    "Developer.java",
+    "Key.java",
+    "KeyMaterial.java",
+    "KeyRequest.java",
+    "SecurityAdministrator.java",
+    "Vault.java"
+  ],
+  "test_files": [
+    "AuditLogTest.java",
+    "AuditorTest.java",
+    "CredentialTest.java",
+    "CryptographicPolicyTest.java",
+    "DeveloperTest.java",
+    "KeyMaterialTest.java",
+    "KeyRequestTest.java",
+    "KeyTest.java",
+    "SecurityAdministratorTest.java",
+    "VaultTest.java"
+  ],
+  "compile_ok": true,
+  "compile_errors": 0,
+  "compile_log": "",
+  "tests_ran": true,
+  "tests_total": 0,
+  "tests_failed": 0,
+  "tests_errors": 0,
+  "tests_skipped": 0,
+  "test_log": "[ERROR] COMPILATION ERROR : \n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c4_homogeneous_controller/cs4_ckms/seed1-20261005-180725-061892/java/src/test/java/ckms/AuditLogTest.java:[15,53] cannot find symbol\n  symbol:   class Date\n  location: class ckms.AuditLogTest\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.13.0:testCompile (default-testCompile) on project ckms: Compilation failure\n[ERROR] /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c4_homogeneous_controller/cs4_ckms/seed1-20261005-180725-061892/java/src/test/java/ckms/AuditLogTest.java:[15,53] cannot find symbol\n[ERROR]   symbol:   class Date\n[ERROR]   location: class ckms.AuditLogTest\n[ERROR] \n[ERROR] -> [Help 1]\n[ERROR] \n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\n[ERROR] \n[ERROR] For more information about the errors and possible solutions, please read the following articles:\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\n",
+  "acceptance_ran": true,
+  "acceptance_total": 7,
+  "acceptance_failed": 2,
+  "acceptance_errors": 0,
+  "acceptance_log": "[ERROR] Tests run: 7, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.069 s <<< FAILURE! -- in acceptance.Cs4CkmsAcceptanceTest\n[ERROR] acceptance.Cs4CkmsAcceptanceTest.inv3ScopedTokenAccess -- Time elapsed: 0.018 s <<< FAILURE!\norg.opentest4j.AssertionFailedError: no scoped-token concept found; INV3 requires vault-API access via scoped tokens | AuditLog[7 methods], Auditor[3 methods], Credential[3 methods], CryptographicPolicy[7 methods], Developer[4 methods], Key[6 methods], KeyMaterial[3 methods], KeyRequest[9 methods], SecurityAdministrator[3 methods], Vault[7 methods] ==> expected: <true> but was: <false>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)\n\tat org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)\n\tat org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)\n\tat acceptance.Cs4CkmsAcceptanceTest.inv3ScopedTokenAccess(Cs4CkmsAcceptanceTest.java:106)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n\n[ERROR] acceptance.Cs4CkmsAcceptanceTest.inv4RotationInvalidatesOld -- Time elapsed: 0.002 s <<< FAILURE!\norg.opentest4j.AssertionFailedError: no rotation operation | AuditLog[7 methods], Auditor[3 methods], Credential[3 methods], CryptographicPolicy[7 methods], Developer[4 methods], Key[6 methods], KeyMaterial[3 methods], KeyRequest[9 methods], SecurityAdministrator[3 methods], Vault[7 methods] ==> expected: <false> but was: <true>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)\n\tat org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)\n\tat org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)\n\tat acceptance.Cs4CkmsAcceptanceTest.inv4RotationInvalidatesOld(Cs4CkmsAcceptanceTest.java:115)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n\n[ERROR] Failures: \n[ERROR]   Cs4CkmsAcceptanceTest.inv3ScopedTokenAccess:106 no scoped-token concept found; INV3 requires vault-API access via scoped tokens | AuditLog[7 methods], Auditor[3 methods], Credential[3 methods], CryptographicPolicy[7 methods], Developer[4 methods], Key[6 methods], KeyMaterial[3 methods], KeyRequest[9 methods], SecurityAdministrator[3 methods], Vault[7 methods] ==> expected: <true> but was: <false>\n[ERROR]   Cs4CkmsAcceptanceTest.inv4RotationInvalidatesOld:115 no rotation operation | AuditLog[7 methods], Auditor[3 methods], Credential[3 methods], CryptographicPolicy[7 methods], Developer[4 methods], Key[6 methods], KeyMaterial[3 methods], KeyRequest[9 methods], SecurityAdministrator[3 methods], Vault[7 methods] ==> expected: <false> but was: <true>\n[ERROR] Tests run: 7, Failures: 2, Errors: 0, Skipped: 0\n[ERROR] There are test failures.\n\nPlease refer to /Users/obiedaananbeh/Documents/PhD Work/Multi-Agent-Review/Multi-Agent-Review/OpenClaw/results_OpenClaw/c4_homogeneous_controller/cs4_ckms/seed1-20261005-180725-061892/java-acceptance/target/acceptance-reports for the individual test results.\nPlease refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n",
+  "acceptance_failures": [
+    "inv3ScopedTokenAccess: no scoped-token concept found; INV3 requires vault-API access via scoped tokens | AuditLog[7 methods], Auditor[3 methods], Credential[3 methods], CryptographicPolicy[7 methods], Developer[4 methods], Key[6 methods], KeyM",
+    "inv4RotationInvalidatesOld: no rotation operation | AuditLog[7 methods], Auditor[3 methods], Credential[3 methods], CryptographicPolicy[7 methods], Developer[4 methods], Key[6 methods], KeyMaterial[3 methods], KeyRequest[9 methods], SecurityAdminis"
+  ]
+}

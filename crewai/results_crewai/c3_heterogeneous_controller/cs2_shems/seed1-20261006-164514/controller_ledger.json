@@ -1,0 +1,172 @@
+{
+  "controller_model": "ollama/gemma2:9b-instruct-q6_K",
+  "max_consistency_rounds": 2,
+  "checks": [
+    "cross_phase",
+    "schema",
+    "traceability"
+  ],
+  "interventions": [
+    {
+      "task_id": "T1",
+      "round_index": 1,
+      "passed": true,
+      "findings": [],
+      "deterministic_findings": [],
+      "semantic_findings": [],
+      "revised": false,
+      "seconds": 0.0001590251922607422
+    },
+    {
+      "task_id": "T2",
+      "round_index": 1,
+      "passed": false,
+      "findings": [
+        "14 element(s) from T1 are absent here: FR1, FR2, FR3, FR4, FR5, FR6, FR7, NFR1, NFR2, NFR3, NFR4, NFR5 \u2026"
+      ],
+      "deterministic_findings": [
+        "14 element(s) from T1 are absent here: FR1, FR2, FR3, FR4, FR5, FR6, FR7, NFR1, NFR2, NFR3, NFR4, NFR5 \u2026"
+      ],
+      "semantic_findings": [],
+      "revised": true,
+      "seconds": 20.780067920684814
+    },
+    {
+      "task_id": "T2",
+      "round_index": 2,
+      "passed": false,
+      "findings": [
+        "14 element(s) from T1 are absent here: FR1, FR2, FR3, FR4, FR5, FR6, FR7, NFR1, NFR2, NFR3, NFR4, NFR5 \u2026"
+      ],
+      "deterministic_findings": [
+        "14 element(s) from T1 are absent here: FR1, FR2, FR3, FR4, FR5, FR6, FR7, NFR1, NFR2, NFR3, NFR4, NFR5 \u2026"
+      ],
+      "semantic_findings": [],
+      "revised": false,
+      "seconds": 21.104198932647705
+    },
+    {
+      "task_id": "T3",
+      "round_index": 1,
+      "passed": false,
+      "findings": [
+        "10 element(s) from T2 are absent here: UC1, UC10, UC2, UC3, UC4, UC5, UC6, UC7, UC8, UC9",
+        "OperationType.  The `scheduleOverride` operation type is missing from the list.",
+        "AffectedElements. The `AffectedElements` class is missing a field to represent the specific schedule being overridden."
+      ],
+      "deterministic_findings": [
+        "10 element(s) from T2 are absent here: UC1, UC10, UC2, UC3, UC4, UC5, UC6, UC7, UC8, UC9"
+      ],
+      "semantic_findings": [
+        "OperationType.  The `scheduleOverride` operation type is missing from the list.",
+        "AffectedElements. The `AffectedElements` class is missing a field to represent the specific schedule being overridden."
+      ],
+      "revised": true,
+      "seconds": 10.266302824020386
+    },
+    {
+      "task_id": "T3",
+      "round_index": 2,
+      "passed": false,
+      "findings": [
+        "10 element(s) from T2 are absent here: UC1, UC10, UC2, UC3, UC4, UC5, UC6, UC7, UC8, UC9",
+        "OperationType.  The `scheduleOverride` operation type is missing from the list.",
+        "AffectedElements. The `affectedScheduleId` element is missing from the list."
+      ],
+      "deterministic_findings": [
+        "10 element(s) from T2 are absent here: UC1, UC10, UC2, UC3, UC4, UC5, UC6, UC7, UC8, UC9"
+      ],
+      "semantic_findings": [
+        "OperationType.  The `scheduleOverride` operation type is missing from the list.",
+        "AffectedElements. The `affectedScheduleId` element is missing from the list."
+      ],
+      "revised": true,
+      "seconds": 8.987980604171753
+    },
+    {
+      "task_id": "T4",
+      "round_index": 1,
+      "passed": false,
+      "findings": [
+        "RealTimeData.generation,  The new artifact does not specify a generation attribute for RealTimeData.",
+        "RealTimeData.consumption,  The new artifact does not specify a consumption attribute for RealTimeData.",
+        "RealTimeData.batteryStateOfCharge,  The new artifact does not specify a batteryStateOfCharge attribute for RealTimeData."
+      ],
+      "deterministic_findings": [],
+      "semantic_findings": [
+        "RealTimeData.generation,  The new artifact does not specify a generation attribute for RealTimeData.",
+        "RealTimeData.consumption,  The new artifact does not specify a consumption attribute for RealTimeData.",
+        "RealTimeData.batteryStateOfCharge,  The new artifact does not specify a batteryStateOfCharge attribute for RealTimeData."
+      ],
+      "revised": true,
+      "seconds": 18.736139059066772
+    },
+    {
+      "task_id": "T4",
+      "round_index": 2,
+      "passed": false,
+      "findings": [
+        "RealTimeData.generation,  The new artifact does not specify a generation attribute for RealTimeData.",
+        "RealTimeData.consumption,  The new artifact does not specify a consumption attribute for RealTimeData.",
+        "RealTimeData.batteryStateOfCharge,  The new artifact does not specify a batteryStateOfCharge attribute for RealTimeData."
+      ],
+      "deterministic_findings": [],
+      "semantic_findings": [
+        "RealTimeData.generation,  The new artifact does not specify a generation attribute for RealTimeData.",
+        "RealTimeData.consumption,  The new artifact does not specify a consumption attribute for RealTimeData.",
+        "RealTimeData.batteryStateOfCharge,  The new artifact does not specify a batteryStateOfCharge attribute for RealTimeData."
+      ],
+      "revised": true,
+      "seconds": 22.16631007194519
+    },
+    {
+      "task_id": "T5",
+      "round_index": 1,
+      "passed": false,
+      "findings": [
+        "Code blocks lack the required `// File: <Name>.java` headers.",
+        "OperationType.affectedElements,  missing from Java implementation",
+        "AffectedElements, missing from Java implementation"
+      ],
+      "deterministic_findings": [
+        "Code blocks lack the required `// File: <Name>.java` headers."
+      ],
+      "semantic_findings": [
+        "OperationType.affectedElements,  missing from Java implementation",
+        "AffectedElements, missing from Java implementation"
+      ],
+      "revised": true,
+      "seconds": 8.373520851135254
+    },
+    {
+      "task_id": "T5",
+      "round_index": 2,
+      "passed": false,
+      "findings": [
+        "No import statements are present; collection and utility types used in the code will not resolve."
+      ],
+      "deterministic_findings": [
+        "No import statements are present; collection and utility types used in the code will not resolve."
+      ],
+      "semantic_findings": [],
+      "revised": true,
+      "seconds": 7.056208848953247
+    },
+    {
+      "task_id": "T6",
+      "round_index": 1,
+      "passed": true,
+      "findings": [],
+      "deterministic_findings": [],
+      "semantic_findings": [],
+      "revised": false,
+      "seconds": 2.3857290744781494
+    }
+  ],
+  "summary": {
+    "tasks_gated": 6,
+    "tasks_passed_first_check": 2,
+    "revisions_forced": 7,
+    "total_findings": 18
+  }
+}

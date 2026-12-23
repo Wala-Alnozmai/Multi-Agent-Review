@@ -1,0 +1,231 @@
+{
+  "case_study": "cs4_ckms",
+  "config": "c1_homogeneous",
+  "seed": 1,
+  "completeness": 0.1176,
+  "consistency": 0.5787,
+  "completeness_items": [
+    {
+      "id": "FR1",
+      "text": "Developers can browse the key catalog and view key metadata, expiration dates, and usage restrictions.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR2",
+      "text": "Developers can request a cryptographic key by specifying type, algorithm, use case, and rotation schedule.",
+      "symbol_hit": true,
+      "judge_hit": false,
+      "score": 1.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR3",
+      "text": "Security administrators review and approve or deny key requests based on cryptographic policy.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR4",
+      "text": "Approved keys are generated using a hardware security module and stored in a designated vault partition.",
+      "symbol_hit": true,
+      "judge_hit": false,
+      "score": 1.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR5",
+      "text": "Keys have mandatory expiration dates; the system enforces 90-day advance notice and queues automatic rotation.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR6",
+      "text": "Developers can request early key rotation or revocation through the system.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR7",
+      "text": "Security administrators approve revocations, invalidate keys, update revocation lists, and notify affected applications.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR8",
+      "text": "Developers access keys only through scoped vault API tokens; direct export is prohibited for production keys.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR9",
+      "text": "Developers can view their assigned keys, expiration dates, usage logs, and pending requests.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR10",
+      "text": "Security administrators can suspend developer access when a security incident is detected.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR11",
+      "text": "Security administrators manage the cryptographic policy and configure vault partitions.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR12",
+      "text": "Auditors have read-only access to all key operations, access logs, policy changes, and administrator actions.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR13",
+      "text": "The system maintains a tamper-evident audit log of every key operation with cryptographic timestamps.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR14",
+      "text": "At compliance period end, the system archives metadata and generates usage and compliance reports.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "FR15",
+      "text": "Key operations (generation, rotation, revocation) are atomic so applications never see intermediate states.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "NFR1",
+      "text": "Developers authenticate through the identity provider; administrators use multi-factor hardware tokens.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    },
+    {
+      "id": "NFR2",
+      "text": "Production keys cannot be exported in plaintext; access is vault-API-only with scoped tokens.",
+      "symbol_hit": false,
+      "judge_hit": false,
+      "score": 0.0,
+      "evidence": ""
+    }
+  ],
+  "consistency_detail": {
+    "concepts_total": 8,
+    "concepts_in_code": [
+      "Developer",
+      "KeyRequest",
+      "CryptographicKey",
+      "Vault",
+      "AuditLog"
+    ],
+    "concepts_missing": [
+      "RotationSchedule",
+      "RevocationList",
+      "AccessToken"
+    ],
+    "operations_total": 9,
+    "operations_in_code": [
+      "accessKey"
+    ],
+    "operations_missing": [
+      "browseKeys",
+      "requestKey",
+      "reviewKeyRequest",
+      "generateKey",
+      "rotateKey",
+      "revokeKey",
+      "suspendAccess",
+      "generateComplianceReport"
+    ],
+    "design_classes_total": 6,
+    "design_classes_in_code": [
+      "Auditor",
+      "Developer",
+      "Key",
+      "KeyRequest",
+      "SecurityAdministrator",
+      "Vault"
+    ],
+    "design_classes_missing": [],
+    "concept_trace": 0.625,
+    "operation_trace": 0.1111,
+    "design_trace": 1.0
+  },
+  "task_validity": {
+    "T1": 1.0,
+    "T2": 1.0,
+    "T3": 1.0,
+    "T4": 1.0,
+    "T5": 1.0,
+    "T6": 1.0
+  },
+  "build": {
+    "main_files": [
+      "Auditor.java",
+      "Developer.java",
+      "Key.java",
+      "KeyRequest.java",
+      "SecurityAdministrator.java",
+      "Vault.java"
+    ],
+    "test_files": [
+      "AuditorTest.java",
+      "DeveloperTest.java",
+      "KeyRequestTest.java",
+      "KeyTest.java",
+      "SecurityAdministratorTest.java",
+      "VaultTest.java"
+    ],
+    "compile_ok": true,
+    "compile_errors": 0,
+    "compile_log": "",
+    "tests_ran": true,
+    "tests_total": 24,
+    "tests_failed": 1,
+    "tests_errors": 0,
+    "tests_skipped": 0,
+    "test_log": "[ERROR] Tests run: 6, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.007 s <<< FAILURE! -- in ckms.DeveloperTest\n[ERROR] ckms.DeveloperTest.testRegisterForCourse_Failure -- Time elapsed: 0.003 s <<< FAILURE!\norg.opentest4j.AssertionFailedError: expected: <false> but was: <true>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)\n\tat org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)\n\tat org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:31)\n\tat org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:231)\n\tat ckms.DeveloperTest.testRegisterForCourse_Failure(DeveloperTest.java:26)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n\n[ERROR] Failures: \n[ERROR]   DeveloperTest.testRegisterForCourse_Failure:26 expected: <false> but was: <true>\n[ERROR] Tests run: 24, Failures: 1, Errors: 0, Skipped: 0\n[ERROR] There are test failures.\n\nPlease refer to /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c1_homogeneous/cs4_ckms/seed1-20261006-162526/java/target/surefire-reports for the individual test results.\nPlease refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n",
+    "acceptance_ran": true,
+    "acceptance_total": 7,
+    "acceptance_failed": 2,
+    "acceptance_errors": 0,
+    "acceptance_log": "[ERROR] Tests run: 7, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.030 s <<< FAILURE! -- in acceptance.Cs4CkmsAcceptanceTest\n[ERROR] acceptance.Cs4CkmsAcceptanceTest.inv3ScopedTokenAccess -- Time elapsed: 0.008 s <<< FAILURE!\norg.opentest4j.AssertionFailedError: no scoped-token concept found; INV3 requires vault-API access via scoped tokens | Auditor[3 methods], Developer[6 methods], Key[6 methods], KeyRequest[4 methods], SecurityAdministrator[3 methods], Vault[2 methods] ==> expected: <true> but was: <false>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)\n\tat org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)\n\tat org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)\n\tat acceptance.Cs4CkmsAcceptanceTest.inv3ScopedTokenAccess(Cs4CkmsAcceptanceTest.java:106)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n\n[ERROR] acceptance.Cs4CkmsAcceptanceTest.inv4RotationInvalidatesOld -- Time elapsed: 0.001 s <<< FAILURE!\norg.opentest4j.AssertionFailedError: no rotation operation | Auditor[3 methods], Developer[6 methods], Key[6 methods], KeyRequest[4 methods], SecurityAdministrator[3 methods], Vault[2 methods] ==> expected: <false> but was: <true>\n\tat org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)\n\tat org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)\n\tat org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)\n\tat org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)\n\tat org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)\n\tat acceptance.Cs4CkmsAcceptanceTest.inv4RotationInvalidatesOld(Cs4CkmsAcceptanceTest.java:115)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\n\n[ERROR] Failures: \n[ERROR]   Cs4CkmsAcceptanceTest.inv3ScopedTokenAccess:106 no scoped-token concept found; INV3 requires vault-API access via scoped tokens | Auditor[3 methods], Developer[6 methods], Key[6 methods], KeyRequest[4 methods], SecurityAdministrator[3 methods], Vault[2 methods] ==> expected: <true> but was: <false>\n[ERROR]   Cs4CkmsAcceptanceTest.inv4RotationInvalidatesOld:115 no rotation operation | Auditor[3 methods], Developer[6 methods], Key[6 methods], KeyRequest[4 methods], SecurityAdministrator[3 methods], Vault[2 methods] ==> expected: <false> but was: <true>\n[ERROR] Tests run: 7, Failures: 2, Errors: 0, Skipped: 0\n[ERROR] There are test failures.\n\nPlease refer to /Users/obiedaananbeh/Documents/PhD Work/OpenClow-Multi-Agent-Review/controlleragent/results_crewai/c1_homogeneous/cs4_ckms/seed1-20261006-162526/java-acceptance/target/acceptance-reports for the individual test results.\nPlease refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\n",
+    "acceptance_failures": [
+      "inv3ScopedTokenAccess: no scoped-token concept found; INV3 requires vault-API access via scoped tokens | Auditor[3 methods], Developer[6 methods], Key[6 methods], KeyRequest[4 methods], SecurityAdministrator[3 methods], Vault[2 methods] ==> ex",
+      "inv4RotationInvalidatesOld: no rotation operation | Auditor[3 methods], Developer[6 methods], Key[6 methods], KeyRequest[4 methods], SecurityAdministrator[3 methods], Vault[2 methods] ==> expected: <false> but was: <true>"
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "config": {
+    "name": "c2_heterogeneous",
+    "label": "C2 \u2014 Heterogeneous, no controller",
+    "description": "Task-specialised models across the six-task lifecycle: Granite 3.3 8B for requirements analysis (T1-T2), Mistral 7B for design modelling (T3-T4), DeepSeek-Coder 6.7B for Java implementation (T5), and Qwen2.5-Coder 7B Instruct for JUnit test generation (T6). Producer and reviewer share the model within each task. No controller agent; agents communicate directly through the artifact chain.\n",
+    "model_defaults": {
+      "provider": "ollama",
+      "base_url": "http://127.0.0.1:11439",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "num_ctx": 8192,
+      "max_tokens": 4096
+    },
+    "models": {
+      "T1": "granite3.3:8b",
+      "T2": "granite3.3:8b",
+      "T3": "mistral:7b",
+      "T4": "mistral:7b",
+      "T5": "deepseek-coder:6.7b",
+      "T6": "qwen2.5-coder:7b-instruct-q4_K_M"
+    },
+    "controller": null,
+    "judge": null,
+    "task_set": "six_step",
+    "review": {
+      "max_iterations": 5,
+      "max_retries": 5,
+      "upstream_char_limit": null
+    }
+  },
+  "config_name": "c2_heterogeneous",
+  "config_fingerprint": "c69579ba5d8f",
+  "case_study": "cs1_ucras",
+  "seed": 1,
+  "environment": {
+    "timestamp": "2026-10-06T16:26:37.765422-04:00",
+    "python": "3.12.12 (main, Oct 28 2025, 11:52:25) [Clang 20.1.4 ]",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "java": "openjdk 21.0.8 2025-07-15 LTS\nOpenJDK Runtime Environment Zulu21.44+17-CA (build 21.0.8+9-LTS)\nOpenJDK 64-Bit Server VM Zulu21.44+17-CA (build 21.0.8+9-LTS, mixed mode, sharing)",
+    "maven": "Apache Maven 3.9.12 (848fbb4bf2d427b72bdb2471c22fced7ebd9a7a1)",
+    "ollama_endpoint": "http://127.0.0.1:11439",
+    "ollama_models": {
+      "qwen2.5-coder:7b-instruct-q4_K_M-ctx8k": "791909420bd4721a8d23e728bc14b12574cf47f229c36fa882a50743a27fc1b1",
+      "granite3.3:8b-ctx8k": "fb16b8f0a73b1d01b9887c8968671b96de3eaaf8861cb06c4da40039819057c6",
+      "granite3.3:8b": "fd429f23b90980ed1bef53b990894e7b0199331f6ae90c5650240a7d5b70f1f7",
+      "qwen2.5-coder:7b-instruct-q4_K_M": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+      "llama3.2:3b": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+      "qwen2.5-coder:7b-instruct-ctx8k": "fffbdcccd0c1626b9d4ad21e916e8570ac4decacd51a0a2ebb2a50128cfefd5f",
+      "codegemma:7b-instruct": "0c96700aaada572ce9bb6999d1fda9b53e9e6cef5d74fda1e066a1ba811b93f3",
+      "granite-code:8b-instruct": "36c3c3b9683b411ee20ba5c6c6858df83a1d7bf3b65f9fd76a073791e98a18dd",
+      "deepseek-coder:6.7b-ctx8k": "7121cafa762a1fe4dd1098202d2d803f65a42d9ee49e0a885843f3df5d9b84e9",
+      "starcoder2:7b-ctx8k": "26948fd9d78d5d526d27cf2c3646053353d1588f2da705c2a029e15afd320416",
+      "mistral:7b-ctx8k": "80197bb77ca99e64e1fd25a21060b94b1710640a4dabc654f401ff885c3eaf05",
+      "qwen2.5:7b-ctx8k": "811f5fd639309ca4ac2a8176cb5d0beaefc63d094596515d4cb3bfa4a3c90829",
+      "llama3:8b-ctx8k": "49d643e1ea0ba6a835a7b826d149ad04b1875f4c75f2d9f3e29d6416aee0204a",
+      "gemma2:9b-instruct-q6_K-ctx8k": "a903d9ba113de352afd10237399534571bf8125a6550c5d469e33d2681f36183",
+      "gemma2:9b-instruct-q6_K": "3827bab5042486f0135ee5181086eb0cbc5a82e78be907f1bc434421940cc67e",
+      "starcoder2:7b": "1550ab21b10d3b3a53bcb13e628f3de773d9dbabe814d2315e5c0d8b9f3ef7e6",
+      "deepseek-coder:6.7b": "ce298d984115b93bb1b191b47fee6b39e4e9fbd5f18e651c02f9fa74e0edcd13",
+      "mistral:7b": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+      "qwen2.5:7b": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "llama3:8b": "365c0bd3c000a25d28ddbf732fe1c6add414de7275464c4e4d1c3b5fcb5d8ad1",
+      "qwen2.5-coder:7b-instruct": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+    },
+    "ollama_server_version": "0.32.13",
+    "crewai_version": "1.15.23"
+  }
+}

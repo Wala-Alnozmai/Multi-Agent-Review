@@ -1,0 +1,28 @@
+-------------------------------------------------------------------------------
+Test set: acceptance.Cs4CkmsAcceptanceTest
+-------------------------------------------------------------------------------
+Tests run: 7, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.031 s <<< FAILURE! -- in acceptance.Cs4CkmsAcceptanceTest
+acceptance.Cs4CkmsAcceptanceTest.inv3ScopedTokenAccess -- Time elapsed: 0.009 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: no scoped-token concept found; INV3 requires vault-API access via scoped tokens | AuditLog[7 methods], Auditor[3 methods], Credential[3 methods], CryptographicPolicy[7 methods], Developer[4 methods], Key[6 methods], KeyMaterial[3 methods], KeyRequest[9 methods], SecurityAdministrator[3 methods], Vault[7 methods] ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at acceptance.Cs4CkmsAcceptanceTest.inv3ScopedTokenAccess(Cs4CkmsAcceptanceTest.java:106)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+acceptance.Cs4CkmsAcceptanceTest.inv4RotationInvalidatesOld -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: no rotation operation | AuditLog[7 methods], Auditor[3 methods], Credential[3 methods], CryptographicPolicy[7 methods], Developer[4 methods], Key[6 methods], KeyMaterial[3 methods], KeyRequest[9 methods], SecurityAdministrator[3 methods], Vault[7 methods] ==> expected: <false> but was: <true>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)
+	at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)
+	at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)
+	at acceptance.Cs4CkmsAcceptanceTest.inv4RotationInvalidatesOld(Cs4CkmsAcceptanceTest.java:115)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
